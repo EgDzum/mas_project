@@ -1,5 +1,8 @@
 # Поездка: бюджет и маршрут
 
+Excel-редактор каталога: [инструкция](docs/catalog_excel.md),
+[Snapshot 2.0.xlsx](data/editable/snapshot_v2.xlsx).
+
 Локальная инфраструктура для сравнения fixed workflow, single-agent и MAS с
 координатором. API выключен в `configs/llm.toml`. Синтетический benchmark:
 **17–18 октября 2026 года**, два взрослых, одна ночь. Готовность проверяется

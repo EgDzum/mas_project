@@ -1,0 +1,3 @@
+# Optional Excel editor only. No API client is installed.
+openpyxl==3.1.5
+et-xmlfile==2.0.0
