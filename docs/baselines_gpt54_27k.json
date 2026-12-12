@@ -1,0 +1,57 @@
+{
+  "protocol": "helsinki_gpt54_medium_27k_v1",
+  "scenario": "helsinki_smoke_01",
+  "model": "openai/gpt-5.4",
+  "generation": {
+    "reasoning": {
+      "effort": "medium"
+    }
+  },
+  "limits": {
+    "llm_attempts": 30,
+    "input_tokens": 110000,
+    "output_tokens": 27000,
+    "max_output_tokens": 9000,
+    "tools": 45,
+    "questions": 3,
+    "seconds": 600,
+    "cost_usd": 0.6,
+    "valhalla_http_attempts": 450,
+    "search_page_size": 6
+  },
+  "profiles": {
+    "workflow": {
+      "implementation": "sequential_pool_v2",
+      "config": "configs/helsinki.openrouter-pool-v2-gpt54-27k.toml",
+      "configuration_hash": "cbb9cc81e20f32bff95075f1b6e185b764be1d8c82ff52969fffcb0f6817bbfd",
+      "reference_run": "helsinki_smoke_01-task33-pool-gpt54-02",
+      "reference_output_tokens": 27000,
+      "reference_code_hash": "ddd031d2859bb56131661a6c1a8b1b76487d84229628072a9418887e37fdebc5",
+      "reference_seal": "c5ad265c71785fe7223436b8d994c99a34326f2b16a9dee0964f3c8fba7dfb56"
+    },
+    "single_agent": {
+      "implementation": "single_agent_v4",
+      "config": "configs/helsinki.openrouter-single-v4-gpt54-27k.toml",
+      "configuration_hash": "05c15d5ebc4dabfa040b69ef57589d315c512f5e2b704dffa1a28130136b9579",
+      "reference_run": "helsinki_smoke_01-task32-gpt54-01",
+      "reference_output_tokens": 20000,
+      "reference_code_hash": "c18aa69f7eb21702b5ce764cebcb263625c2d86ce4820db9b50636e875f120d0",
+      "reference_seal": "118220db88b8e5bf9b01b4c5757d84285588932bfc10882b19ffe2b56fa0b7a9"
+    }
+  },
+  "implementation_files": {
+    "src/architectures/workflow.py": "adaa903797eac79a60ef46f06bcb59d79861275f2a46eba01e7fc4887774fd77",
+    "src/architectures/sequential_pool.py": "c630b74a0f28c3083445e47cdda6d6deee15c1f52d05320f7a6d39f6a091b3a6",
+    "src/architectures/sequential.py": "e97b862aa292ad47464e5c5d7c856903ba823b5440657ac1e6e0c36e3940d22b",
+    "src/architectures/single_agent_v4.py": "722a27bff6b6643f5c7a150e5cd5ee25ae4c8e1c29ca5f5d16cca83cef9a9742",
+    "src/architectures/plan_compiler.py": "32d261561e67712017645aa756932071c1123866832c235b7f7f35bdf9f30f12",
+    "src/temporal.py": "15db8b0fa40571a12907aab397a4e510c0b0bf194a2945f9849e22af6ef1f442",
+    "src/evaluator_v2.py": "b7bdc116e1594cca028ecb7ffbd4e91f2457ff17ea43f35f0977ae46e7fd35be",
+    "src/utility_v2.py": "d832a19f288335c007485862da9425459fb85d57485607a79207a4ef54c34201",
+    "src/planning.py": "1697ada7a3d58d6deeff919b35fbcd6bd3998e02fa9a4a960c42162d440603ac",
+    "src/planning_memory.py": "48b044adab51a5fa4704a094901367a98479e01174ce5abbf912f517fbec9da2",
+    "prompts/common.txt": "37ff0affc07257e380ac925b7054312c2fc6e98d6e5b77a9a02ff53c9d25e3b8",
+    "prompts/workflow.txt": "9150bdff65b05fb1af541c86e3f33cd9f80b706e8d2baa60046f6434c0eeccfc",
+    "prompts/single_agent_v4.txt": "7a3837232c91ccbd55cc4b3dffabbfc47411c38e80bce60720184ba8174f3e7c"
+  }
+}

@@ -50,11 +50,12 @@ class ToolRegistry:
 
     def __init__(self, catalogs, request, runtime, simulator=None, *, context=None, routing=None, route_evidence=None,
                  alternative_limit=None, snapshot_policy=None, workflow_contract="legacy"):
-        if workflow_contract not in {"legacy", "typed_decisions", "joint_decision", "sequential_temporal", "sequential_pool", "sequential_pool_v2"}:
+        if workflow_contract not in {"legacy", "typed_decisions", "joint_decision", "sequential_temporal", "sequential_pool", "sequential_pool_v2", "planning_v1"}:
             raise ValueError("Unknown Fixed Workflow contract")
         if workflow_contract != "legacy" and route_evidence is None:
             raise ValueError("Typed workflow decisions require city routing evidence")
         self.workflow_contract = workflow_contract
+        self.planning = None
         self._pages = {}
         self.request_version = 1
         self.context = context
@@ -86,6 +87,11 @@ class ToolRegistry:
                 self.pilot_filters["stays"]["min_capacity"] = {int}
             if "category" in self.pilot_filters["places"]:
                 self.pilot_filters["places"]["tag"] = {str}
+        if workflow_contract == "planning_v1":
+            from .planning import PlanningSession
+            if self.public_profile is None or runtime.branch_limits is None or routing is None:
+                raise ValueError("Planning requires a v2 simulator, routing and shared limits")
+            self.planning = PlanningSession(self)
 
     @staticmethod
     def _row(item, minor_units=False):
@@ -100,6 +106,9 @@ class ToolRegistry:
     @property
     def definitions(self):
         definitions = []
+        if self.planning is not None:
+            definitions.extend(dict(type="function", name=name, description=description, strict=True,
+                                    parameters=schema) for name, (description, schema) in self.planning.tools.items())
         search_help = {
             "transport": ("Allowed filters: direction ('outbound' or 'return'), service_date (YYYY-MM-DD), "
                           "mode, seat_class, id. Use direction='outbound' for origin to destination and "
@@ -142,6 +151,11 @@ class ToolRegistry:
             definitions[-1] = function("ask_user", "Choose one canonical preference question. " + " ".join(
                 f"{key}: {value[0]}" for key, value in QUESTIONS.items()),
                 {"topic": {"type": "string", "enum": [key.value for key in QUESTIONS]}}, ["topic"])
+        if self.planning and self.planning.handles("submit_intent"):
+            item = next(t for t in definitions if t["name"] == "get_item")
+            item["parameters"]["properties"]["view"] = {"type": "string", "enum": ["auto", "full"]}
+            item["parameters"]["required"].append("view")
+            item["description"] = "Read offer ID. auto suppresses identical repeats. full explicitly rereads."
         if any(row.get("reviews") for rows in self.rows.values() for row in rows):
             definitions.append(function("get_reviews", "Get saved reviews for an offer.", {"id": {"type": "string"}}, ["id"]))
         if self.routing is not None:
@@ -172,6 +186,10 @@ class ToolRegistry:
                 raise ValueError("Options must be strings")
 
     def execute(self, name, arguments, actor="planner", *, parent_id=None, model_page=False):
+        if self.planning is not None:
+            if parent_id is None:
+                self.runtime.attempt_tool()
+            model_page = True
         if name == "ask_user" and self.public_profile is not None and parent_id is None:
             self.runtime.question_attempt()
         self.runtime.consume("tools")
@@ -183,14 +201,19 @@ class ToolRegistry:
         parent = self.runtime.event(actor, "tool_call", name=name, arguments=logged, parent_id=parent_id)
         start = time.monotonic()
         try:
-            if self.routing is not None and name in ROUTING_SCHEMAS:
+            if self.planning is not None and self.planning.finished:
+                raise ValueError("search_finished")
+            if self.planning is not None and self.planning.handles(name):
+                self.runtime.event(actor, "tool_execution", parent_id=parent, name=name)
+                value = jsonable(self.planning.execute(name, arguments, actor))
+            elif self.routing is not None and name in ROUTING_SCHEMAS:
                 self.runtime.routing_tool_call(name)
                 value = routing_tool(name, arguments, self.routing, self.route_evidence, self.runtime, self.request)
                 self.runtime.check()
             else:
                 self._validate(name, arguments)
                 self.runtime.event(actor, "tool_execution", parent_id=parent, name=name)
-                cache = self.workflow_contract in {"sequential_pool", "sequential_pool_v2"} and name.startswith("search_")
+                cache = self.workflow_contract in {"sequential_pool", "sequential_pool_v2", "planning_v1"} and name.startswith("search_")
                 key = digest([self.request_version, name, arguments, model_page]) if cache else None
                 if key in self._pages:
                     value = self._pages[key]
@@ -211,7 +234,10 @@ class ToolRegistry:
         except (ValueError, TypeError, KeyError) as exc:
             self.runtime.counts["errors"] += 1
             value = {"error": type(exc).__name__, "message": str(exc)}
-        self.runtime.event(actor, "tool_result", parent_id=parent, name=name, result=value, duration=time.monotonic()-start)
+        seq = self.runtime.event(actor, "tool_result", parent_id=parent, name=name, result=value, duration=time.monotonic()-start)
+        if (name == "get_item" and "id" in value and self.planning and self.planning.handles("submit_intent")):
+            from .planning_memory import record_detail
+            record_detail(self.runtime, actor, self.request_version, seq, value, arguments["view"])
         return value
 
     def search_view(self, name, page):

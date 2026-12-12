@@ -63,13 +63,15 @@ class Runtime:
                            output_tokens=0, tools=0, questions=0, errors=0, cost_usd=0.0, usage_complete=True,
                            token_usage_complete=True, tool_attempts=0, invalid_tool_attempts=0)
 
-    def planning_attempt(self, key):
+    def planning_attempt(self, key, amount=1):
+        if type(amount) is not int or amount < 1:
+            raise ValueError("Expected a positive planning charge")
         with self.lock:
             if self.branch_limits:
                 self.check()
-                if self.counts.get(key, 0) >= getattr(self.branch_limits, key):
+                if self.counts.get(key, 0) + amount > getattr(self.branch_limits, key):
                     raise LimitExceeded(key)
-            self.counts[key] = self.counts.get(key, 0) + 1
+            self.counts[key] = self.counts.get(key, 0) + amount
 
     def question_attempt(self):
         with self.lock:
@@ -165,14 +167,24 @@ class Runtime:
         incoming, outgoing = usage.get("input_tokens", 0), usage.get("output_tokens", 0)
         details = usage.get("input_tokens_details") or {}
         cached = details.get("cached_tokens", 0) if isinstance(details, dict) else None
+        if cached is None and "reasoning_tokens" in usage:
+            self.counts["cached_input_tokens"] = None
+            cached = 0  # Reserve all input at the uncached rate when the breakdown is unknown.
         if type(cached) is not int or not 0 <= cached <= incoming:
             self.mark_unknown_usage()
             return
         self.counts["input_tokens"] += incoming
         self.counts["output_tokens"] += outgoing
-        self.counts["cached_input_tokens"] += cached
+        if "reasoning_tokens" in usage:
+            for key in ("reasoning_tokens", "visible_output_tokens"):
+                old, count = self.counts.get(key, 0), usage.get(key)
+                self.counts[key] = old + count if old is not None and count is not None else None
+        if self.counts["cached_input_tokens"] is not None:
+            self.counts["cached_input_tokens"] += cached
         if self.pricing:
             estimate = ((incoming-cached)*self.pricing["input_per_million"] + cached*self.pricing["cached_input_per_million"] + outgoing*self.pricing["output_per_million"]) / 1e6
+            if "reasoning_tokens" in usage:
+                self.counts["estimated_cost_usd"] = self.counts.get("estimated_cost_usd", 0) + estimate
             cost = usage.get("provider_cost_usd")
             if type(cost) in {int, float} and math.isfinite(cost) and cost >= 0:
                 self.counts["reported_provider_cost_usd"] = self.counts.get("reported_provider_cost_usd", 0) + cost

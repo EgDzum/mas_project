@@ -1,0 +1,269 @@
+{
+  "type": "object",
+  "properties": {
+    "parent": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "transport": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "outbound_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "return_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "outbound_id",
+            "return_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stay": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "offer_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "rooms": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "offer_id",
+            "rooms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "program": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "stops": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "visit"
+                        ]
+                      },
+                      "day": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Local YYYY-MM-DD"
+                      },
+                      "minutes": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "walk",
+                          "public_transport",
+                          "car"
+                        ]
+                      },
+                      "offer_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "booking_id": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "day",
+                      "minutes",
+                      "mode",
+                      "offer_id",
+                      "booking_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "check_in",
+                          "check_out",
+                          "rest",
+                          "luggage_drop",
+                          "luggage_pickup"
+                        ]
+                      },
+                      "day": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Local YYYY-MM-DD"
+                      },
+                      "minutes": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "walk",
+                          "public_transport",
+                          "car"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "day",
+                      "minutes",
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "meal"
+                        ]
+                      },
+                      "day": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Local YYYY-MM-DD"
+                      },
+                      "minutes": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "walk",
+                          "public_transport",
+                          "car"
+                        ]
+                      },
+                      "offer_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "meal_type": {
+                        "type": "string",
+                        "enum": [
+                          "breakfast",
+                          "lunch",
+                          "dinner",
+                          "snack"
+                        ]
+                      },
+                      "booking_id": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "day",
+                      "minutes",
+                      "mode",
+                      "offer_id",
+                      "meal_type",
+                      "booking_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "maxItems": 40
+            },
+            "return_mode": {
+              "type": "string",
+              "enum": [
+                "walk",
+                "public_transport",
+                "car"
+              ]
+            }
+          },
+          "required": [
+            "stops",
+            "return_mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "none",
+        "partial",
+        "complete"
+      ]
+    }
+  },
+  "required": [
+    "parent",
+    "transport",
+    "stay",
+    "program",
+    "scope"
+  ],
+  "additionalProperties": false
+}

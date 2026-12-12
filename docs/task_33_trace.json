@@ -1,0 +1,1512 @@
+{
+  "run_id": "helsinki_smoke_01-task32-gpt54-01",
+  "calls": [
+    {
+      "request_seq": 2,
+      "payload_hash": "ecbe28ed66508295ba2715401e31537f0f94dc658a7a750ed84385fe06c30fd1",
+      "estimate": 6604,
+      "monetary": 20033,
+      "output_limit": 9000,
+      "remaining_usd": 0.6,
+      "tools": [
+        {
+          "seq": 6,
+          "tool": "read_state",
+          "args": {
+            "version": "root"
+          },
+          "result_seq": 8,
+          "result_hash": "71ae0c27bc57e708c1d622be7e9f5edf783882355756923d4574812aec71436d",
+          "result": {
+            "version": "root",
+            "content": {
+              "transport": null,
+              "stay": null,
+              "stops": [],
+              "return_mode": null
+            },
+            "schedule": null
+          }
+        }
+      ],
+      "response_seq": 3,
+      "latency_s": 6.999105999988387,
+      "usage": {
+        "input_tokens": 3319,
+        "output_tokens": 337,
+        "provider_cost_usd": 0.0133525,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 317,
+        "visible_output_tokens": 20
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 9,
+      "payload_hash": "93b656629d46b95dc8f2cf93bf5b1448e2f1430f30b6e602ba33574d0bd984a4",
+      "estimate": 7527,
+      "monetary": 28472,
+      "output_limit": 9000,
+      "remaining_usd": 0.5866475,
+      "tools": [
+        {
+          "seq": 13,
+          "tool": "search_transport",
+          "args": {
+            "filters_json": "{\"direction\":\"outbound\",\"service_date\":\"2026-12-19\"}",
+            "offset": 0,
+            "limit": 6
+          },
+          "result_seq": 15,
+          "result_hash": "d2bdd9b61f6ad1ecbb3570d976d6c17d3bf1923d123d11a6d0a7f49d2a244a0d",
+          "ids": [
+            "hel_transport_001",
+            "hel_transport_002",
+            "hel_transport_003",
+            "hel_transport_004",
+            "hel_transport_005",
+            "hel_transport_006"
+          ]
+        },
+        {
+          "seq": 17,
+          "tool": "search_transport",
+          "args": {
+            "filters_json": "{\"direction\":\"return\",\"service_date\":\"2026-12-20\"}",
+            "offset": 0,
+            "limit": 6
+          },
+          "result_seq": 19,
+          "result_hash": "5d717115e34213e52ff5bd229488e497acf8bcfa4a3000fa70e5920e2c706b81",
+          "ids": [
+            "hel_transport_049",
+            "hel_transport_050",
+            "hel_transport_051",
+            "hel_transport_052",
+            "hel_transport_053",
+            "hel_transport_054"
+          ]
+        },
+        {
+          "seq": 21,
+          "tool": "search_stays",
+          "args": {
+            "filters_json": "{\"city\":\"Helsinki\",\"check_in_date\":\"2026-12-19\",\"check_out_date\":\"2026-12-20\",\"room_capacity_adults\":2}",
+            "offset": 0,
+            "limit": 6
+          },
+          "result_seq": 23,
+          "result_hash": "905362cd485757783d1b1bdf3f56a108a87f4aa1877f1c78e8b8cc21ed4cf2ba",
+          "ids": [
+            "hel_stay_001",
+            "hel_stay_002",
+            "hel_stay_003",
+            "hel_stay_004",
+            "hel_stay_005",
+            "hel_stay_006"
+          ]
+        },
+        {
+          "seq": 25,
+          "tool": "search_places",
+          "args": {
+            "filters_json": "{\"city\":\"Helsinki\",\"tag\":\"museum\"}",
+            "offset": 0,
+            "limit": 6
+          },
+          "result_seq": 27,
+          "result_hash": "5b0ec9e03347bf65d8c833a990cdcf654cac0bf2c16a7d1bb8d4a86bc8996a4f",
+          "ids": [
+            "hel_place_001",
+            "hel_place_002",
+            "hel_place_003",
+            "hel_place_004",
+            "hel_place_005",
+            "hel_place_006"
+          ]
+        },
+        {
+          "seq": 29,
+          "tool": "search_food",
+          "args": {
+            "filters_json": "{\"city\":\"Helsinki\"}",
+            "offset": 0,
+            "limit": 6
+          },
+          "result_seq": 31,
+          "result_hash": "66f4e46ef1c1db670b11fd761be83dc4b7d775d4502ec1716fbe0b96acbac228",
+          "ids": [
+            "hel_food_001",
+            "hel_food_002",
+            "hel_food_003",
+            "hel_food_004",
+            "hel_food_005",
+            "hel_food_006"
+          ]
+        }
+      ],
+      "response_seq": 10,
+      "latency_s": 2.8044659000006504,
+      "usage": {
+        "input_tokens": 3696,
+        "output_tokens": 230,
+        "provider_cost_usd": 0.008946,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 8,
+        "visible_output_tokens": 222
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 32,
+      "payload_hash": "733a7e6442c83de5e1677f81b7a5fc57bcff3396358e77c8ff46cdabbd0e1a7d",
+      "estimate": 10403,
+      "monetary": 32595,
+      "output_limit": 9000,
+      "remaining_usd": 0.5777015,
+      "tools": [
+        {
+          "seq": 36,
+          "tool": "search_transport",
+          "args": {
+            "filters_json": "{\"direction\":\"outbound\",\"service_date\":\"2026-12-19\"}",
+            "offset": 6,
+            "limit": 6
+          },
+          "result_seq": 38,
+          "result_hash": "7b1c666a17075eb3730a197ee5038c8389aa3462d08dbcda4986aa4c56e91c30",
+          "ids": [
+            "hel_transport_007",
+            "hel_transport_008",
+            "hel_transport_009",
+            "hel_transport_010",
+            "hel_transport_011",
+            "hel_transport_012"
+          ]
+        },
+        {
+          "seq": 40,
+          "tool": "search_transport",
+          "args": {
+            "filters_json": "{\"direction\":\"return\",\"service_date\":\"2026-12-20\"}",
+            "offset": 6,
+            "limit": 6
+          },
+          "result_seq": 42,
+          "result_hash": "1befd7e7c73143cf1a1cc9989c1d2beb2ffbdef4ef7b013969aa145c68b57c5e",
+          "ids": [
+            "hel_transport_055",
+            "hel_transport_056",
+            "hel_transport_057",
+            "hel_transport_058",
+            "hel_transport_059",
+            "hel_transport_060"
+          ]
+        }
+      ],
+      "response_seq": 33,
+      "latency_s": 6.895347199999378,
+      "usage": {
+        "input_tokens": 5844,
+        "output_tokens": 492,
+        "provider_cost_usd": 0.018246,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 393,
+        "visible_output_tokens": 99
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 43,
+      "payload_hash": "9fdcf57b347a92515e9a4fb2f14ab04151ff4f1afceef2b079c81b1450cbfc77",
+      "estimate": 11094,
+      "monetary": 38727,
+      "output_limit": 9000,
+      "remaining_usd": 0.5594555,
+      "tools": [
+        {
+          "seq": 47,
+          "tool": "search_transport",
+          "args": {
+            "filters_json": "{\"direction\":\"outbound\",\"service_date\":\"2026-12-19\"}",
+            "offset": 12,
+            "limit": 6
+          },
+          "result_seq": 49,
+          "result_hash": "59a524d0297e41e5203b9057830a7c3d1572c6d647ad6c64912e196270c90d1b",
+          "ids": [
+            "hel_transport_013",
+            "hel_transport_014",
+            "hel_transport_015",
+            "hel_transport_016",
+            "hel_transport_017",
+            "hel_transport_018"
+          ]
+        },
+        {
+          "seq": 51,
+          "tool": "search_transport",
+          "args": {
+            "filters_json": "{\"direction\":\"return\",\"service_date\":\"2026-12-20\"}",
+            "offset": 12,
+            "limit": 6
+          },
+          "result_seq": 53,
+          "result_hash": "2f68ba41ec50a8ad0d8e45826b303af0269f1fc4083d305bf8bfadd4e0d6ed72",
+          "ids": [
+            "hel_transport_061",
+            "hel_transport_062",
+            "hel_transport_063",
+            "hel_transport_064",
+            "hel_transport_065",
+            "hel_transport_066"
+          ]
+        }
+      ],
+      "response_seq": 44,
+      "latency_s": 1.9585953000059817,
+      "usage": {
+        "input_tokens": 6568,
+        "output_tokens": 110,
+        "provider_cost_usd": 0.014326,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 11,
+        "visible_output_tokens": 99
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 54,
+      "payload_hash": "083bf89fea7d42cbcb3513f4978aef206d8fa3b020d4bb232f1ddd9bb0b3b21b",
+      "estimate": 11279,
+      "monetary": 35185,
+      "output_limit": 9000,
+      "remaining_usd": 0.5451294999999999,
+      "tools": [
+        {
+          "seq": 58,
+          "tool": "inspect_pool",
+          "args": {},
+          "result_seq": 60,
+          "result_hash": "496adf83a620aa1b4788b8f838c8fca0d3a50c38f613afba0128bfefa0c9f7ad",
+          "result": {
+            "finished": false,
+            "versions": [],
+            "selected": [],
+            "rejected": [],
+            "checks": []
+          }
+        },
+        {
+          "seq": 62,
+          "tool": "read_state",
+          "args": {
+            "version": "root"
+          },
+          "result_seq": 64,
+          "result_hash": "71ae0c27bc57e708c1d622be7e9f5edf783882355756923d4574812aec71436d",
+          "result": {
+            "version": "root",
+            "content": {
+              "transport": null,
+              "stay": null,
+              "stops": [],
+              "return_mode": null
+            },
+            "schedule": null
+          }
+        }
+      ],
+      "response_seq": 55,
+      "latency_s": 4.761332699999912,
+      "usage": {
+        "input_tokens": 6682,
+        "output_tokens": 202,
+        "provider_cost_usd": 0.015991,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 155,
+        "visible_output_tokens": 47
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 65,
+      "payload_hash": "09679acc3978038cd1cd3a46db86548f2ee39fb8e44b35a77faffd4493028734",
+      "estimate": 11696,
+      "monetary": 38213,
+      "output_limit": 9000,
+      "remaining_usd": 0.5291385,
+      "tools": [
+        {
+          "seq": 69,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_stay_001",
+            "view": "auto"
+          },
+          "result_seq": 71,
+          "result_hash": "091f4155308aa6b0d289903cddaddf22d63d64b6b1f6a38dfbb4058946b034f4",
+          "id": "hel_stay_001"
+        },
+        {
+          "seq": 74,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_stay_002",
+            "view": "auto"
+          },
+          "result_seq": 76,
+          "result_hash": "617dc7742f208e529f66969fc798bc1751c14dbedf292aee28385ca9c26ddd72",
+          "id": "hel_stay_002"
+        },
+        {
+          "seq": 79,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_stay_003",
+            "view": "auto"
+          },
+          "result_seq": 81,
+          "result_hash": "9ffa0996f1646829039578af670945fc81fcd77ba108cd3a8b0616138d88e63b",
+          "id": "hel_stay_003"
+        },
+        {
+          "seq": 84,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_place_001",
+            "view": "auto"
+          },
+          "result_seq": 86,
+          "result_hash": "4094eeae18820e9e3cd183d79166129974d060a6f87e456c54ccd876c020cd94",
+          "id": "hel_place_001"
+        },
+        {
+          "seq": 89,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_place_003",
+            "view": "auto"
+          },
+          "result_seq": 91,
+          "result_hash": "f9245c9dfd2963f29d41a3976cfdd7a971a29e3d53150e8f7c3e7a260081fba0",
+          "id": "hel_place_003"
+        },
+        {
+          "seq": 94,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_place_006",
+            "view": "auto"
+          },
+          "result_seq": 96,
+          "result_hash": "6ec427411f04f724deb5dafe8873247e08a49dbe7a6d95bca344f85e1c4f2940",
+          "id": "hel_place_006"
+        },
+        {
+          "seq": 99,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_food_002",
+            "view": "auto"
+          },
+          "result_seq": 101,
+          "result_hash": "ff55b21490e08440338ff5fb75a65e149e143cfb1c6b009b29b11c9150e80e90",
+          "id": "hel_food_002"
+        },
+        {
+          "seq": 104,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_food_003",
+            "view": "auto"
+          },
+          "result_seq": 106,
+          "result_hash": "c56a80115ab5a052d6ac22e1cb5100aa62865b667d85c08716f61fad88b93cd5",
+          "id": "hel_food_003"
+        },
+        {
+          "seq": 109,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_food_004",
+            "view": "auto"
+          },
+          "result_seq": 111,
+          "result_hash": "5d712e5259f71d78fa15fd63192e7c840ef677523da564f4eb575fad96452e51",
+          "id": "hel_food_004"
+        },
+        {
+          "seq": 114,
+          "tool": "get_item",
+          "args": {
+            "id": "hel_food_005",
+            "view": "auto"
+          },
+          "result_seq": 116,
+          "result_hash": "922f988cf7a16dd2c7439600b3052038790adbeebe2a2440ea722faa23470dfc",
+          "id": "hel_food_005"
+        }
+      ],
+      "response_seq": 66,
+      "latency_s": 8.177281800002675,
+      "usage": {
+        "input_tokens": 6808,
+        "output_tokens": 650,
+        "provider_cost_usd": 0.023026,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 403,
+        "visible_output_tokens": 247
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 118,
+      "payload_hash": "07ac362d477d55f6a575389083ca47d0ff6506dae50e1e1f0a2480a4907c8da1",
+      "estimate": 19496,
+      "monetary": 61455,
+      "output_limit": 9000,
+      "remaining_usd": 0.5061125,
+      "tools": [
+        {
+          "seq": 122,
+          "tool": "get_route_matrix",
+          "args": {
+            "origin_ids": [
+              "station_helsinki_central",
+              "hel_stay_loc_003",
+              "hel_stay_loc_001",
+              "hel_stay_loc_002"
+            ],
+            "destination_ids": [
+              "hel_place_001",
+              "hel_place_003",
+              "hel_place_006",
+              "hel_food_002",
+              "hel_food_003",
+              "hel_food_004",
+              "hel_food_005"
+            ],
+            "mode": "walk"
+          },
+          "result_seq": 127,
+          "result_hash": "104610969a56b5acbed3ab5d05645c5100b4f355dff559fb1d8aaed4f5edf2c2",
+          "matrix": {
+            "origin_ids": [
+              "station_helsinki_central",
+              "hel_stay_loc_003",
+              "hel_stay_loc_001",
+              "hel_stay_loc_002"
+            ],
+            "destination_ids": [
+              "hel_place_001",
+              "hel_place_003",
+              "hel_place_006",
+              "hel_food_002",
+              "hel_food_003",
+              "hel_food_004",
+              "hel_food_005"
+            ],
+            "mode": "walk",
+            "cells": [
+              [
+                {
+                  "distance_m": 197,
+                  "duration_seconds": 146.0
+                },
+                {
+                  "distance_m": 360,
+                  "duration_seconds": 270.0
+                },
+                {
+                  "distance_m": 914,
+                  "duration_seconds": 653.0
+                },
+                {
+                  "distance_m": 900,
+                  "duration_seconds": 647.0
+                },
+                {
+                  "distance_m": 576,
+                  "duration_seconds": 411.0
+                },
+                {
+                  "distance_m": 764,
+                  "duration_seconds": 545.0
+                },
+                {
+                  "distance_m": 556,
+                  "duration_seconds": 394.0
+                }
+              ],
+              [
+                {
+                  "distance_m": 739,
+                  "duration_seconds": 532.0
+                },
+                {
+                  "distance_m": 1032,
+                  "duration_seconds": 740.0
+                },
+                {
+                  "distance_m": 553,
+                  "duration_seconds": 398.0
+                },
+                {
+                  "distance_m": 836,
+                  "duration_seconds": 615.0
+                },
+                {
+                  "distance_m": 365,
+                  "duration_seconds": 271.0
+                },
+                {
+                  "distance_m": 430,
+                  "duration_seconds": 321.0
+                },
+                {
+                  "distance_m": 1399,
+                  "duration_seconds": 1016.0
+                }
+              ],
+              [
+                {
+                  "distance_m": 9686,
+                  "duration_seconds": 6874.0
+                },
+                {
+                  "distance_m": 9234,
+                  "duration_seconds": 6544.0
+                },
+                {
+                  "distance_m": 10406,
+                  "duration_seconds": 7386.0
+                },
+                {
+                  "distance_m": 10118,
+                  "duration_seconds": 7179.0
+                },
+                {
+                  "distance_m": 10061,
+                  "duration_seconds": 7132.0
+                },
+                {
+                  "distance_m": 10256,
+                  "duration_seconds": 7278.0
+                },
+                {
+                  "distance_m": 9091,
+                  "duration_seconds": 6444.0
+                }
+              ],
+              [
+                {
+                  "distance_m": 10883,
+                  "duration_seconds": 7133.0
+                },
+                {
+                  "distance_m": 11320,
+                  "duration_seconds": 7463.0
+                },
+                {
+                  "distance_m": 10792,
+                  "duration_seconds": 7074.0
+                },
+                {
+                  "distance_m": 11726,
+                  "duration_seconds": 7734.0
+                },
+                {
+                  "distance_m": 10996,
+                  "duration_seconds": 7227.0
+                },
+                {
+                  "distance_m": 10855,
+                  "duration_seconds": 7112.0
+                },
+                {
+                  "distance_m": 11170,
+                  "duration_seconds": 7342.0
+                }
+              ]
+            ]
+          }
+        }
+      ],
+      "response_seq": 119,
+      "latency_s": 5.048498000003747,
+      "usage": {
+        "input_tokens": 12099,
+        "output_tokens": 325,
+        "provider_cost_usd": 0.0313785,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 233,
+        "visible_output_tokens": 92
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 128,
+      "payload_hash": "55ac25df5c291cbf245f3af316c0e73c6bc49ffc61643cff0d3acbe91ee83eb1",
+      "estimate": 12549,
+      "monetary": 41476,
+      "output_limit": 9000,
+      "remaining_usd": 0.474734,
+      "tools": [
+        {
+          "seq": 132,
+          "tool": "submit_intent",
+          "args": {
+            "parent": "root",
+            "transport": {
+              "outbound_id": "hel_transport_013",
+              "return_id": "hel_transport_064"
+            },
+            "stay": {
+              "offer_id": "hel_stay_003",
+              "rooms": 1
+            },
+            "program": {
+              "stops": [
+                {
+                  "kind": "meal",
+                  "day": "2026-12-19",
+                  "minutes": 30,
+                  "mode": "walk",
+                  "offer_id": "hel_food_005",
+                  "meal_type": "lunch",
+                  "booking_id": null
+                },
+                {
+                  "kind": "visit",
+                  "day": "2026-12-19",
+                  "minutes": 90,
+                  "mode": "walk",
+                  "offer_id": "hel_place_003",
+                  "booking_id": null
+                },
+                {
+                  "kind": "check_in",
+                  "day": "2026-12-19",
+                  "minutes": 30,
+                  "mode": "walk"
+                },
+                {
+                  "kind": "meal",
+                  "day": "2026-12-19",
+                  "minutes": 75,
+                  "mode": "walk",
+                  "offer_id": "hel_food_006",
+                  "meal_type": "dinner",
+                  "booking_id": null
+                },
+                {
+                  "kind": "check_out",
+                  "day": "2026-12-20",
+                  "minutes": 20,
+                  "mode": "walk"
+                },
+                {
+                  "kind": "meal",
+                  "day": "2026-12-20",
+                  "minutes": 45,
+                  "mode": "walk",
+                  "offer_id": "hel_food_003",
+                  "meal_type": "breakfast",
+                  "booking_id": null
+                },
+                {
+                  "kind": "visit",
+                  "day": "2026-12-20",
+                  "minutes": 75,
+                  "mode": "walk",
+                  "offer_id": "hel_place_006",
+                  "booking_id": null
+                }
+              ],
+              "return_mode": "walk"
+            },
+            "scope": "complete"
+          },
+          "result_seq": 137,
+          "result_hash": "c4d26b2332b0e8b947b05e3576c153779cc444962ed3f884cd18b93956d12ee4",
+          "result": {
+            "version": "v1.3",
+            "parent": "root",
+            "sources": {
+              "hel_transport_013": 49,
+              "hel_transport_064": 53,
+              "hel_stay_003": 81,
+              "hel_food_005": 116,
+              "hel_place_003": 91,
+              "hel_food_006": 31,
+              "hel_food_003": 106,
+              "hel_place_006": 96
+            },
+            "status": "conflict",
+            "diagnostic": {
+              "code": "insufficient_rest",
+              "keys": [
+                "2026-12-19"
+              ],
+              "observed": 0,
+              "required": 360,
+              "deficit_minutes": 360,
+              "deficit_minor": null,
+              "offer_ids": [
+                "hel_transport_013",
+                "hel_transport_064",
+                "hel_stay_003"
+              ],
+              "route_ids": []
+            },
+            "remaining_minor": 29360,
+            "walking_minutes": {},
+            "pending": [],
+            "route_ids": [],
+            "events": []
+          }
+        }
+      ],
+      "response_seq": 129,
+      "latency_s": 21.692907300006482,
+      "usage": {
+        "input_tokens": 7714,
+        "output_tokens": 1603,
+        "provider_cost_usd": 0.039586,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 1298,
+        "visible_output_tokens": 305
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 138,
+      "payload_hash": "6cf6e8f6a5069a7bb21cb4edea2e3f1a4da2736a69d5d92de15341e215e0f828",
+      "estimate": 15691,
+      "monetary": 60789,
+      "output_limit": 9000,
+      "remaining_usd": 0.435148,
+      "tools": [
+        {
+          "seq": 142,
+          "tool": "submit_intent",
+          "args": {
+            "parent": "root",
+            "transport": {
+              "outbound_id": "hel_transport_013",
+              "return_id": "hel_transport_064"
+            },
+            "stay": {
+              "offer_id": "hel_stay_003",
+              "rooms": 1
+            },
+            "program": {
+              "stops": [
+                {
+                  "kind": "meal",
+                  "day": "2026-12-19",
+                  "minutes": 30,
+                  "mode": "walk",
+                  "offer_id": "hel_food_005",
+                  "meal_type": "lunch",
+                  "booking_id": null
+                },
+                {
+                  "kind": "visit",
+                  "day": "2026-12-19",
+                  "minutes": 90,
+                  "mode": "walk",
+                  "offer_id": "hel_place_003",
+                  "booking_id": null
+                },
+                {
+                  "kind": "check_in",
+                  "day": "2026-12-19",
+                  "minutes": 30,
+                  "mode": "walk"
+                },
+                {
+                  "kind": "meal",
+                  "day": "2026-12-19",
+                  "minutes": 75,
+                  "mode": "walk",
+                  "offer_id": "hel_food_006",
+                  "meal_type": "dinner",
+                  "booking_id": null
+                },
+                {
+                  "kind": "rest",
+                  "day": "2026-12-19",
+                  "minutes": 360,
+                  "mode": "walk"
+                },
+                {
+                  "kind": "check_out",
+                  "day": "2026-12-20",
+                  "minutes": 20,
+                  "mode": "walk"
+                },
+                {
+                  "kind": "meal",
+                  "day": "2026-12-20",
+                  "minutes": 45,
+                  "mode": "walk",
+                  "offer_id": "hel_food_003",
+                  "meal_type": "breakfast",
+                  "booking_id": null
+                },
+                {
+                  "kind": "visit",
+                  "day": "2026-12-20",
+                  "minutes": 75,
+                  "mode": "walk",
+                  "offer_id": "hel_place_006",
+                  "booking_id": null
+                }
+              ],
+              "return_mode": "walk"
+            },
+            "scope": "complete"
+          },
+          "result_seq": 179,
+          "result_hash": "7d32d7910d4f81575fe679f41a5ba79f403fe3fe1779040faed63adbc5124f47",
+          "result": {
+            "version": "v1.6",
+            "parent": "root",
+            "sources": {
+              "hel_transport_013": 49,
+              "hel_transport_064": 53,
+              "hel_stay_003": 81,
+              "hel_food_005": 116,
+              "hel_place_003": 91,
+              "hel_food_006": 31,
+              "hel_food_003": 106,
+              "hel_place_006": 96
+            },
+            "status": "scheduled",
+            "diagnostic": null,
+            "remaining_minor": 14620,
+            "walking_minutes": {
+              "2026-12-19": 38.10093333333334,
+              "2026-12-20": 22.2815
+            },
+            "pending": [],
+            "route_ids": [
+              "route_a9037234dd8a5d6f5ffd6a93e8f09ae485b188297a32f3a19c526307cbee994f",
+              "route_94113cd60b9764ada912e16eb78e027c91de3b9e7718201dad2071d826259eac",
+              "route_7cdee049ef02f1e39dac97bef4951513bc2cb2a38e956a8dbf4b2d566c300a83",
+              "route_4b6c0fdd079b2fdcdbcbffbb6f3a7146e3c6887c796017957d9a44edfdc92b68",
+              "route_e3423171fd415d45cbe3782aebf87767fa2353f143fda03c4caa86ebe54e4203",
+              "route_5ddef810c5166c6d7dea43429a787ba21d2bf9069a62906ffecfd58fd9fe4a4b",
+              "route_bd98aa1665c064b1bd0c5f9900f0f9d5eb115a5710338bc6751fd79d90df5326",
+              "route_9929bb86b97464c35e868d23be776a59929ae7443dec385f6c51696d9209c5fc"
+            ],
+            "events": [
+              {
+                "kind": "outbound",
+                "activity_index": null,
+                "start_at": null,
+                "duration_minutes": null,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "transfer",
+                "activity_index": null,
+                "start_at": "2026-12-19T09:39:00+02:00",
+                "duration_minutes": null,
+                "mode": "walk",
+                "route_id": "route_a9037234dd8a5d6f5ffd6a93e8f09ae485b188297a32f3a19c526307cbee994f"
+              },
+              {
+                "kind": "meal",
+                "activity_index": 0,
+                "start_at": "2026-12-19T10:00:00+02:00",
+                "duration_minutes": 30,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "transfer",
+                "activity_index": null,
+                "start_at": "2026-12-19T10:30:00+02:00",
+                "duration_minutes": null,
+                "mode": "walk",
+                "route_id": "route_94113cd60b9764ada912e16eb78e027c91de3b9e7718201dad2071d826259eac"
+              },
+              {
+                "kind": "visit",
+                "activity_index": 1,
+                "start_at": "2026-12-19T11:00:00+02:00",
+                "duration_minutes": 90,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "transfer",
+                "activity_index": null,
+                "start_at": "2026-12-19T12:30:00+02:00",
+                "duration_minutes": null,
+                "mode": "walk",
+                "route_id": "route_7cdee049ef02f1e39dac97bef4951513bc2cb2a38e956a8dbf4b2d566c300a83"
+              },
+              {
+                "kind": "check_in",
+                "activity_index": null,
+                "start_at": "2026-12-19T14:00:00+02:00",
+                "duration_minutes": 30,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "transfer",
+                "activity_index": null,
+                "start_at": "2026-12-19T14:30:00+02:00",
+                "duration_minutes": null,
+                "mode": "walk",
+                "route_id": "route_4b6c0fdd079b2fdcdbcbffbb6f3a7146e3c6887c796017957d9a44edfdc92b68"
+              },
+              {
+                "kind": "meal",
+                "activity_index": 2,
+                "start_at": "2026-12-19T14:42:00+02:00",
+                "duration_minutes": 75,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "transfer",
+                "activity_index": null,
+                "start_at": "2026-12-19T15:57:00+02:00",
+                "duration_minutes": null,
+                "mode": "walk",
+                "route_id": "route_e3423171fd415d45cbe3782aebf87767fa2353f143fda03c4caa86ebe54e4203"
+              },
+              {
+                "kind": "rest",
+                "activity_index": null,
+                "start_at": "2026-12-19T23:00:00+02:00",
+                "duration_minutes": 360,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "check_out",
+                "activity_index": null,
+                "start_at": "2026-12-20T09:30:00+02:00",
+                "duration_minutes": 20,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "transfer",
+                "activity_index": null,
+                "start_at": "2026-12-20T09:50:00+02:00",
+                "duration_minutes": null,
+                "mode": "walk",
+                "route_id": "route_5ddef810c5166c6d7dea43429a787ba21d2bf9069a62906ffecfd58fd9fe4a4b"
+              },
+              {
+                "kind": "meal",
+                "activity_index": 3,
+                "start_at": "2026-12-20T10:00:00+02:00",
+                "duration_minutes": 45,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "transfer",
+                "activity_index": null,
+                "start_at": "2026-12-20T10:45:00+02:00",
+                "duration_minutes": null,
+                "mode": "walk",
+                "route_id": "route_bd98aa1665c064b1bd0c5f9900f0f9d5eb115a5710338bc6751fd79d90df5326"
+              },
+              {
+                "kind": "visit",
+                "activity_index": 4,
+                "start_at": "2026-12-20T11:00:00+02:00",
+                "duration_minutes": 75,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "transfer",
+                "activity_index": null,
+                "start_at": "2026-12-20T12:15:00+02:00",
+                "duration_minutes": null,
+                "mode": "walk",
+                "route_id": "route_9929bb86b97464c35e868d23be776a59929ae7443dec385f6c51696d9209c5fc"
+              },
+              {
+                "kind": "buffer",
+                "activity_index": null,
+                "start_at": "2026-12-20T12:50:00+02:00",
+                "duration_minutes": 20,
+                "mode": null,
+                "route_id": null
+              },
+              {
+                "kind": "return",
+                "activity_index": null,
+                "start_at": null,
+                "duration_minutes": null,
+                "mode": null,
+                "route_id": null
+              }
+            ],
+            "review": {
+              "strict": false,
+              "snapshot": true,
+              "status": "snapshot_feasible",
+              "cost": 45380,
+              "walking": 60.38243333333333,
+              "objectives": {
+                "content": [
+                  0.6000000000000001,
+                  0.6000000000000001
+                ],
+                "cost": [
+                  -45380,
+                  -45380
+                ]
+              },
+              "public_rank": 0.5714285714285714,
+              "conditions": [
+                "BOOKING_UNCONFIRMED",
+                "MISSING_SOURCE",
+                "UNKNOWN_AVAILABILITY",
+                "UNKNOWN_FULL_PRICE",
+                "UNSUPPORTED_FACTS"
+              ],
+              "violations": []
+            }
+          }
+        }
+      ],
+      "response_seq": 139,
+      "latency_s": 6.586658200001693,
+      "usage": {
+        "input_tokens": 8838,
+        "output_tokens": 527,
+        "provider_cost_usd": 0.026256,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 201,
+        "visible_output_tokens": 326
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "request_seq": 180,
+      "payload_hash": "abc50e0641cad7854351beaa47c4f93890fe4b8c091b915702f30d494c6cf787",
+      "estimate": 13712,
+      "monetary": 42962,
+      "output_limit": 9000,
+      "remaining_usd": 0.408892,
+      "tools": [
+        {
+          "seq": 184,
+          "tool": "finish_search",
+          "args": {},
+          "result_seq": 186,
+          "result_hash": "8d6c083007588f88d61c6a0779089e2ece6737f02cd934bcb1c87fd3f1cc00e9",
+          "result": {
+            "finished": true,
+            "versions": [
+              "v1.6"
+            ],
+            "selected": [
+              0
+            ],
+            "rejected": [],
+            "checks": [
+              {
+                "strict": false,
+                "snapshot": true,
+                "status": "snapshot_feasible",
+                "cost": 45380,
+                "walking": 60.38243333333333,
+                "objectives": {
+                  "content": [
+                    0.6000000000000001,
+                    0.6000000000000001
+                  ],
+                  "cost": [
+                    -45380,
+                    -45380
+                  ]
+                },
+                "public_rank": 0.5714285714285714
+              }
+            ]
+          }
+        }
+      ],
+      "response_seq": 181,
+      "latency_s": 2.198638000001665,
+      "usage": {
+        "input_tokens": 8597,
+        "output_tokens": 47,
+        "provider_cost_usd": 0.0184535,
+        "input_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "reasoning_tokens": 31,
+        "visible_output_tokens": 16
+      },
+      "finish": "tool_calls"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route_4b6c0fdd079b2fdcdbcbffbb6f3a7146e3c6887c796017957d9a44edfdc92b68",
+      "origin": "hel_stay_loc_003",
+      "destination": "hel_food_006",
+      "departure": "2026-12-19T14:30:00+02:00",
+      "arrival": "2026-12-19T14:36:24.647000+02:00",
+      "seconds": 384.647,
+      "meters": 518,
+      "actual_mode": "pedestrian",
+      "final": true
+    },
+    {
+      "id": "route_5ddef810c5166c6d7dea43429a787ba21d2bf9069a62906ffecfd58fd9fe4a4b",
+      "origin": "hel_stay_loc_003",
+      "destination": "hel_food_003",
+      "departure": "2026-12-20T09:50:00+02:00",
+      "arrival": "2026-12-20T09:54:31.945000+02:00",
+      "seconds": 271.945,
+      "meters": 365,
+      "actual_mode": "pedestrian",
+      "final": true
+    },
+    {
+      "id": "route_62366c1c0ce34d65f297204669089e488d9442cbf44b27759ca50bb8658697de",
+      "origin": "hel_stay_loc_003",
+      "destination": "hel_food_003",
+      "departure": "2026-12-20T05:20:00+02:00",
+      "arrival": "2026-12-20T05:24:31.945000+02:00",
+      "seconds": 271.945,
+      "meters": 365,
+      "actual_mode": "pedestrian",
+      "final": false
+    },
+    {
+      "id": "route_7cdee049ef02f1e39dac97bef4951513bc2cb2a38e956a8dbf4b2d566c300a83",
+      "origin": "hel_place_003",
+      "destination": "hel_stay_loc_003",
+      "departure": "2026-12-19T12:30:00+02:00",
+      "arrival": "2026-12-19T12:42:20.954000+02:00",
+      "seconds": 740.954,
+      "meters": 1032,
+      "actual_mode": "pedestrian",
+      "final": true
+    },
+    {
+      "id": "route_94113cd60b9764ada912e16eb78e027c91de3b9e7718201dad2071d826259eac",
+      "origin": "hel_food_005",
+      "destination": "hel_place_003",
+      "departure": "2026-12-19T10:30:00+02:00",
+      "arrival": "2026-12-19T10:36:21.339000+02:00",
+      "seconds": 381.339,
+      "meters": 530,
+      "actual_mode": "pedestrian",
+      "final": true
+    },
+    {
+      "id": "route_9929bb86b97464c35e868d23be776a59929ae7443dec385f6c51696d9209c5fc",
+      "origin": "hel_place_006",
+      "destination": "station_helsinki_central",
+      "departure": "2026-12-20T12:15:00+02:00",
+      "arrival": "2026-12-20T12:25:53.176000+02:00",
+      "seconds": 653.176,
+      "meters": 914,
+      "actual_mode": "pedestrian",
+      "final": true
+    },
+    {
+      "id": "route_a9037234dd8a5d6f5ffd6a93e8f09ae485b188297a32f3a19c526307cbee994f",
+      "origin": "station_helsinki_central",
+      "destination": "hel_food_005",
+      "departure": "2026-12-19T09:39:00+02:00",
+      "arrival": "2026-12-19T09:45:34.470000+02:00",
+      "seconds": 394.47,
+      "meters": 555,
+      "actual_mode": "pedestrian",
+      "final": true
+    },
+    {
+      "id": "route_bd98aa1665c064b1bd0c5f9900f0f9d5eb115a5710338bc6751fd79d90df5326",
+      "origin": "hel_food_003",
+      "destination": "hel_place_006",
+      "departure": "2026-12-20T10:45:00+02:00",
+      "arrival": "2026-12-20T10:51:51.769000+02:00",
+      "seconds": 411.769,
+      "meters": 573,
+      "actual_mode": "pedestrian",
+      "final": true
+    },
+    {
+      "id": "route_e3423171fd415d45cbe3782aebf87767fa2353f143fda03c4caa86ebe54e4203",
+      "origin": "hel_food_006",
+      "destination": "hel_stay_loc_003",
+      "departure": "2026-12-19T15:57:00+02:00",
+      "arrival": "2026-12-19T16:03:24.646000+02:00",
+      "seconds": 384.646,
+      "meters": 518,
+      "actual_mode": "pedestrian",
+      "final": true
+    }
+  ],
+  "plan": {
+    "schema_version": "0.2.0",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "timezone": "Europe/Helsinki",
+    "id": "plan-v1-2-9fc7de6f55321e1e",
+    "scenario_id": "helsinki_smoke_01",
+    "selected_stay": {
+      "reference_id": "hel_stay_003",
+      "rooms": 1,
+      "nights": 1
+    },
+    "items": [
+      {
+        "id": "e01",
+        "day": 1,
+        "type": "transport",
+        "reference_id": "hel_transport_013",
+        "label": "Pendolino 42",
+        "start_at": "2026-12-19T08:00:00+02:00",
+        "end_at": "2026-12-19T09:39:00+02:00",
+        "quantity": 2
+      },
+      {
+        "id": "e02",
+        "day": 1,
+        "type": "transfer",
+        "reference_id": "route_a9037234dd8a5d6f5ffd6a93e8f09ae485b188297a32f3a19c526307cbee994f",
+        "label": "City transfer",
+        "start_at": "2026-12-19T09:39:00+02:00",
+        "end_at": "2026-12-19T09:45:34.470000+02:00",
+        "origin_id": "station_helsinki_central",
+        "destination_id": "hel_food_005",
+        "mode": "walk",
+        "quantity": 2
+      },
+      {
+        "id": "e03",
+        "day": 1,
+        "type": "meal",
+        "reference_id": "hel_food_005",
+        "label": "Oodi Food & Co — first floor",
+        "start_at": "2026-12-19T10:00:00+02:00",
+        "end_at": "2026-12-19T10:30:00+02:00",
+        "quantity": 2,
+        "meal_type": "lunch"
+      },
+      {
+        "id": "e04",
+        "day": 1,
+        "type": "transfer",
+        "reference_id": "route_94113cd60b9764ada912e16eb78e027c91de3b9e7718201dad2071d826259eac",
+        "label": "City transfer",
+        "start_at": "2026-12-19T10:30:00+02:00",
+        "end_at": "2026-12-19T10:36:21.339000+02:00",
+        "origin_id": "hel_food_005",
+        "destination_id": "hel_place_003",
+        "mode": "walk",
+        "quantity": 2
+      },
+      {
+        "id": "e05",
+        "day": 1,
+        "type": "visit",
+        "reference_id": "hel_place_003",
+        "label": "Amos Rex",
+        "start_at": "2026-12-19T11:00:00+02:00",
+        "end_at": "2026-12-19T12:30:00+02:00",
+        "quantity": 2
+      },
+      {
+        "id": "e06",
+        "day": 1,
+        "type": "transfer",
+        "reference_id": "route_7cdee049ef02f1e39dac97bef4951513bc2cb2a38e956a8dbf4b2d566c300a83",
+        "label": "City transfer",
+        "start_at": "2026-12-19T12:30:00+02:00",
+        "end_at": "2026-12-19T12:42:20.954000+02:00",
+        "origin_id": "hel_place_003",
+        "destination_id": "hel_stay_loc_003",
+        "mode": "walk",
+        "quantity": 2
+      },
+      {
+        "id": "e07",
+        "day": 1,
+        "type": "check_in",
+        "reference_id": "hel_stay_003",
+        "label": "check in",
+        "start_at": "2026-12-19T14:00:00+02:00",
+        "end_at": "2026-12-19T14:30:00+02:00"
+      },
+      {
+        "id": "e08",
+        "day": 1,
+        "type": "transfer",
+        "reference_id": "route_4b6c0fdd079b2fdcdbcbffbb6f3a7146e3c6887c796017957d9a44edfdc92b68",
+        "label": "City transfer",
+        "start_at": "2026-12-19T14:30:00+02:00",
+        "end_at": "2026-12-19T14:36:24.647000+02:00",
+        "origin_id": "hel_stay_loc_003",
+        "destination_id": "hel_food_006",
+        "mode": "walk",
+        "quantity": 2
+      },
+      {
+        "id": "e09",
+        "day": 1,
+        "type": "meal",
+        "reference_id": "hel_food_006",
+        "label": "Savotta",
+        "start_at": "2026-12-19T14:42:00+02:00",
+        "end_at": "2026-12-19T15:57:00+02:00",
+        "quantity": 2,
+        "meal_type": "dinner"
+      },
+      {
+        "id": "e10",
+        "day": 1,
+        "type": "transfer",
+        "reference_id": "route_e3423171fd415d45cbe3782aebf87767fa2353f143fda03c4caa86ebe54e4203",
+        "label": "City transfer",
+        "start_at": "2026-12-19T15:57:00+02:00",
+        "end_at": "2026-12-19T16:03:24.646000+02:00",
+        "origin_id": "hel_food_006",
+        "destination_id": "hel_stay_loc_003",
+        "mode": "walk",
+        "quantity": 2
+      },
+      {
+        "id": "e11",
+        "day": 1,
+        "type": "rest",
+        "reference_id": "hel_stay_003",
+        "label": "rest",
+        "start_at": "2026-12-19T23:00:00+02:00",
+        "end_at": "2026-12-20T05:00:00+02:00"
+      },
+      {
+        "id": "e12",
+        "day": 2,
+        "type": "check_out",
+        "reference_id": "hel_stay_003",
+        "label": "check out",
+        "start_at": "2026-12-20T09:30:00+02:00",
+        "end_at": "2026-12-20T09:50:00+02:00"
+      },
+      {
+        "id": "e13",
+        "day": 2,
+        "type": "transfer",
+        "reference_id": "route_5ddef810c5166c6d7dea43429a787ba21d2bf9069a62906ffecfd58fd9fe4a4b",
+        "label": "City transfer",
+        "start_at": "2026-12-20T09:50:00+02:00",
+        "end_at": "2026-12-20T09:54:31.945000+02:00",
+        "origin_id": "hel_stay_loc_003",
+        "destination_id": "hel_food_003",
+        "mode": "walk",
+        "quantity": 2
+      },
+      {
+        "id": "e14",
+        "day": 2,
+        "type": "meal",
+        "reference_id": "hel_food_003",
+        "label": "Fazer Café Kluuvikatu",
+        "start_at": "2026-12-20T10:00:00+02:00",
+        "end_at": "2026-12-20T10:45:00+02:00",
+        "quantity": 2,
+        "meal_type": "breakfast"
+      },
+      {
+        "id": "e15",
+        "day": 2,
+        "type": "transfer",
+        "reference_id": "route_bd98aa1665c064b1bd0c5f9900f0f9d5eb115a5710338bc6751fd79d90df5326",
+        "label": "City transfer",
+        "start_at": "2026-12-20T10:45:00+02:00",
+        "end_at": "2026-12-20T10:51:51.769000+02:00",
+        "origin_id": "hel_food_003",
+        "destination_id": "hel_place_006",
+        "mode": "walk",
+        "quantity": 2
+      },
+      {
+        "id": "e16",
+        "day": 2,
+        "type": "visit",
+        "reference_id": "hel_place_006",
+        "label": "Helsinki City Museum",
+        "start_at": "2026-12-20T11:00:00+02:00",
+        "end_at": "2026-12-20T12:15:00+02:00",
+        "quantity": 2
+      },
+      {
+        "id": "e17",
+        "day": 2,
+        "type": "transfer",
+        "reference_id": "route_9929bb86b97464c35e868d23be776a59929ae7443dec385f6c51696d9209c5fc",
+        "label": "City transfer",
+        "start_at": "2026-12-20T12:15:00+02:00",
+        "end_at": "2026-12-20T12:25:53.176000+02:00",
+        "origin_id": "hel_place_006",
+        "destination_id": "station_helsinki_central",
+        "mode": "walk",
+        "quantity": 2
+      },
+      {
+        "id": "e18",
+        "day": 2,
+        "type": "buffer",
+        "reference_id": "station_helsinki_central",
+        "label": "Departure buffer",
+        "start_at": "2026-12-20T12:50:00+02:00",
+        "end_at": "2026-12-20T13:10:00+02:00"
+      },
+      {
+        "id": "e19",
+        "day": 2,
+        "type": "transport",
+        "reference_id": "hel_transport_064",
+        "label": "Commuter train R",
+        "start_at": "2026-12-20T13:10:00+02:00",
+        "end_at": "2026-12-20T15:25:00+02:00",
+        "quantity": 2
+      }
+    ],
+    "total_cost_minor": null,
+    "validation_status": "not_checked",
+    "unresolved_items": []
+  },
+  "time_reference": "Europe/Helsinki"
+}

@@ -14,6 +14,7 @@ from .routing.evidence import RouteEvidence, open_routing
 from .routing.locations import LocationCatalog
 from .routing.store import RouteStore
 from .runtime import Limits, Runtime
+from .outcome_metrics import SCORING, score_outcomes
 from .schemas import parse_scenario
 from .checks import validate_trip
 from .checks.snapshot_feasibility import assess_snapshot
@@ -41,10 +42,17 @@ def persist_helsinki_run(directory, config, architecture, scenario_id, client, p
     """Use a new route cache for each architecture/run, including explicit test clients."""
     directory = Path(directory)
     run_id = run_id or directory.name
+    contract = config.get("experiment_contract")
+    extra = {}
+    if contract is not None or config.get("workflow_contract") == "planning_v1" or architecture == "contract_control":
+        from .experiment_contract import settings
+        extra = settings(config, architecture)
     dataset, request = load_pilot_case(config, scenario_id)
     if isinstance(profile, dict) and profile.get("version") == VERSION:
         profile = parse_private(profile)
     if isinstance(profile, PrivateProfile):
+        if architecture != "workflow" and not contract:
+            raise ValueError("Explicit experiment contract required for v2")
         profile.public.check(request)
         profile.target.check(request)
     else:
@@ -56,11 +64,17 @@ def persist_helsinki_run(directory, config, architecture, scenario_id, client, p
     if client.mode != "real" and pricing is None and limits.cost_usd is not None:
         pricing = read_json(ROOT / config["pricing"])
     runtime = Runtime(run_id, directory / "events.jsonl", limits, pricing)
-    if config.get("workflow_contract") in {"sequential_pool", "sequential_pool_v2"}:
+    runtime.implementation_version = extra.get("implementation_version")
+    runtime.intent_submission = runtime.implementation_version == "single_agent_v4"
+    if config.get("workflow_contract") in {"sequential_pool", "sequential_pool_v2", "planning_v1"}:
         from .architectures.sequential_pool import BranchLimits
-        if not isinstance(profile, PrivateProfile) or architecture != "workflow":
+        if not isinstance(profile, PrivateProfile) or (architecture != "workflow" and not contract):
             raise ValueError("Pool requires workflow and explicit v2 profile")
-        runtime.branch_limits = BranchLimits(**config["branching"])
+        if contract and architecture != "workflow":
+            from .experiment_contract import PlanningLimits
+            runtime.branch_limits = PlanningLimits(**config["branching"])
+        else:
+            runtime.branch_limits = BranchLimits(**config["branching"])
         if config["workflow_contract"] == "sequential_pool_v2":
             from .architectures.sequential_pool import Recovery
             runtime.recovery = Recovery(**config["recovery"])
@@ -74,7 +88,7 @@ def persist_helsinki_run(directory, config, architecture, scenario_id, client, p
                                     access_path=access, client=valhalla_client)
     llm = config["llm"]
     snapshot_policy = config.get("snapshot_feasibility_policy")
-    workflow_contract = config.get("workflow_contract", "legacy") if architecture == "workflow" else "legacy"
+    workflow_contract = config.get("workflow_contract", "legacy") if architecture == "workflow" or contract else "legacy"
     manifest = {"run_kind": "helsinki_pilot", "run_id": run_id, "scenario_id": request.id,
                 "architecture": architecture, "mode": client.mode, "mock_client": client.mode != "real",
                 "client_type": type(client).__name__,
@@ -89,19 +103,21 @@ def persist_helsinki_run(directory, config, architecture, scenario_id, client, p
                 "cache_policy": "cold_per_run", "alternative_limit": limit, "limits": jsonable(runtime.limits),
                 "workflow_contract": workflow_contract, "diagnostic_profile": config.get("diagnostic_profile")}
     if isinstance(profile, PrivateProfile):
-        manifest.update(evaluation_mode=VERSION, evaluator_version=VERSION, feature_dictionary=DICTIONARY)
+        manifest.update(evaluation_mode=VERSION, evaluator_version=VERSION, feature_dictionary=DICTIONARY,
+                        scoring_version=SCORING)
     if runtime.schedule_quality:
         manifest["schedule_quality"] = jsonable(runtime.schedule_quality)
     if runtime.branch_limits:
         manifest["branching"] = jsonable(runtime.branch_limits)
         if workflow_contract == "sequential_pool_v2":
             manifest["recovery"] = jsonable(runtime.recovery)
+    manifest.update(extra)
     write_json(directory / "request.json", request)
     write_json(directory / "manifest.json", manifest)
     runtime.event("runner", "run_start", mode=client.mode, cache_policy="cold_per_run", snapshot_id=request.snapshot_id)
     result, details, _, _ = run_one(architecture, request, dataset.catalogs, client, runtime, profile,
                                    routing=routing, route_evidence=evidence, alternative_limit=limit, snapshot_policy=snapshot_policy,
-                                   workflow_contract=workflow_contract)
+                                   workflow_contract=workflow_contract, experiment_contract=contract)
     for key in ("routing_tools", "valhalla_http_attempts", "route_cache_hits"):
         result.resources.setdefault(key, 0)
     saved = result.to_dict()
@@ -111,6 +127,8 @@ def persist_helsinki_run(directory, config, architecture, scenario_id, client, p
                 "final_route_ids": sorted({event["reference_id"] for plan in [*result.plans, *result.snapshot_plans, *(row["plan"] for row in result.conditional_plans)]
                                            for event in plan["items"] if event["type"] == "transfer"})})
     evaluation = _evaluate(dataset, request, saved, profile, evidence, limit, snapshot_policy, details)
+    if manifest.get("scoring_version") == SCORING:
+        evaluation = score_outcomes(evaluation, manifest["limits"])
     write_json(directory / "evaluation.json", evaluation)
     write_json(directory / "summary.json", {"mode": client.mode, "status": result.status, **result.resources})
     seal_run(directory)
@@ -131,6 +149,11 @@ def _evaluate(dataset, request, result, profile, evidence, limit, snapshot_polic
                 public = disclose(public, topic, value)
             if details["selection_v2"] is not None:
                 repeated = evaluator.select(details["submitted_plans"], public, limit)
+                if "reporting_version" in result["resources"]:
+                    from .experiment_contract import report_counts
+                    counts = report_counts(repeated, details["submitted_plans"])
+                    if any(result["resources"].get(k) != v for k, v in counts.items()):
+                        raise ValueError("V2 submission counts differ on replay")
                 if digest(repeated) != digest(details["selection_v2"]):
                     raise ValueError("Public selection differs on replay")
                 if (result["snapshot_plans"] or result["status"] not in {"budget_exhausted", "resource_limit", "error"}) and (
@@ -157,6 +180,11 @@ def replay_helsinki_run(directory, config, profile=None):
     if not verify_run(directory):
         raise ValueError("Helsinki run artifacts are incomplete or changed")
     manifest = read_json(directory / "manifest.json")
+    if "experiment_contract" in manifest or "experiment_contract" in config:
+        from .experiment_contract import settings
+        expected = settings(config, manifest["architecture"])
+        if any(manifest.get(k) != v for k, v in expected.items()):
+            raise ValueError("Replay protocol differs from sealed run")
     if manifest.get("run_kind") != "helsinki_pilot":
         raise ValueError("Expected a Helsinki pilot run")
     dataset, request = load_pilot_case(config, manifest["scenario_id"])
@@ -183,9 +211,12 @@ def replay_helsinki_run(directory, config, profile=None):
     evidence = RouteEvidence(store, locations, dataset.manifest, dataset.fares)
     if list(store.ids()) != read_json(directory / "route_index.json")["route_ids"]:
         raise ValueError("Saved route index differs")
-    return _evaluate(dataset, request, read_json(directory / "result.json"), profile, evidence,
-                     manifest["alternative_limit"], manifest.get("snapshot_feasibility_policy"),
-                     read_json(directory / "candidates.json") if isinstance(profile, PrivateProfile) else None)
+    report = _evaluate(dataset, request, read_json(directory / "result.json"), profile, evidence,
+                       manifest["alternative_limit"], manifest.get("snapshot_feasibility_policy"),
+                       read_json(directory / "candidates.json") if isinstance(profile, PrivateProfile) else None)
+    if "scoring_version" not in manifest:
+        return report
+    return score_outcomes(report, manifest["limits"], version=manifest["scoring_version"])
 
 
 def local_helsinki_run(config, architecture, scenario_id, split, run_id):

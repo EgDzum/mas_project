@@ -18,6 +18,10 @@ def aggregate_v2(strata, reports, repeats=3, *, verified_refusals=()):
         raise ValueError("Undeclared run or missing certificate source")
     if len({(r.get("architecture"), r.get("mode")) for r in reports.values()}) > 1:
         raise ValueError("Mixed architectures or execution modes")
+    from .outcome_metrics import SCORING, PREVIOUS_SCORING, EXCLUDED
+    versions = {r.get("scoring_version") for r in reports.values()}
+    if len(versions) > 1 or versions - {None, SCORING, PREVIOUS_SCORING}:
+        raise ValueError("Mixed or unsupported scoring versions")
     for (sid, i), r in reports.items():
         if r["version"] != VERSION or r.get("scenario_id", sid) != sid:
             raise ValueError("Incompatible evaluation")
@@ -34,9 +38,19 @@ def aggregate_v2(strata, reports, repeats=3, *, verified_refusals=()):
         values = {name: mean(m.get(name, 0) for m in metrics) if metrics else None
                   for policy in ("Strict", "Snapshot") for k in (1, 5, 10)
                   for field in ("Feasible", "Success", "Utility", "UtilityUpper")
-                  for name in [f"{policy}{field}@{k}"]}
+                  for name in [f"{policy}{field}@{k}"] if name not in EXCLUDED}
         feasible = [m["SnapshotUtility@10"] for m in metrics if m.get("SnapshotFeasible@10")]
-        return dict(n=len(keys), missing=len(keys-set(reports)), feasible_n=len(positive),
+        extra = {}
+        if versions & {SCORING, PREVIOUS_SCORING}:
+            observed = [reports[k]["process"] for k in keys if k in reports]
+            rates = {name: sum(p[field] for p in observed)/len(keys) for name, field in
+                     (("CompletionRate", "completed"), ("ResourceLimitRate", "resource_limit"),
+                      ("ErrorRate", "error"), ("OtherStopRate", "other_stop"), ("DeliveryRate", "delivered"))}
+            rates["MissingRate"] = (len(keys)-len(observed))/len(keys)
+            legacy = {key: sum(reports[k]["legacy_metrics"].get(key, 0) for k in positive if k in reports)
+                      / len(positive) if positive else None for key in values}
+            extra.update(scoring_version=next(iter(versions)), process=rates, legacy_metrics=legacy)
+        return dict(**extra, n=len(keys), missing=len(keys-set(reports)), feasible_n=len(positive),
                     metrics=values, conflict_n=len(negatives),
                     refusal_rate=correct/len(negatives) if negatives else None,
                     all_plan_success=hits/len(keys), all_correct=(hits+correct)/len(keys),
@@ -50,6 +64,7 @@ def aggregate_v2(strata, reports, repeats=3, *, verified_refusals=()):
 
 
 def export_runs(runs, output, include_test=False):
+    from .outcome_metrics import comparison_metrics
     rows = []
     for path in sorted(Path(runs).glob("*/evaluation.json")):
         value = read_json(path)
@@ -57,12 +72,14 @@ def export_runs(runs, output, include_test=False):
             continue
         rows.append({k: value[k] for k in ("run_id", "scenario_id", "architecture", "mode")} | {
             "evaluation_mode": value.get("evaluation_mode", "strict"), "assumptions_hash": value.get("assumptions_hash")} | {
-            k: v for k, v in value["metrics"].items() if not isinstance(v, (list, dict))} |
+            k: v for k, v in comparison_metrics(value["metrics"]).items() if not isinstance(v, (list, dict))} |
                     {"trace_file": str(path.parent / "events.jsonl")})
+        if "scoring_version" in value:
+            rows[-1].update(scoring_version=value["scoring_version"], status=value["status"], **value["process"])
     root = Path(output)
     if len({row["mode"] for row in rows}) > 1:
         raise ValueError("Do not mix real and synthetic results in one report")
-    if len({(row["evaluation_mode"], row["assumptions_hash"]) for row in rows}) > 1:
+    if len({(row["evaluation_mode"], row["assumptions_hash"], row.get("scoring_version")) for row in rows}) > 1:
         raise ValueError("Do not mix evaluation environments in one report")
     write_json(root / "runs.json", rows)
     keys = sorted(set().union(*(r.keys() for r in rows))) if rows else ["run_id", "scenario_id", "architecture", "mode"]
@@ -76,13 +93,14 @@ def export_runs(runs, output, include_test=False):
 def build_report(source, output):
     rows = read_json(Path(source) / "runs.json")
     modes = {r["mode"] for r in rows}
-    environments = {(r.get("evaluation_mode", "strict"), r.get("assumptions_hash")) for r in rows}
+    environments = {(r.get("evaluation_mode", "strict"), r.get("assumptions_hash"), r.get("scoring_version"))
+                    for r in rows}
     if len(environments) > 1:
         raise ValueError("Do not mix evaluation environments in one report")
     if len(modes) > 1:
         raise ValueError("Do not mix real and synthetic results in one report")
     mode = next(iter(modes), "no_data")
-    evaluation_mode = next(iter(environments), ("strict", None))[0]
+    evaluation_mode = next(iter(environments), ("strict", None, None))[0]
     groups = defaultdict(list)
     for row in rows:
         groups[row["architecture"]].append(row)

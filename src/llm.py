@@ -48,11 +48,47 @@ def validate_strict_schema(schema):
     visit(schema, "$", root=True)
 
 
-def input_reservations(payload, encoder=None):
+def _reasoning_projection(message, events):
+    """Estimate only. Keep the actual assistant message and ciphertext intact."""
+    details = message.get("reasoning_details")
+    if message.get("role") != "assistant" or not isinstance(details, list):
+        return message, 0
+    projected = [dict(d, data="") if isinstance(d, dict) and d.get("type") == "reasoning.encrypted"
+                 and d.get("format") == "openai-responses-v1" and isinstance(d.get("data"), str)
+                 else d for d in details]
+    if projected == details:
+        return message, 0
+    for event in reversed(events):
+        if (event["kind"] != "llm_response" or event.get("provider_upstream") != "OpenAI"
+                or event.get("model") not in {"openai/gpt-5.4", "openai/gpt-5.4-2026-03-05"}):
+            continue
+        usage = event.get("usage") or {}
+        tokens, total = usage.get("reasoning_tokens"), usage.get("output_tokens")
+        choices = (event.get("raw") or {}).get("choices") or []
+        if (type(tokens) is int and type(total) is int and 0 <= tokens <= total
+                and len(choices) == 1 and choices[0]["message"].get("reasoning_details") == details):
+            return dict(message, reasoning_details=projected), tokens
+    return message, 0
+
+
+def input_reservations(payload, encoder=None, *, events=()):
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     conservative = len(serialized.encode("utf-8")) + 1024
     estimated = math.ceil(len(encoder.encode_ordinary(serialized)) * 1.25) + 1024 if encoder else conservative
-    return estimated, max(estimated, conservative)
+    monetary = max(estimated, conservative)
+    if encoder and payload.get("model") == "openai/gpt-5.4" and events:
+        # Ciphertext is transport metadata. Only discount previously accounted
+        # assistant blocks, charging their originating reasoning usage instead.
+        messages, charge = [], 0
+        for original in payload.get("messages", []):
+            message, tokens = _reasoning_projection(original, events)
+            charge += tokens
+            messages.append(message)
+        if messages != payload.get("messages", []):
+            projected = json.dumps(dict(payload, messages=messages), ensure_ascii=False, separators=(",", ":"),
+                                   allow_nan=False)
+            estimated = min(estimated, math.ceil((len(encoder.encode_ordinary(projected)) + charge) * 1.25) + 1024)
+    return estimated, monetary
 
 
 def load_tokenizer(name):
@@ -169,7 +205,10 @@ class OpenAIClient:
                     calls.append({"id": call["call_id"], "type": "function",
                                   "function": {"name": call["name"], "arguments": call["arguments"]}})
                     index += 1
-                result.append({"role": "assistant", "content": None, "tool_calls": calls})
+                previous = item.get("assistant_context", {})
+                result.append({"role": "assistant", "content": None, "tool_calls": calls,
+                               **{k: previous[k] for k in ("reasoning_details", "reasoning", "content")
+                                  if k in previous}})
                 continue
             if item.get("type") == "function_call_output":
                 result.append({"role": "tool", "tool_call_id": item["call_id"], "content": item["output"]})
@@ -205,9 +244,13 @@ class OpenAIClient:
                 validate_strict_schema(schema)
             for tool in tools:
                 validate_strict_schema(tool["parameters"])
+        generation = dict(generation)
+        extra = {"provider": self.config["provider_routing"]}
+        if "reasoning" in generation:
+            extra["reasoning"] = generation.pop("reasoning")
         args = {"model": self.config["model"], "messages": self._chat_messages(messages),
                 "max_tokens": maximum, "stream": False, **generation,
-                "extra_body": {"provider": self.config["provider_routing"]}}
+                "extra_body": extra}
         if tools or not diagnostic:
             args["tools"] = self._chat_tools(tools)
         if schema:
@@ -239,6 +282,9 @@ class OpenAIClient:
             raise APIUnavailable("Malformed OpenRouter message")
         if finish == "tool_calls" and not output:
             raise APIUnavailable("OpenRouter finished with tool_calls but sent none")
+        if output and "reasoning" in self.config.get("generation", {}):
+            output[0]["assistant_context"] = {k: message[k] for k in ("reasoning_details", "reasoning", "content")
+                                              if message.get(k) is not None}
         if text and not output:
             output = [{"role": "assistant", "content": text}]
         return Reply(output, text, usage, value.get("model"))
@@ -246,7 +292,7 @@ class OpenAIClient:
     def generate(self, messages, tools, runtime, actor, schema=None):
         payload = self.payload(messages, tools, schema, runtime.limits.max_output_tokens)
         wire = {**{k: v for k, v in payload.items() if k != "extra_body"}, **payload.get("extra_body", {})}
-        estimated, monetary = input_reservations(wire, self.encoder)
+        estimated, monetary = input_reservations(wire, self.encoder, events=runtime.events)
         output_key = "max_tokens" if self.transport == "chat_completions" else "max_output_tokens"
         context = self.config.get("context_window")
         ceiling = min(runtime.limits.max_output_tokens, self.config.get("max_completion_tokens", runtime.limits.max_output_tokens))
@@ -283,6 +329,17 @@ class OpenAIClient:
                 response = send(**payload, timeout=min(self.config.get("timeout_seconds", 60), remaining))
                 value = response.model_dump(mode="json")
                 usage = self._chat_usage(value.get("usage")) if self.transport == "chat_completions" else value.get("usage")
+                if self.transport == "chat_completions" and usage and "reasoning" in self.config.get("generation", {}):
+                    prompt = value["usage"].get("prompt_tokens_details") or {}
+                    if isinstance(prompt, dict):
+                        usage["input_tokens_details"]["cached_tokens"] = prompt.get("cached_tokens")
+                    breakdown = value["usage"].get("completion_tokens_details")
+                    reasoning = breakdown.get("reasoning_tokens") if isinstance(breakdown, dict) else None
+                    total = usage["output_tokens"]
+                    known = type(reasoning) is int and type(total) is int and 0 <= reasoning <= total
+                    text_only = known and not (breakdown.get("audio_tokens") or breakdown.get("rejected_prediction_tokens"))
+                    usage.update(reasoning_tokens=reasoning if known else None,
+                                 visible_output_tokens=total-reasoning if text_only else None)
                 decoded, decode_error = None, None
                 try:
                     decoded = self._decode_reply(response, value, usage)

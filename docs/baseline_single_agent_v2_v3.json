@@ -1,0 +1,30 @@
+{
+  "single_agent_v2": {
+    "run_id": "helsinki_smoke_01-task27-single-01",
+    "path": "runs/helsinki-openrouter/helsinki_smoke_01-task27-single-01/full",
+    "config": "configs/helsinki.openrouter-single-v2.toml",
+    "prompt": "prompts/single_agent_v2.txt",
+    "config_sha256": "8147b2835dbcbdca908526e1b0c977508dde5eb8229cab1ef21f08a1df201bd8",
+    "prompt_sha256": "ae2e34c9c87590bd51b9734760b5a2ac7f237b32a32c4ee311c0f2e348e2811f",
+    "configuration_hash": "54c2e2333a1ba73d093fc8ae70a8b8d6989b2b6e42b7fad662462addfa00a74a",
+    "code_hash": "fe056b87db2dad5b6d9d6a93399f0a01562e1c95b2e7be038987a96d7460b40c",
+    "seal_sha256": "47cfae9cbed47fd02b7080ca57d56bc5e8295268312c70e95e30bb356db435d4",
+    "events_sha256": "76b0d8a080f8b98f3392b73a9a907769b8ee8c8146308100fa55ed2b6ca1a823",
+    "status": "resource_limit",
+    "stop": "tools"
+  },
+  "single_agent_v3": {
+    "run_id": "helsinki_smoke_01-task29-single-01",
+    "path": "runs/helsinki-openrouter/helsinki_smoke_01-task29-single-01/full",
+    "config": "configs/helsinki.openrouter-single-v3.toml",
+    "prompt": "prompts/single_agent_v3.txt",
+    "config_sha256": "ef6fa2eda91a964501972c5aa0dd4bf053da7ff4ed01bdb94b9d8d83246a8643",
+    "prompt_sha256": "6f2484ce44c697f8d968bd04bd8b95e43c08beed24ccb2ffe097d32133b394de",
+    "configuration_hash": "2437869528ec34fac894bc2e671b4afa06f054870cc4b6d53ecadbaf58c473de",
+    "code_hash": "20e3969d71b8badae7457c7e507904255156cf7b81520f168e30483d58686991",
+    "seal_sha256": "17b986ed1aee26ed955b6a1d79232c07dbee5698b5d51d53be4ac26fe21dff0d",
+    "events_sha256": "dc79e2d6a689abcf43be9ae7ea06efbd3eb21e92cd8363e13eba1def41665a53",
+    "status": "resource_limit",
+    "stop": "token_reservation"
+  }
+}

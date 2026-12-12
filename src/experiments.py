@@ -96,10 +96,19 @@ def validate_case(root, case, catalogs, request, *, context=None):
 
 
 def run_one(architecture, request, catalogs, client, runtime, profile, *, changes=None, context=None,
-            routing=None, route_evidence=None, alternative_limit=None, snapshot_policy=None, workflow_contract="legacy"):
+            routing=None, route_evidence=None, alternative_limit=None, snapshot_policy=None, workflow_contract="legacy",
+            experiment_contract=None):
     """Does not load private files. Test clients must be supplied explicitly."""
     from .profiles_v2 import AtomicSimulator, PrivateProfile
     v2 = isinstance(profile, PrivateProfile)
+    if v2 and architecture != "workflow" and not experiment_contract:
+        raise ValueError("Explicit experiment contract required for v2")
+    if experiment_contract is not None or workflow_contract == "planning_v1" or architecture == "contract_control":
+        from .experiment_contract import check_run, scripted_control, report_counts
+        if not v2 or changes or routing is None or route_evidence is None or route_evidence.store.ids():
+            raise ValueError("Expected a frozen v2 run with cold route store")
+        check_run(architecture, experiment_contract, workflow_contract, runtime, client, alternative_limit,
+                  request, catalogs, profile, route_evidence)
     if v2:
         from .evaluator_v2 import EvaluatorV2, POLICY
         if snapshot_policy != POLICY or not route_evidence or context or (changes and workflow_contract not in {"sequential_pool", "sequential_pool_v2"}):
@@ -129,7 +138,8 @@ def run_one(architecture, request, catalogs, client, runtime, profile, *, change
             registry.request_version = version
             rejected, submitted = [], []
             validation_start = len(validation_log)
-            submission = PLANNERS[architecture]().run(client, registry)
+            submission = (scripted_control(client, registry) if architecture == "contract_control"
+                          else PLANNERS[architecture]().run(client, registry))
             submitted = submission["plans"]
             runtime.event("runner", "submission", request_version=version, submission=submission)
             if v2:
@@ -139,7 +149,7 @@ def run_one(architecture, request, catalogs, client, runtime, profile, *, change
                 result.explanation, result.unresolved = submission["explanation"], submission["unresolved"]
                 result.status = submission["status"]
                 limited = result.status in {"budget_exhausted", "resource_limit", "error"}
-                if not limited or workflow_contract in {"sequential_pool", "sequential_pool_v2"}:
+                if not limited or workflow_contract in {"sequential_pool", "sequential_pool_v2", "planning_v1"}:
                     result.snapshot_plans = selection["final"]
                     result.plans = [submitted[i] for i in selection["selected"] if selection["checks"][i]["strict"]]
                 if not limited:
@@ -203,6 +213,8 @@ def run_one(architecture, request, catalogs, client, runtime, profile, *, change
         result.resources["submitted_snapshot_valid_fraction"] = selection["valid_fraction"] if selection else 0
     if route_evidence:
         details["validation"] = validation_log
+    if experiment_contract:
+        result.resources.update(report_counts(selection, submitted))
     return result, details, registry.request, registry.catalogs
 
 

@@ -75,7 +75,8 @@ def cover(registry, evidence, bounds, return_by=None, *, revisit=False):
                 filters = dict(direction="return", service_date=info["date"],
                                departure_time_from=clock(lower), departure_time_to=clock(ceiling))
                 args = dict(filters_json=json.dumps(filters), limit=min(6, rt.limits.search_page_size), offset=0)
-                rt.attempt_tool()
+                if getattr(registry, "planning", None) is None:
+                    rt.attempt_tool()
                 start = len(rt.events)
                 page = registry.execute("search_transport", args, actor="coverage", model_page=True)
                 evidence.collect(rt.events[start:])

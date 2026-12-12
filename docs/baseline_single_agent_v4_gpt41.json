@@ -1,0 +1,35 @@
+{
+  "control": {
+    "run_id": "helsinki_smoke_01-task31-single-01",
+    "request_hash": "e1bb2700f9534c64d86e4e22d6f1ed134c61cb1af22e258f93e39d69ee322902",
+    "profile_hash": "45d6d32f4ae60fafdfabc2bd05fb8dc3b6456370560166d0e614eb7e635450a1",
+    "code_hash": "dea4fd3ce54dcace936a9716c6e2a292e5d829faf9295ed282d14294f5111106",
+    "snapshot_hash": "3e258f7ecb064987bb7f20c7ad21b14f2367a41126999517fb5d94b8124bf5f3",
+    "snapshot_manifest_hash": "dd50a4c4e9483ac5a006b64148ce094eb0f3330c87c574110bca67b5b72ecacf",
+    "configuration_hash": "45b20c89227730463760621d28aab69313e99fe2b192aeada98b53bf041c857f",
+    "routing_access_hash": "8909faa08e5098af2484c56323b92258ae4c060623a4b34e44bfdb93d321af0c",
+    "implementation_version": "single_agent_v4"
+  },
+  "graph_hash": "1da13cc1273aeaaa015d4196fc1105dd4b3f60fc1373cfdf0c1bda4d0b2026b1",
+  "tools_hash": "4e59d941e4cf415e9e49f60c26fcedc66a9d18656dd4ffce5f895a2dbe7f3b99",
+  "prompt_hash": "7a3837232c91ccbd55cc4b3dffabbfc47411c38e80bce60720184ba8174f3e7c",
+  "seal_sha256": "e55918d8c5a5fce23a20e8896fa5d20fbc4a9905c6b573c45457ca9e0c5a1903",
+  "events_sha256": "1d128fbe58cb8ce3205ae1b8813a710e4a5851bade8e6938688849a45097a570",
+  "files_sha256": {
+    "prompts/single_agent_v4.txt": "f65c2174ed88dd6bbe9a32ad31917d589b56c752270bd471f48e5f779520ac59",
+    "src/planning.py": "3441f10dd301c1a3fe5d26c6a65c41839f0639ad0a9df1e46723bd1f50266baf",
+    "src/planning_memory.py": "282a176bc642c84eafe9a05f3614496442ba1685bfa0e2434d428551ffcc83b0",
+    "src/intent_adapter.py": "2cd95917349e31eef1a1ee226fe2d9b5f7f624f0f68b8720363e6cbab237488d",
+    "src/temporal.py": "ccb7cd0a96c4cdbc6754b83da8696794afd480f57211f5ae167d4be89dac30bf",
+    "src/validator.py": "c1061134d92e9681cc8b5de34c376b78bf5ab154bf7a1dbc3b0a1dbe1323b948",
+    "src/checks/trip.py": "2de474415fead545ee9f57688e931d5b7fd8fcf0e1e455a0794d6521376b2db0",
+    "src/evaluator.py": "d077ad3e6fce6b7923a1ad0d062288aa44891f94d9202367793eca7cb456bb88",
+    "src/evaluator_v2.py": "a059fd11c23b0358bbf07cc4165fc939215fb7ffb60f8a46a4ec27780d3daf6e",
+    "src/tools.py": "87f36befc7ea52cc1a5e7a09a8871b68ae67345072216bb015bbfd493de8ea1b",
+    "src/selection.py": "0211c175d1c32085b10fa6f864d345f1690522410071dde9b94ae4efb0cd95e2",
+    "src/architectures/plan_compiler.py": "06baa95fe16eabea154330d8c39afafb7abb722b94e7529928bf3601b2b8289a",
+    "src/architectures/single_agent_v2.py": "51d26979f856d754584a377d1664fd833b66898ba1bdb672fb3b852c557cafe6",
+    "src/architectures/single_agent_v3.py": "20a98f8d52dbfd1a4a26b1ee662f072816f0744bf27821929941cfae86859a34",
+    "src/architectures/single_agent_v4.py": "3120ffad51f4b7ba6215a9d93585b9ef5a98e0a440bb9ebfd29ea8b1db56c8f5"
+  }
+}
