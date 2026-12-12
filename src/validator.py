@@ -360,7 +360,7 @@ def _transfer_endpoints_check(dataset: LoadedDataset, indexes: _Indexes) -> Chec
     return _check("transfer_endpoint_references", "Все from_id/to_id перемещений ссылаются на известные точки.", violations)
 
 
-def _event_reference_check(dataset: LoadedDataset, indexes: _Indexes) -> CheckResult:
+def _event_reference_check(dataset: LoadedDataset, indexes: _Indexes, routes=None) -> CheckResult:
     missing = _missing(dataset, [*CATALOG_KINDS, "plan"])
     if missing:
         return _check(
@@ -376,7 +376,11 @@ def _event_reference_check(dataset: LoadedDataset, indexes: _Indexes) -> CheckRe
         expected_label = ""
         if event.type in expected_kind:
             kind = expected_kind[event.type]
-            valid = indexes.has_unique(kind, event.reference_id)
+            if kind == "transfers" and event.reference_id.startswith("route_"):
+                saved = (routes or {}).get(event.id)
+                valid = saved is not None and saved.route_id == event.reference_id
+            else:
+                valid = indexes.has_unique(kind, event.reference_id)
             expected_label = kind
         elif event.type in {"check_in", "check_out", "included_breakfast", "luggage_drop", "luggage_pickup"}:
             valid = event.reference_id == dataset.plan.selected_stay.reference_id and indexes.has_unique(
@@ -387,6 +391,7 @@ def _event_reference_check(dataset: LoadedDataset, indexes: _Indexes) -> CheckRe
             valid = event.reference_id in indexes.stations or any(
                 indexes.has_unique(kind, event.reference_id) for kind in ("stays", "places", "food")
             )
+            valid = valid or any(event.reference_id in (r.origin_id, r.destination_id) for r in (routes or {}).values())
             expected_label = "известная точка маршрута"
         if valid:
             continue
@@ -509,7 +514,7 @@ def _interval_checks(dataset: LoadedDataset) -> tuple[CheckResult, CheckResult, 
     return interval_result, overlap_result, len(valid)
 
 
-def validate_plan(dataset: LoadedDataset) -> ValidationReport:
+def validate_plan(dataset: LoadedDataset, *, routes=None) -> ValidationReport:
     """Validate a loaded dataset and return a structured result without printing."""
 
     indexes = _build_indexes(dataset)
@@ -522,7 +527,7 @@ def validate_plan(dataset: LoadedDataset) -> ValidationReport:
         _selected_stay_check(dataset, indexes),
         _required_places_check(dataset, indexes),
         _transfer_endpoints_check(dataset, indexes),
-        _event_reference_check(dataset, indexes),
+        _event_reference_check(dataset, indexes, routes),
         interval_result,
         overlap_result,
     ]

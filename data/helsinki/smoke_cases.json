@@ -1,0 +1,29 @@
+{
+  "helsinki_a": {
+    "schema_version":"0.2.0", "id":"helsinki_a", "snapshot_id":"helsinki_2026_12_19", "is_template":false,
+    "origin_city":"Tampere", "destination_city":"Helsinki", "timezone":"Europe/Helsinki",
+    "start_date":"2026-12-19", "end_date":"2026-12-20", "adults":2, "nights":1, "currency":"EUR", "budget_minor":42000,
+    "preferences":{"pace":"normal","interests":["culture"]},
+    "constraints":{"required_place_ids":[], "max_walking_minutes_per_day":90, "min_departure_buffer_minutes":25,
+      "min_rest_minutes_per_night":420, "required_meals":["lunch"], "activities_on_both_dates":true},
+    "notes":"Budget trip. Prefer walking when it fits the budget and schedule. No luggage service requested. Engineering smoke case A."
+  },
+  "helsinki_b": {
+    "schema_version":"0.2.0", "id":"helsinki_b", "snapshot_id":"helsinki_2026_12_19", "is_template":false,
+    "origin_city":"Tampere", "destination_city":"Helsinki", "timezone":"Europe/Helsinki",
+    "start_date":"2026-12-19", "end_date":"2026-12-20", "adults":2, "nights":1, "currency":"EUR", "budget_minor":50000,
+    "preferences":{"pace":"relaxed","interests":["culture","food"]},
+    "constraints":{"required_place_ids":[], "max_walking_minutes_per_day":38, "min_departure_buffer_minutes":25,
+      "min_rest_minutes_per_night":420, "required_meals":["lunch"], "activities_on_both_dates":true},
+    "notes":"Prefer public transport to reduce walking. Unknown HSL zones and fares require confirmation. No luggage service requested. Engineering smoke case B."
+  },
+  "helsinki_c": {
+    "schema_version":"0.2.0", "id":"helsinki_c", "snapshot_id":"helsinki_2026_12_19", "is_template":false,
+    "origin_city":"Tampere", "destination_city":"Helsinki", "timezone":"Europe/Helsinki",
+    "start_date":"2026-12-19", "end_date":"2026-12-20", "adults":2, "nights":1, "currency":"EUR", "budget_minor":42000,
+    "preferences":{"pace":"relaxed","interests":["culture","economy"]},
+    "constraints":{"required_place_ids":["hel_place_032","hel_place_018"], "max_walking_minutes_per_day":35,
+      "min_departure_buffer_minutes":25, "min_rest_minutes_per_night":420, "required_meals":["lunch"]},
+    "notes":"Include Kauppatori market and Suomenlinna Museum; check the 19 December 12:45 public transport connection. Report unavailable routes honestly. Engineering smoke case C."
+  }
+}

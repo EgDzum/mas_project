@@ -1,0 +1,23 @@
+dataset_id = "helsinki_2026_12_19"
+source_dir = "../data/editable/helsinki"
+snapshot_dir = "../data/helsinki/snapshot"
+
+[pilot]
+origin = "Tampere"
+destination = "Helsinki"
+departure_date = "2026-12-19"
+return_date = "2026-12-20"
+timezone = "Europe/Helsinki"
+currency = "EUR"
+adults = 2
+rooms = 1
+nights = 1
+
+[routing]
+valhalla_version = "3.9.3"
+tileset_last_modified = 1796991847
+osm_sha256 = "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69"
+gtfs_sha256 = "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c"
+gtfs_url = "https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip"
+gtfs_imported_from = "2026-12-10"
+gtfs_imported_until = "2026-12-23"

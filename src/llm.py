@@ -12,6 +12,59 @@ class APIUnavailable(RuntimeError):
     pass
 
 
+def validate_strict_schema(schema):
+    """Check the closed subset emitted by the diagnostic contracts."""
+    kinds = {"object", "array", "string", "integer", "number", "boolean", "null"}
+    allowed = {"type", "properties", "required", "additionalProperties", "items", "anyOf", "enum",
+               "description", "minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems"}
+
+    def visit(node, path, *, root=False):
+        if not isinstance(node, dict) or node.keys() - allowed:
+            raise APIUnavailable(f"Unsupported structured schema at {path}")
+        if "anyOf" in node:
+            variants = node["anyOf"]
+            if root or "type" in node or not isinstance(variants, list) or not variants:
+                raise APIUnavailable(f"Invalid anyOf at {path}")
+            for index, variant in enumerate(variants):
+                visit(variant, f"{path}.anyOf[{index}]")
+            return
+        kind = node.get("type")
+        types = kind if isinstance(kind, list) else [kind]
+        if (not types or any(not isinstance(value, str) or value not in kinds for value in types)
+                or (len(types) > 1 and (len(types) != 2 or "null" not in types))
+                or (root and kind != "object")):
+            raise APIUnavailable(f"Unsupported structured type at {path}")
+        if "object" in types:
+            properties, required = node.get("properties"), node.get("required")
+            if (not isinstance(properties, dict) or not isinstance(required, list) or
+                    any(not isinstance(name, str) for name in required) or len(required) != len(properties) or
+                    set(required) != set(properties) or node.get("additionalProperties") is not False):
+                raise APIUnavailable(f"Structured object must require all fields and close its properties at {path}")
+            for name, child in properties.items():
+                visit(child, f"{path}.{name}")
+        if "array" in types:
+            visit(node.get("items"), f"{path}[]")
+
+    visit(schema, "$", root=True)
+
+
+def input_reservations(payload, encoder=None):
+    serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    conservative = len(serialized.encode("utf-8")) + 1024
+    estimated = math.ceil(len(encoder.encode_ordinary(serialized)) * 1.25) + 1024 if encoder else conservative
+    return estimated, max(estimated, conservative)
+
+
+def load_tokenizer(name):
+    if not name:
+        return None
+    try:
+        import tiktoken
+    except ImportError:
+        return None
+    return tiktoken.get_encoding(name)
+
+
 @dataclass
 class Reply:
     output: list[dict] = field(default_factory=list)
@@ -49,7 +102,6 @@ class OpenAIClient:
         if not config.get("model"):
             raise APIUnavailable("Set an exact model ID before real runs")
         provider = config.get("provider", "openai")
-        transport = config.get("transport", "responses")
         if provider not in {"openai", "openrouter"}:
             raise APIUnavailable("Unsupported LLM provider")
         expected = ({"transport": "chat_completions", "base_url": "https://openrouter.ai/api/v1",
@@ -75,13 +127,16 @@ class OpenAIClient:
             raise APIUnavailable("retry_backoff_seconds must be finite and between zero and ten")
         routing = config.get("provider_routing", {})
         if provider == "openrouter":
-            if set(routing) - {"order", "allow_fallbacks", "require_parameters"}:
+            if set(routing) - {"order", "only", "allow_fallbacks", "require_parameters"}:
                 raise APIUnavailable("Unsupported OpenRouter provider routing option")
             if (not isinstance(routing.get("order"), list) or
                     not routing["order"] or not all(isinstance(v, str) and v for v in routing["order"]) or
                     type(routing.get("allow_fallbacks")) is not bool or
                     type(routing.get("require_parameters")) is not bool):
                 raise APIUnavailable("OpenRouter routing must explicitly define order, fallbacks and parameter support")
+            only = routing.get("only", routing["order"])
+            if not isinstance(only, list) or not only or not all(isinstance(v, str) and v for v in only):
+                raise APIUnavailable("Invalid OpenRouter provider allowlist")
         try:
             import openai
         except ImportError as exc:
@@ -93,7 +148,8 @@ class OpenAIClient:
         self.client = openai.OpenAI(**client_args)
         self.config = config
         self.provider = provider
-        self.transport = transport
+        self.transport = expected["transport"]
+        self.encoder = load_tokenizer(config.get("tokenizer"))
 
     @staticmethod
     def _chat_tools(tools):
@@ -130,66 +186,139 @@ class OpenAIClient:
             return None
         details = usage.get("prompt_tokens_details") or {}
         return {"input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens"),
-                "input_tokens_details": {"cached_tokens": details.get("cached_tokens", 0)}}
+                "provider_cost_usd": usage.get("cost"),
+                "input_tokens_details": {"cached_tokens": details.get("cached_tokens", 0) if isinstance(details, dict) else None}}
 
-    def _request(self, messages, tools, schema, maximum, timeout):
+    def payload(self, messages, tools, schema, maximum):
         generation = self.config.get("generation", {})
         if self.transport == "responses":
             args = {"model": self.config["model"], "input": messages, "tools": tools,
                     "max_output_tokens": maximum, "store": False, "truncation": "disabled", **generation}
             if schema:
                 args["text"] = {"format": {"type": "json_schema", "name": "result", "strict": True, "schema": schema}}
-            response = self.client.responses.create(**args, timeout=timeout)
-            value = response.model_dump(mode="json")
-            return response, value, value.get("usage"), value.get("output"), response.output_text, value.get("status")
+            return args
+        diagnostic = self.config.get("diagnostic_wire_checks", False)
+        if diagnostic:
+            if schema and tools:
+                raise APIUnavailable("Discovery tools and submission schema require separate requests")
+            if schema:
+                validate_strict_schema(schema)
+            for tool in tools:
+                validate_strict_schema(tool["parameters"])
         args = {"model": self.config["model"], "messages": self._chat_messages(messages),
-                "tools": self._chat_tools(tools), "max_tokens": maximum, "stream": False, **generation,
+                "max_tokens": maximum, "stream": False, **generation,
                 "extra_body": {"provider": self.config["provider_routing"]}}
+        if tools or not diagnostic:
+            args["tools"] = self._chat_tools(tools)
         if schema:
             args["response_format"] = {"type": "json_schema", "json_schema": {
                 "name": "result", "strict": True, "schema": schema}}
-        response = self.client.chat.completions.create(**args, timeout=timeout)
-        value = response.model_dump(mode="json")
+        return args
+
+    def _decode_reply(self, response, value, usage):
+        if self.transport == "responses":
+            if value.get("status") != "completed":
+                raise APIUnavailable("Provider response did not complete")
+            return Reply(value.get("output"), response.output_text, usage, value.get("model"))
         choices = value.get("choices")
         if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
-            raise ValueError("OpenRouter response must contain exactly one choice")
+            raise APIUnavailable("OpenRouter response must contain exactly one choice")
         message = choices[0].get("message") or {}
-        output = [{"type": "function_call", "name": call["function"]["name"],
-                   "arguments": call["function"]["arguments"], "call_id": call["id"]}
-                  for call in message.get("tool_calls") or []]
+        finish = choices[0].get("finish_reason")
+        if finish not in {"stop", "tool_calls"} or not isinstance(message, dict) or message.get("refusal"):
+            raise APIUnavailable(f"OpenRouter did not complete the request ({finish})")
+        try:
+            output = [{"type": "function_call", "name": call["function"]["name"],
+                       "arguments": call["function"]["arguments"], "call_id": call["id"]}
+                      for call in message.get("tool_calls") or []]
+        except (KeyError, TypeError) as exc:
+            raise APIUnavailable("Malformed OpenRouter tool call") from exc
         text = message.get("content") or ""
+        if not isinstance(text, str) or any(not all(isinstance(v, str) and v for v in
+                                                   (item["name"], item["call_id"], item["arguments"])) for item in output):
+            raise APIUnavailable("Malformed OpenRouter message")
+        if finish == "tool_calls" and not output:
+            raise APIUnavailable("OpenRouter finished with tool_calls but sent none")
         if text and not output:
             output = [{"role": "assistant", "content": text}]
-        status = "completed" if choices[0].get("finish_reason") in {"stop", "tool_calls"} else choices[0].get("finish_reason")
-        return response, value, self._chat_usage(value.get("usage")), output, text, status
+        return Reply(output, text, usage, value.get("model"))
 
     def generate(self, messages, tools, runtime, actor, schema=None):
-        # UTF-8 bytes are a conservative reservation, not reported as actual usage.
-        reservation = len(json.dumps([messages, tools, schema], ensure_ascii=False).encode("utf-8")) + 1024
+        payload = self.payload(messages, tools, schema, runtime.limits.max_output_tokens)
+        wire = {**{k: v for k, v in payload.items() if k != "extra_body"}, **payload.get("extra_body", {})}
+        estimated, monetary = input_reservations(wire, self.encoder)
+        output_key = "max_tokens" if self.transport == "chat_completions" else "max_output_tokens"
+        context = self.config.get("context_window")
+        ceiling = min(runtime.limits.max_output_tokens, self.config.get("max_completion_tokens", runtime.limits.max_output_tokens))
+        if context is not None:
+            ceiling = min(ceiling, context - monetary)
+            if ceiling <= 0:
+                runtime.event(actor, "llm_reservation_rejected", budget="context", reason="context_reservation",
+                              context_limit=context, estimated_input_tokens=estimated, monetary_input_tokens=monetary)
+                raise LimitExceeded("context_reservation")
+        send = self.client.responses.create if self.transport == "responses" else self.client.chat.completions.create
         attempts = self.config.get("max_attempts", 3)
         for attempt in range(attempts):
-            maximum = runtime.reserve_llm(reservation)
+            maximum = runtime.reserve_llm(estimated, actor=actor, monetary_input_tokens=monetary, output_ceiling=ceiling)
+            payload[output_key] = wire[output_key] = maximum
             if attempt == 0:
                 runtime.counts["llm_calls"] += 1
             start = time.monotonic()
+            stage = next((event["stage"] for event in reversed(runtime.events)
+                          if event["actor"] == actor and event["kind"] == "stage"), None)
             parent = runtime.event(actor, "llm_request", attempt=attempt+1, provider=self.provider,
-                                   transport=self.transport, model=self.config["model"], input=messages, tools=tools)
+                                   transport=self.transport, model=self.config["model"], input=messages, tools=tools, stage=stage,
+                                   schema=schema, payload=wire, estimated_global_input_tokens=estimated,
+                                   monetary_input_tokens=monetary, reserved_output_tokens=maximum,
+                                   context_limit=context, tokenizer=self.config.get("tokenizer") if self.encoder else None,
+                                   remaining_input_tokens=runtime.limits.input_tokens-runtime.counts["input_tokens"],
+                                   remaining_output_tokens=runtime.limits.output_tokens-runtime.counts["output_tokens"],
+                                   remaining_cost_usd=None if runtime.limits.cost_usd is None else
+                                   runtime.limits.cost_usd-runtime.counts["cost_usd"])
             accounted = False
             try:
                 remaining = runtime.limits.seconds - (time.monotonic()-runtime.started)
                 if remaining <= 0:
                     raise LimitExceeded("wall_time")
-                response, value, usage, output, text, status = self._request(
-                    messages, tools, schema, maximum, min(self.config.get("timeout_seconds", 60), remaining))
-                # Account a received response before inspecting optional/protocol fields.
+                response = send(**payload, timeout=min(self.config.get("timeout_seconds", 60), remaining))
+                value = response.model_dump(mode="json")
+                usage = self._chat_usage(value.get("usage")) if self.transport == "chat_completions" else value.get("usage")
+                decoded, decode_error = None, None
+                try:
+                    decoded = self._decode_reply(response, value, usage)
+                except (APIUnavailable, AttributeError, KeyError, TypeError) as exc:
+                    decode_error = exc
+                response_id = value.get("id") or getattr(response, "id", None)
+                choices = value.get("choices")
+                finish = (choices[0].get("finish_reason") if isinstance(choices, list) and choices
+                          and isinstance(choices[0], dict) else value.get("status"))
+                # Persist the generation ID even if usage or the response shape is invalid.
+                runtime.event(actor, "llm_response", parent_id=parent, duration=time.monotonic()-start,
+                              response_id=response_id, model=value.get("model"), provider_upstream=value.get("provider"),
+                              raw=value, usage=usage, stage=stage, finish_reason=finish, output=decoded.output if decoded else [])
                 runtime.record_usage(usage)
                 accounted = True
-                runtime.event(actor, "llm_response", parent_id=parent, duration=time.monotonic()-start,
-                              response_id=response.id, model=value.get("model"), output=output,
-                              usage=usage, status=status)
-                if status != "completed":
-                    raise APIUnavailable("Provider response did not complete")
-                return Reply(output, text, usage, value.get("model", self.config["model"]))
+                if self.config.get("diagnostic_wire_checks"):
+                    cost = usage.get("provider_cost_usd") if usage else None
+                    if type(cost) not in {int, float} or not math.isfinite(cost) or cost < 0:
+                        runtime.mark_unknown_usage()
+                    runtime.event(actor, "llm_usage_accounted", parent_id=parent, stage=stage,
+                                  remaining_input_tokens=runtime.limits.input_tokens-runtime.counts["input_tokens"],
+                                  remaining_output_tokens=runtime.limits.output_tokens-runtime.counts["output_tokens"],
+                                  remaining_cost_usd=None if runtime.limits.cost_usd is None else
+                                  runtime.limits.cost_usd-runtime.counts["cost_usd"])
+                    if value.get("model") not in {self.config["model"], self.config.get("upstream_model", self.config["model"])}:
+                        raise APIUnavailable("Unexpected OpenRouter model")
+                    upstream = value.get("provider")
+                    if not isinstance(upstream, str) or upstream.casefold() not in self.config["provider_routing"]["only"]:
+                        raise APIUnavailable("Unexpected or unreported OpenRouter upstream")
+                if response_id is None:
+                    if self.config.get("diagnostic_wire_checks"):
+                        raise APIUnavailable("OpenRouter response has no generation ID")
+                    raise AttributeError("Provider response has no ID")
+                if decode_error is not None:
+                    raise decode_error
+                return decoded
             except LimitExceeded:
                 raise
             except Exception as exc:
@@ -198,6 +327,8 @@ class OpenAIClient:
                 # Only explicit rate rejection / client HTTP rejection establishes
                 # no generation. Transport, server and decoding failures may bill.
                 status = getattr(exc, "status_code", 0) or 0
+                runtime.event(actor, "llm_http_outcome", parent_id=parent, http_status=status or None,
+                              known_usage=accounted, error_type=type(exc).__name__)
                 rejected = isinstance(exc, self.sdk.RateLimitError) or status in {400, 401, 403, 404, 413, 422, 429}
                 if not accounted and not rejected:
                     runtime.mark_unknown_usage()

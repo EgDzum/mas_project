@@ -25,9 +25,13 @@ class Limits:
     seconds: int = 600
     max_output_tokens: int = 4000
     cost_usd: float | None = None
+    valhalla_http_attempts: int = 120
+    search_page_size: int = 3
 
     def __post_init__(self):
-        for key in ("llm_attempts", "input_tokens", "output_tokens", "tools", "questions"):
+        if type(self.search_page_size) is not int or not 1 <= self.search_page_size <= 20:
+            raise ValueError("search_page_size must be an integer from 1 to 20")
+        for key in ("llm_attempts", "input_tokens", "output_tokens", "tools", "questions", "valhalla_http_attempts"):
             if type(getattr(self, key)) is not int or getattr(self, key) < 0:
                 raise ValueError(f"{key} must be a nonnegative integer")
         if self.questions > 3:
@@ -46,6 +50,8 @@ class Runtime:
         self.path = Path(path) if path else None
         self.limits = limits or Limits()
         self.pricing = pricing or {}
+        self.schedule_quality = None
+        self.branch_limits = None
         if self.pricing:
             rates = [self.pricing.get(k) for k in ("input_per_million", "cached_input_per_million", "output_per_million")]
             if any(type(v) not in {int, float} or not math.isfinite(v) or v < 0 for v in rates):
@@ -55,7 +61,26 @@ class Runtime:
         self.lock = threading.RLock()
         self.counts = dict(llm_calls=0, llm_attempts=0, input_tokens=0, cached_input_tokens=0,
                            output_tokens=0, tools=0, questions=0, errors=0, cost_usd=0.0, usage_complete=True,
-                           token_usage_complete=True)
+                           token_usage_complete=True, tool_attempts=0, invalid_tool_attempts=0)
+
+    def planning_attempt(self, key):
+        with self.lock:
+            if self.branch_limits:
+                self.check()
+                if self.counts.get(key, 0) >= getattr(self.branch_limits, key):
+                    raise LimitExceeded(key)
+            self.counts[key] = self.counts.get(key, 0) + 1
+
+    def question_attempt(self):
+        with self.lock:
+            self.counts["question_attempts"] = self.counts.get("question_attempts", 0) + 1
+
+    def attempt_tool(self):
+        with self.lock:
+            self.check()
+            if self.counts["tool_attempts"] >= self.limits.tools or self.counts["tools"] >= self.limits.tools:
+                raise LimitExceeded("tools")
+            self.counts["tool_attempts"] += 1
 
     def check(self):
         if not self.counts["token_usage_complete"]:
@@ -73,25 +98,65 @@ class Runtime:
     def consume(self, resource, amount=1):
         with self.lock:
             self.check()
-            if self.counts[resource] + amount > getattr(self.limits, resource):
+            if self.counts.get(resource, 0) + amount > getattr(self.limits, resource):
                 raise LimitExceeded(resource)
-            self.counts[resource] += amount
+            self.counts[resource] = self.counts.get(resource, 0) + amount
 
-    def reserve_llm(self, input_tokens):
+    def routing_attempt(self, action, attempt, timeout):
+        self.consume("valhalla_http_attempts")
         with self.lock:
-            self.check()
-            output = min(self.limits.max_output_tokens, self.limits.output_tokens - self.counts["output_tokens"])
-            if output <= 0 or self.counts["input_tokens"] + input_tokens > self.limits.input_tokens:
-                raise LimitExceeded("token_reservation")
-            if self.limits.cost_usd is not None:
-                if not self.pricing:
-                    raise ValueError("Pricing required for monetary limit")
-                input_rate = max(self.pricing["input_per_million"], self.pricing["cached_input_per_million"])
-                reserve = (input_tokens * input_rate + output * self.pricing["output_per_million"]) / 1e6
-                if self.counts["cost_usd"] + reserve > self.limits.cost_usd:
-                    raise LimitExceeded("cost_reservation")
-            self.consume("llm_attempts")
-            return output
+            key = "valhalla_http_" + ("matrix" if action == "sources_to_targets" else action)
+            self.counts[key] = self.counts.get(key, 0) + 1
+            self.counts.setdefault("valhalla_http_retries", 0)
+            self.counts["valhalla_http_retries"] += int(attempt > 1)
+        self.event("routing", "valhalla_http_attempt", action=action, attempt=attempt)
+        remaining = self.limits.seconds - (time.monotonic() - self.started)
+        if remaining <= 0:
+            raise LimitExceeded("wall_time")
+        return min(timeout, remaining)
+
+    def routing_cache_hit(self):
+        with self.lock:
+            self.counts["route_cache_hits"] = self.counts.get("route_cache_hits", 0) + 1
+            self.event("routing", "route_cache_hit")
+
+    def routing_tool_call(self, name):
+        with self.lock:
+            self.counts["routing_tools"] = self.counts.get("routing_tools", 0) + 1
+            counter = "routing_" + name + "_calls"
+            self.counts[counter] = self.counts.get(counter, 0) + 1
+
+    def reserve_llm(self, input_tokens, *, actor="llm", monetary_input_tokens=None, output_ceiling=None):
+        with self.lock:
+            try:
+                return self._reserve_llm(input_tokens, monetary_input_tokens, output_ceiling)
+            except LimitExceeded as exc:
+                self.event(actor, "llm_reservation_rejected", budget="global", reason=str(exc),
+                           estimated_input_tokens=input_tokens, used_input_tokens=self.counts["input_tokens"],
+                           monetary_input_tokens=monetary_input_tokens,
+                           remaining_input_tokens=self.limits.input_tokens - self.counts["input_tokens"],
+                           remaining_output_tokens=self.limits.output_tokens - self.counts["output_tokens"],
+                           llm_attempts=self.counts["llm_attempts"], cost_limit_usd=self.limits.cost_usd,
+                           accounted_cost_usd=self.counts["cost_usd"])
+                raise
+
+    def _reserve_llm(self, input_tokens, monetary_input_tokens, output_ceiling):
+        self.check()
+        output = min(self.limits.max_output_tokens, self.limits.output_tokens - self.counts["output_tokens"])
+        if output_ceiling is not None:
+            output = min(output, output_ceiling)
+        if output <= 0 or self.counts["input_tokens"] + input_tokens > self.limits.input_tokens:
+            raise LimitExceeded("token_reservation")
+        if self.limits.cost_usd is not None:
+            if not self.pricing:
+                raise ValueError("Pricing required for monetary limit")
+            input_rate = max(self.pricing["input_per_million"], self.pricing["cached_input_per_million"])
+            billed_input = input_tokens if monetary_input_tokens is None else monetary_input_tokens
+            reserve = (billed_input * input_rate + output * self.pricing["output_per_million"]) / 1e6
+            if self.counts["cost_usd"] + reserve > self.limits.cost_usd:
+                raise LimitExceeded("cost_reservation")
+        self.consume("llm_attempts")
+        return output
 
     def record_usage(self, usage):
         if not isinstance(usage, dict) or any(type(usage.get(k)) is not int or usage[k] < 0 for k in ("input_tokens", "output_tokens")):
@@ -107,7 +172,13 @@ class Runtime:
         self.counts["output_tokens"] += outgoing
         self.counts["cached_input_tokens"] += cached
         if self.pricing:
-            self.counts["cost_usd"] += ((incoming-cached)*self.pricing["input_per_million"] + cached*self.pricing["cached_input_per_million"] + outgoing*self.pricing["output_per_million"]) / 1e6
+            estimate = ((incoming-cached)*self.pricing["input_per_million"] + cached*self.pricing["cached_input_per_million"] + outgoing*self.pricing["output_per_million"]) / 1e6
+            cost = usage.get("provider_cost_usd")
+            if type(cost) in {int, float} and math.isfinite(cost) and cost >= 0:
+                self.counts["reported_provider_cost_usd"] = self.counts.get("reported_provider_cost_usd", 0) + cost
+                self.counts["provider_cost_reports"] = self.counts.get("provider_cost_reports", 0) + 1
+                estimate = max(estimate, cost)
+            self.counts["cost_usd"] += estimate
         else:
             self.counts["usage_complete"] = False
         self.check()

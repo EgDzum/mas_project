@@ -4,6 +4,12 @@ from pathlib import Path
 from .contracts import digest, read_json, write_json
 
 ARTIFACTS = ("manifest.json", "result.json", "candidates.json", "evaluation.json", "summary.json", "events.jsonl")
+CITY_ARTIFACTS = ("routes.sqlite", "route_index.json", "request.json")
+
+
+def _artifacts(root):
+    manifest = read_json(root / "manifest.json")
+    return ARTIFACTS + CITY_ARTIFACTS if manifest.get("run_kind") == "helsinki_pilot" else ARTIFACTS
 
 
 def require_safe_continuation(result):
@@ -16,15 +22,16 @@ def require_safe_continuation(result):
 
 def seal_run(directory):
     root = Path(directory)
-    write_json(root / "complete.json", {"artifacts": {name: digest((root/name).read_bytes().hex()) for name in ARTIFACTS}})
+    write_json(root / "complete.json", {"artifacts": {name: digest((root/name).read_bytes().hex()) for name in _artifacts(root)}})
 
 
 def verify_run(directory):
     root = Path(directory)
     try:
         saved = read_json(root / "complete.json")["artifacts"]
-        return set(saved) == set(ARTIFACTS) and all(
-            saved[name] == digest((root/name).read_bytes().hex()) for name in ARTIFACTS)
+        artifacts = _artifacts(root)
+        return set(saved) == set(artifacts) and all(
+            saved[name] == digest((root/name).read_bytes().hex()) for name in artifacts)
     except (OSError, ValueError, KeyError, TypeError):
         return False
 

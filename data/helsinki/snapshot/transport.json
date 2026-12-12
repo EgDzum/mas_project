@@ -1,0 +1,4805 @@
+{
+  "schema_version": "0.3.0",
+  "snapshot_id": "helsinki_2026_12_19",
+  "is_template": false,
+  "timezone": "Europe/Helsinki",
+  "items": [
+    {
+      "id": "hel_transport_001",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R → Commuter train T",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T00:25:00+02:00",
+      "arrival_at": "2026-12-19T03:09:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R → Commuter train T",
+        "connection_services": [
+          "Commuter train R",
+          "Commuter train T"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_002",
+      "price": {
+        "amount_minor": 1590,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 266 → Commuter train T",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T03:45:00+02:00",
+      "arrival_at": "2026-12-19T06:09:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 266 → Commuter train T",
+        "connection_services": [
+          "Night train 266",
+          "Commuter train T"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_003",
+      "price": {
+        "amount_minor": 1590,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 266",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T03:45:00+02:00",
+      "arrival_at": "2026-12-19T06:27:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 266",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_004",
+      "price": {
+        "amount_minor": 1390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 262 → Commuter train Z",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T03:50:00+02:00",
+      "arrival_at": "2026-12-19T06:33:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 262 → Commuter train Z",
+        "connection_services": [
+          "Night train 262",
+          "Commuter train Z"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_005",
+      "price": {
+        "amount_minor": 1390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 262",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T03:50:00+02:00",
+      "arrival_at": "2026-12-19T06:54:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 262",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_006",
+      "price": {
+        "amount_minor": 1900,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 162",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T05:45:00+02:00",
+      "arrival_at": "2026-12-19T07:35:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 162",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_007",
+      "price": {
+        "amount_minor": 1900,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 274",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T06:08:00+02:00",
+      "arrival_at": "2026-12-19T09:15:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 274",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_008",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T06:35:00+02:00",
+      "arrival_at": "2026-12-19T08:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_009",
+      "price": {
+        "amount_minor": 2190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 164",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T07:04:00+02:00",
+      "arrival_at": "2026-12-19T08:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 164",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_010",
+      "price": {
+        "amount_minor": 2490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 276 → Commuter train Z",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T07:30:00+02:00",
+      "arrival_at": "2026-12-19T10:14:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 276 → Commuter train Z",
+        "connection_services": [
+          "Night train 276",
+          "Commuter train Z"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_011",
+      "price": {
+        "amount_minor": 2110,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 276 → Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T07:30:00+02:00",
+      "arrival_at": "2026-12-19T10:19:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 276 → Commuter train R",
+        "connection_services": [
+          "Night train 276",
+          "Commuter train R"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_012",
+      "price": {
+        "amount_minor": 2490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 276",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T07:30:00+02:00",
+      "arrival_at": "2026-12-19T10:34:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 276",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_013",
+      "price": {
+        "amount_minor": 2290,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 42",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T08:00:00+02:00",
+      "arrival_at": "2026-12-19T09:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 42",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_014",
+      "price": {
+        "amount_minor": 1890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 140",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T08:04:00+02:00",
+      "arrival_at": "2026-12-19T09:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 140",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_015",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T08:35:00+02:00",
+      "arrival_at": "2026-12-19T10:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_016",
+      "price": {
+        "amount_minor": 1990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 150",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T09:00:00+02:00",
+      "arrival_at": "2026-12-19T10:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 150",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_017",
+      "price": {
+        "amount_minor": 3390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 44",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T09:04:00+02:00",
+      "arrival_at": "2026-12-19T10:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 44",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_018",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 20",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T10:00:00+02:00",
+      "arrival_at": "2026-12-19T11:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 20",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_019",
+      "price": {
+        "amount_minor": 2100,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 170",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T10:04:00+02:00",
+      "arrival_at": "2026-12-19T11:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 170",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_020",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T10:35:00+02:00",
+      "arrival_at": "2026-12-19T12:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_021",
+      "price": {
+        "amount_minor": 3390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino Plus 36",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T11:00:00+02:00",
+      "arrival_at": "2026-12-19T12:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino Plus 36",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_022",
+      "price": {
+        "amount_minor": 2290,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 142",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T11:04:00+02:00",
+      "arrival_at": "2026-12-19T12:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 142",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_023",
+      "price": {
+        "amount_minor": 2990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 22",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T12:00:00+02:00",
+      "arrival_at": "2026-12-19T13:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 22",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_024",
+      "price": {
+        "amount_minor": 2190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 94",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T12:04:00+02:00",
+      "arrival_at": "2026-12-19T13:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 94",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_025",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T12:35:00+02:00",
+      "arrival_at": "2026-12-19T14:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_026",
+      "price": {
+        "amount_minor": 3390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 46",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T13:00:00+02:00",
+      "arrival_at": "2026-12-19T14:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 46",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_027",
+      "price": {
+        "amount_minor": 2990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 38",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T14:00:00+02:00",
+      "arrival_at": "2026-12-19T15:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 38",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_028",
+      "price": {
+        "amount_minor": 2290,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 158",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T14:04:00+02:00",
+      "arrival_at": "2026-12-19T15:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 158",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_029",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T14:35:00+02:00",
+      "arrival_at": "2026-12-19T16:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_030",
+      "price": {
+        "amount_minor": 2590,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 48",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T15:00:00+02:00",
+      "arrival_at": "2026-12-19T16:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 48",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_031",
+      "price": {
+        "amount_minor": 1890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 144",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T15:04:00+02:00",
+      "arrival_at": "2026-12-19T16:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 144",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_032",
+      "price": {
+        "amount_minor": 2490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 24",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T16:00:00+02:00",
+      "arrival_at": "2026-12-19T17:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 24",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_033",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 86",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T16:04:00+02:00",
+      "arrival_at": "2026-12-19T17:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 86",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_034",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T16:35:00+02:00",
+      "arrival_at": "2026-12-19T18:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_035",
+      "price": {
+        "amount_minor": 2390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 50",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T17:00:00+02:00",
+      "arrival_at": "2026-12-19T18:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 50",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_036",
+      "price": {
+        "amount_minor": 1990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 180",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T17:04:00+02:00",
+      "arrival_at": "2026-12-19T18:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 180",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_037",
+      "price": {
+        "amount_minor": 2290,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino Plus 26",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T18:00:00+02:00",
+      "arrival_at": "2026-12-19T19:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino Plus 26",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_038",
+      "price": {
+        "amount_minor": 1590,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 146",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T18:04:00+02:00",
+      "arrival_at": "2026-12-19T19:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 146",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_039",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T18:35:00+02:00",
+      "arrival_at": "2026-12-19T20:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_040",
+      "price": {
+        "amount_minor": 1990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 54",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T19:00:00+02:00",
+      "arrival_at": "2026-12-19T20:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 54",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_041",
+      "price": {
+        "amount_minor": 1890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 34",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T20:00:00+02:00",
+      "arrival_at": "2026-12-19T21:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 34",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_042",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 186",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T20:04:00+02:00",
+      "arrival_at": "2026-12-19T21:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 186",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_043",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T20:35:00+02:00",
+      "arrival_at": "2026-12-19T22:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_044",
+      "price": {
+        "amount_minor": 1990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino Plus 56",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T21:00:00+02:00",
+      "arrival_at": "2026-12-19T22:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino Plus 56",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_045",
+      "price": {
+        "amount_minor": 2100,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 148",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T21:04:00+02:00",
+      "arrival_at": "2026-12-19T22:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 148",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_046",
+      "price": {
+        "amount_minor": 2590,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 28",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T22:00:00+02:00",
+      "arrival_at": "2026-12-19T23:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 28",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_047",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T22:35:00+02:00",
+      "arrival_at": "2026-12-20T00:49:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_048",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R → Commuter train T",
+      "mode": "train",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T23:35:00+02:00",
+      "arrival_at": "2026-12-20T02:09:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R → Commuter train T",
+        "connection_services": [
+          "Commuter train R",
+          "Commuter train T"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_049",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 21",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T06:20:00+02:00",
+      "arrival_at": "2026-12-20T07:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 21",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_050",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 155",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T07:00:00+02:00",
+      "arrival_at": "2026-12-20T08:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 155",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_051",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T07:10:00+02:00",
+      "arrival_at": "2026-12-20T09:25:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_052",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 83",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T08:00:00+02:00",
+      "arrival_at": "2026-12-20T09:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 83",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_053",
+      "price": {
+        "amount_minor": 3390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 23",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T08:20:00+02:00",
+      "arrival_at": "2026-12-20T09:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 23",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_054",
+      "price": {
+        "amount_minor": 1900,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 93",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T09:00:00+02:00",
+      "arrival_at": "2026-12-20T10:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 93",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_055",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T09:10:00+02:00",
+      "arrival_at": "2026-12-20T11:25:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_056",
+      "price": {
+        "amount_minor": 3390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 43",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T09:20:00+02:00",
+      "arrival_at": "2026-12-20T10:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 43",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_057",
+      "price": {
+        "amount_minor": 2190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 143",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T10:00:00+02:00",
+      "arrival_at": "2026-12-20T11:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 143",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_058",
+      "price": {
+        "amount_minor": 3390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 33",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T10:20:00+02:00",
+      "arrival_at": "2026-12-20T11:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 33",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_059",
+      "price": {
+        "amount_minor": 3390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 45",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T11:00:00+02:00",
+      "arrival_at": "2026-12-20T12:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 45",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_060",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T11:10:00+02:00",
+      "arrival_at": "2026-12-20T13:25:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_061",
+      "price": {
+        "amount_minor": 2490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 171",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T12:00:00+02:00",
+      "arrival_at": "2026-12-20T13:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 171",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_062",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 25 →",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T12:20:00+02:00",
+      "arrival_at": "2026-12-20T13:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 25 →",
+        "connection_services": [
+          "InterCity 25",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_063",
+      "price": {
+        "amount_minor": 2290,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 145",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T13:00:00+02:00",
+      "arrival_at": "2026-12-20T14:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 145",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_064",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T13:10:00+02:00",
+      "arrival_at": "2026-12-20T15:25:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_065",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 37",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T13:20:00+02:00",
+      "arrival_at": "2026-12-20T14:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 37",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_066",
+      "price": {
+        "amount_minor": 2290,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 87",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T14:00:00+02:00",
+      "arrival_at": "2026-12-20T15:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 87",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_067",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 27",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T14:20:00+02:00",
+      "arrival_at": "2026-12-20T15:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 27",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_068",
+      "price": {
+        "amount_minor": 3390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino Plus 39",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T14:54:00+02:00",
+      "arrival_at": "2026-12-20T16:39:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino Plus 39",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_069",
+      "price": {
+        "amount_minor": 1990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 151",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T15:00:00+02:00",
+      "arrival_at": "2026-12-20T16:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 151",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_070",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T15:10:00+02:00",
+      "arrival_at": "2026-12-20T17:25:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_071",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 47",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T15:20:00+02:00",
+      "arrival_at": "2026-12-20T16:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 47",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_072",
+      "price": {
+        "amount_minor": 1990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 147 →",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T15:59:00+02:00",
+      "arrival_at": "2026-12-20T17:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 147 →",
+        "connection_services": [
+          "InterCity 147",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_073",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 51",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T16:20:00+02:00",
+      "arrival_at": "2026-12-20T17:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 51",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_074",
+      "price": {
+        "amount_minor": 3190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Pendolino 59",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T16:30:00+02:00",
+      "arrival_at": "2026-12-20T18:21:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Pendolino 59",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_075",
+      "price": {
+        "amount_minor": 2190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 177",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T17:00:00+02:00",
+      "arrival_at": "2026-12-20T18:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 177",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_076",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T17:10:00+02:00",
+      "arrival_at": "2026-12-20T19:25:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_077",
+      "price": {
+        "amount_minor": 3190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 49",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T17:20:00+02:00",
+      "arrival_at": "2026-12-20T18:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 49",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_078",
+      "price": {
+        "amount_minor": 1890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 89",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T18:00:00+02:00",
+      "arrival_at": "2026-12-20T19:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 89",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_079",
+      "price": {
+        "amount_minor": 2790,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 29",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T18:20:00+02:00",
+      "arrival_at": "2026-12-20T19:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 29",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_080",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 181",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T19:00:00+02:00",
+      "arrival_at": "2026-12-20T20:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 181",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_081",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T19:10:00+02:00",
+      "arrival_at": "2026-12-20T21:25:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_082",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 265 →",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T19:29:00+02:00",
+      "arrival_at": "2026-12-20T22:31:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 265 →",
+        "connection_services": [
+          "Night train 265",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_083",
+      "price": {
+        "amount_minor": 1390,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 149",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T20:00:00+02:00",
+      "arrival_at": "2026-12-20T21:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 149",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_084",
+      "price": {
+        "amount_minor": 3490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R → Night train 265",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T20:10:00+02:00",
+      "arrival_at": "2026-12-20T22:31:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R → Night train 265",
+        "connection_services": [
+          "Commuter train R",
+          "Night train 265"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_085",
+      "price": {
+        "amount_minor": 2100,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 53",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T20:20:00+02:00",
+      "arrival_at": "2026-12-20T21:58:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 53",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_086",
+      "price": {
+        "amount_minor": 2990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 269",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T20:24:00+02:00",
+      "arrival_at": "2026-12-20T23:13:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 269",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_087",
+      "price": {
+        "amount_minor": 2990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train Z → Night train 269",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T20:45:00+02:00",
+      "arrival_at": "2026-12-20T23:13:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train Z → Night train 269",
+        "connection_services": [
+          "Commuter train Z",
+          "Night train 269"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_088",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T21:10:00+02:00",
+      "arrival_at": "2026-12-20T23:25:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_089",
+      "price": {
+        "amount_minor": 3190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 267",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T21:19:00+02:00",
+      "arrival_at": "2026-12-21T00:20:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 267",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_090",
+      "price": {
+        "amount_minor": 3190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train Z → Night train 267",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T21:45:00+02:00",
+      "arrival_at": "2026-12-21T00:20:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train Z → Night train 267",
+        "connection_services": [
+          "Commuter train Z",
+          "Night train 267"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_091",
+      "price": {
+        "amount_minor": 1490,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 187",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T22:00:00+02:00",
+      "arrival_at": "2026-12-20T23:53:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 187",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_092",
+      "price": {
+        "amount_minor": 1830,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T22:40:00+02:00",
+      "arrival_at": "2026-12-21T00:55:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_093",
+      "price": {
+        "amount_minor": 3190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Night train 273",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T23:04:00+02:00",
+      "arrival_at": "2026-12-21T01:55:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Night train 273",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_094",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "InterCity 189",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T23:14:00+02:00",
+      "arrival_at": "2026-12-21T00:59:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "InterCity 189",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_095",
+      "price": {
+        "amount_minor": 3190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.vr.fi/en",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "Commuter train R → Night train 273",
+      "mode": "train",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_central",
+        "city": "Helsinki",
+        "name": "Helsinki Central Railway Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_rail",
+        "city": "Tampere",
+        "name": "Tampere Railway Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T23:40:00+02:00",
+      "arrival_at": "2026-12-21T01:55:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "VR",
+        "route_number": "Commuter train R → Night train 273",
+        "connection_services": [
+          "Commuter train R",
+          "Night train 273"
+        ]
+      }
+    },
+    {
+      "id": "hel_transport_096",
+      "price": {
+        "amount_minor": 890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T04:15:00+02:00",
+      "arrival_at": "2026-12-19T06:45:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_097",
+      "price": {
+        "amount_minor": 1090,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T07:00:00+02:00",
+      "arrival_at": "2026-12-19T09:40:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_098",
+      "price": {
+        "amount_minor": 1190,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T08:30:00+02:00",
+      "arrival_at": "2026-12-19T11:15:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_099",
+      "price": {
+        "amount_minor": 1350,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T09:30:00+02:00",
+      "arrival_at": "2026-12-19T11:45:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_100",
+      "price": {
+        "amount_minor": 1280,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T10:45:00+02:00",
+      "arrival_at": "2026-12-19T13:00:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_101",
+      "price": {
+        "amount_minor": 1090,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T11:30:00+02:00",
+      "arrival_at": "2026-12-19T14:15:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_102",
+      "price": {
+        "amount_minor": 1250,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T12:00:00+02:00",
+      "arrival_at": "2026-12-19T14:15:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_103",
+      "price": {
+        "amount_minor": 990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T13:00:00+02:00",
+      "arrival_at": "2026-12-19T15:45:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_104",
+      "price": {
+        "amount_minor": 1180,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T14:00:00+02:00",
+      "arrival_at": "2026-12-19T16:15:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_105",
+      "price": {
+        "amount_minor": 1180,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T15:30:00+02:00",
+      "arrival_at": "2026-12-19T17:45:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_106",
+      "price": {
+        "amount_minor": 1150,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T16:30:00+02:00",
+      "arrival_at": "2026-12-19T18:45:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_107",
+      "price": {
+        "amount_minor": 890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T17:25:00+02:00",
+      "arrival_at": "2026-12-19T20:05:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_108",
+      "price": {
+        "amount_minor": 890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T18:00:00+02:00",
+      "arrival_at": "2026-12-19T20:15:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_109",
+      "price": {
+        "amount_minor": 890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "outbound",
+      "service_date": "2026-12-19",
+      "from_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-19T20:00:00+02:00",
+      "arrival_at": "2026-12-19T22:35:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_110",
+      "price": {
+        "amount_minor": 1990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T00:50:00+02:00",
+      "arrival_at": "2026-12-20T03:35:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_111",
+      "price": {
+        "amount_minor": 1220,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T10:05:00+02:00",
+      "arrival_at": "2026-12-20T12:20:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_112",
+      "price": {
+        "amount_minor": 1520,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T12:25:00+02:00",
+      "arrival_at": "2026-12-20T14:40:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_113",
+      "price": {
+        "amount_minor": 1290,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T13:00:00+02:00",
+      "arrival_at": "2026-12-20T15:40:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_114",
+      "price": {
+        "amount_minor": 1350,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T13:45:00+02:00",
+      "arrival_at": "2026-12-20T16:00:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_115",
+      "price": {
+        "amount_minor": 990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T14:35:00+02:00",
+      "arrival_at": "2026-12-20T17:10:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_116",
+      "price": {
+        "amount_minor": 1180,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T15:25:00+02:00",
+      "arrival_at": "2026-12-20T17:40:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_117",
+      "price": {
+        "amount_minor": 1150,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T16:30:00+02:00",
+      "arrival_at": "2026-12-20T18:45:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_118",
+      "price": {
+        "amount_minor": 990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T16:45:00+02:00",
+      "arrival_at": "2026-12-20T19:30:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_119",
+      "price": {
+        "amount_minor": 990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T17:25:00+02:00",
+      "arrival_at": "2026-12-20T19:40:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_120",
+      "price": {
+        "amount_minor": 990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T18:35:00+02:00",
+      "arrival_at": "2026-12-20T20:50:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_121",
+      "price": {
+        "amount_minor": 990,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "OB3",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T19:35:00+02:00",
+      "arrival_at": "2026-12-20T21:50:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "OB3",
+        "connection_services": null
+      }
+    },
+    {
+      "id": "hel_transport_122",
+      "price": {
+        "amount_minor": 890,
+        "currency": "EUR",
+        "price_unit": "adult_ticket",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.onnibus.com/",
+      "checked_at": null,
+      "notes": null,
+      "additional_sources": [],
+      "name": "V130",
+      "mode": "bus",
+      "direction": "return",
+      "service_date": "2026-12-20",
+      "from_station": {
+        "id": "station_helsinki_kamppi",
+        "city": "Helsinki",
+        "name": "Helsinki Kamppi Bus Station",
+        "address": null
+      },
+      "to_station": {
+        "id": "station_tampere_bus",
+        "city": "Tampere",
+        "name": "Tampere Bus Station",
+        "address": null
+      },
+      "departure_at": "2026-12-20T23:10:00+02:00",
+      "arrival_at": "2026-12-21T02:05:00+02:00",
+      "seat_class": null,
+      "availability_status": "unknown",
+      "original_fields": {
+        "carrier": "OnniBus",
+        "route_number": "V130",
+        "connection_services": null
+      }
+    }
+  ]
+}

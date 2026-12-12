@@ -1,0 +1,24 @@
+[
+  {
+    "id": "hsl_kauppatori_ferry_approach",
+    "name": "Kauppatori landside approach to the Suomenlinna ferry",
+    "kind": "routing_access",
+    "city": "Helsinki",
+    "address": "Kauppatori, Helsinki",
+    "latitude": 60.1672,
+    "longitude": 24.9556,
+    "source_url": "https://www.hsl.fi/en/travelling/visitors/suomenlinna",
+    "checked_at": "2026-12-11"
+  },
+  {
+    "id": "hsl_suomenlinna_ferry_approach",
+    "name": "Suomenlinna landside approach to the main ferry pier",
+    "kind": "routing_access",
+    "city": "Helsinki",
+    "address": "Suomenlinna main pier, Helsinki",
+    "latitude": 60.1486,
+    "longitude": 24.9825,
+    "source_url": "https://www.hsl.fi/en/travelling/visitors/suomenlinna",
+    "checked_at": "2026-12-11"
+  }
+]

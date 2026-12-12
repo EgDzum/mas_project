@@ -8,16 +8,22 @@ from pathlib import Path
 
 from ..evidence import local_zone, valid_url, supported_fields, synthetic_source
 from ..catalog import LoadedDataset
-from ..schemas import CheckResult, Problem, parse_plan, SchemaError
+from ..schemas import CheckResult, DynamicTransferEvent, PILOT_CATALOG_VERSION, Problem, parse_plan, SchemaError
 from ..validator import validate_plan, _build_indexes
+from ..routing.hsl import calculate_fares
+from .dynamic_routes import check_route, resolve_routes, walking_by_date
 
 
-def calculate_cost(catalogs, request, plan, *, context=None):
+def calculate_cost(catalogs, request, plan, *, context=None, route_evidence=None):
     """Account every charge once; unknown charge => total is null."""
     if context:
         context.verify(catalogs)
     index = _build_indexes(LoadedDataset(Path("."), request.id, catalogs=catalogs))
     lines, violations, unknown = [], [], []
+    suffix = "kopecks" if request.currency == "RUB" else "minor"
+    line_cost_key = f"cost_{suffix}"
+    dynamic_routes, route_errors = resolve_routes(catalogs, request, plan, route_evidence)
+    violations.extend(route_errors)
 
     def charge(item, quantity, expected, label, price=None):
         price = price or item.price
@@ -25,25 +31,43 @@ def calculate_cost(catalogs, request, plan, *, context=None):
             violations.append(Problem("INVALID_PRICE_UNIT", f"Invalid price unit/currency: {label}", object_id=item.id))
             return
         synthetic = price.price_kind == "synthetic_assumption"
-        confirmed = price.amount_kopecks is not None and price.includes_mandatory_fees is True and (
-            price.price_kind not in {"unknown", "indicative_test_value", "synthetic_assumption"} or
+        confirmed = price.amount_minor is not None and price.includes_mandatory_fees is True and (
+            price.price_kind not in {"unknown", "indicative_test_value", "synthetic_assumption"} and
+            (price.price_kind != "estimated" or request.currency == "RUB") or
             (synthetic and context is not None and context.supports(item, "price")))
         if not confirmed:
             unknown.append(Problem("UNKNOWN_FULL_PRICE", f"Full price not confirmed: {label}", object_id=item.id))
-        if price.amount_kopecks is None:
+        if price.amount_minor is None:
             return
         lines.append({"label": label, "reference_id": item.id, "quantity": quantity,
-                      "unit_kopecks": price.amount_kopecks, "cost_kopecks": price.amount_kopecks * quantity,
+                      f"unit_{suffix}": price.amount_minor, line_cost_key: price.amount_minor * quantity,
                       "full_price_confirmed": confirmed and not synthetic,
                       "synthetic_assumption": synthetic, "condition_price_defined": confirmed})
 
     stay = index.unique("stays").get(plan.selected_stay.reference_id)
     if stay:
-        charge(stay, plan.selected_stay.rooms * plan.selected_stay.nights, {"room_night"}, "stay")
+        if stay.price.price_unit == "stay_offer":
+            if (plan.selected_stay.nights != request.nights or not stay.matches_occupancy(
+                    request.adults, plan.selected_stay.rooms, request.start_date, request.end_date)):
+                violations.append(Problem("STAY_OFFER_SCOPE", "Stay quote does not cover the occupancy or dates", object_id=stay.id))
+            else:
+                charge(stay, 1, {"stay_offer"}, "stay")
+        else:
+            charge(stay, plan.selected_stay.rooms * plan.selected_stay.nights, {"room_night"}, "stay")
     else:
         unknown.append(Problem("UNKNOWN_STAY_PRICE", "Selected stay is missing"))
     kinds = {"transport": "transport", "transfer": "transfers", "visit": "places", "meal": "food"}
     for event in plan.items:
+        if isinstance(event, DynamicTransferEvent):
+            route = dynamic_routes.get(event.id)
+            if route is not None:
+                if event.start_at is None or event.end_at is None:
+                    unknown.append(Problem("UNKNOWN_ROUTE_TIME", "Transfer event has no complete interval", object_id=event.id))
+                else:
+                    errs, unconfirmed = check_route(event, route, event.start_at, event.end_at, request)
+                    violations.extend(errs)
+                    unknown.extend(unconfirmed)
+            continue
         if event.type in kinds:
             item = index.unique(kinds[event.type]).get(event.reference_id)
             if not item:
@@ -70,21 +94,36 @@ def calculate_cost(catalogs, request, plan, *, context=None):
                 unknown.append(Problem("UNKNOWN_STORAGE_PRICE", "Luggage storage price missing", object_id=event.id))
             else:
                 charge(stay, 1, {"group_storage"}, event.id, stay.luggage_price)
-    total = None if unknown or violations else sum(x["cost_kopecks"] for x in lines)
-    estimate = None if violations or any(p.code in {"UNKNOWN_EVENT_PRICE", "UNKNOWN_STAY_PRICE", "UNKNOWN_VEHICLE_CAPACITY", "UNKNOWN_STORAGE_PRICE"} for p in unknown) or any(
+    fare_quote = None
+    if dynamic_routes and request.currency != "EUR":
+        violations.append(Problem("INVALID_PRICE_UNIT", "HSL fare calculation requires EUR"))
+    elif dynamic_routes and not violations:
+        fare_quote = calculate_fares(tuple(dynamic_routes.values()), route_evidence.fares, request.adults)
+        if fare_quote["total_minor"] is None:
+            unknown.append(Problem("UNKNOWN_HSL_FARE", f"City fare is unconfirmed: {fare_quote['diagnostic']}"))
+        else:
+            for number, ticket in enumerate(fare_quote["tickets"], start=1):
+                lines.append({"label": "HSL ticket", "reference_id": f"{ticket['fare_id']}:{number}",
+                              "quantity": ticket["adults"], "unit_minor": ticket["unit_minor"],
+                              "cost_minor": ticket["cost_minor"], "route_ids": ticket["route_ids"],
+                              "full_price_confirmed": True, "synthetic_assumption": False, "condition_price_defined": True})
+    total = None if unknown or violations else sum(x[line_cost_key] for x in lines)
+    estimate = None if violations or any(p.code in {"UNKNOWN_EVENT_PRICE", "UNKNOWN_STAY_PRICE", "UNKNOWN_VEHICLE_CAPACITY", "UNKNOWN_STORAGE_PRICE", "UNKNOWN_HSL_FARE", "UNKNOWN_ROUTE_TIME"} for p in unknown) or any(
         p.code == "UNKNOWN_FULL_PRICE" and not any(line["reference_id"] == p.object_id for line in lines) for p in unknown
-    ) else sum(x["cost_kopecks"] for x in lines)
-    if request.budget_kopecks is None:
+    ) else sum(x[line_cost_key] for x in lines)
+    if request.budget_minor is None:
         unknown.append(Problem("UNKNOWN_BUDGET", "Scenario budget missing"))
-    elif total is not None and total > request.budget_kopecks:
-        violations.append(Problem("BUDGET_EXCEEDED", f"{total} > {request.budget_kopecks}"))
-    if total is not None and plan.total_cost_kopecks is not None and total != plan.total_cost_kopecks:
+    elif total is not None and total > request.budget_minor:
+        violations.append(Problem("BUDGET_EXCEEDED", f"{total} > {request.budget_minor}"))
+    if total is not None and plan.total_cost_minor is not None and total != plan.total_cost_minor:
         violations.append(Problem("TOTAL_COST_MISMATCH", "Declared total differs from computed total"))
-    return {"lines": lines, "total_kopecks": total, "estimate_kopecks": estimate,
+    return {"lines": lines, f"total_{suffix}": total, f"estimate_{suffix}": estimate,
+            **({"currency": request.currency} if suffix == "minor" else {}),
+            **({"city_fares": fare_quote} if fare_quote is not None else {}),
             "violations": [p.to_dict() for p in violations], "incomplete_data": [p.to_dict() for p in unknown]}
 
 
-def validate_trip(catalogs, request, plan, *, context=None):
+def validate_trip(catalogs, request, plan, *, context=None, route_evidence=None):
     if context:
         context.verify(catalogs)
         if request.snapshot_id != context.snapshot_id:
@@ -94,7 +133,9 @@ def validate_trip(catalogs, request, plan, *, context=None):
         dataset.plan = parse_plan(plan) if isinstance(plan, dict) else plan
     except (SchemaError, TypeError, ValueError) as exc:
         dataset.input_errors.append(Problem("SCHEMA_ERROR", str(exc)))
-    report = validate_plan(dataset)
+    dynamic_routes, route_errors = (resolve_routes(catalogs, request, dataset.plan, route_evidence)
+                                    if dataset.plan is not None else ({}, []))
+    report = validate_plan(dataset, routes=dynamic_routes)
     report.scope = "full"
     if context:
         report.evaluation_mode = "benchmark_assumptions"
@@ -105,7 +146,7 @@ def validate_trip(catalogs, request, plan, *, context=None):
         return report
     plan = dataset.plan
     index = _build_indexes(dataset)
-    errors, unknown = [], []
+    errors, unknown = list(route_errors), []
 
     incomplete_events = [e for e in plan.items if e.start_at is None or e.end_at is None]
     sequence_uncertain = bool(incomplete_events)
@@ -141,6 +182,7 @@ def validate_trip(catalogs, request, plan, *, context=None):
         if counts[kind] != expected:
             fail("EVENT_COVERAGE", f"Expected {expected} events of type {kind}")
     stay = index.unique("stays").get(plan.selected_stay.reference_id)
+    stay_location = ((stay.location_id or stay.id) if catalogs["stays"].schema_version == PILOT_CATALOG_VERSION else stay.id) if stay else None
     if stay:
         if (stay.check_in_date, stay.check_out_date) != (request.start_date, request.end_date):
             fail("STAY_DATES", "Stay dates do not match request")
@@ -171,15 +213,36 @@ def validate_trip(catalogs, request, plan, *, context=None):
         minutes = (end - start).total_seconds() / 60
         if event.day != (day - request.start_date).days + 1:
             fail("EVENT_DAY", "Event day disagrees with local date", event)
-        if day < request.start_date or end > datetime.combine(request.end_date + timedelta(days=1), datetime.min.time(), zone):
+        after_last_date = end > datetime.combine(request.end_date + timedelta(days=1), datetime.min.time(), zone)
+        overnight_return = False
+        if after_last_date and event.type == "transport" and catalogs["transport"].schema_version == PILOT_CATALOG_VERSION:
+            offer = index.unique("transport").get(event.reference_id)
+            overnight_return = bool(offer and offer.direction == "return" and day == request.end_date
+                                    and day + timedelta(days=1) == end.date()
+                                    and (start, end) == (offer.departure_at, offer.arrival_at))
+        if day < request.start_date or after_last_date and not overnight_return:
             fail("TRIP_DATES", "Event outside trip dates", event)
         if event.type in {"buffer", "rest"}:
-            if location != event.reference_id:
+            target = stay_location if stay and event.reference_id == stay.id else event.reference_id
+            if location != target:
                 fail("LOCATION_DISCONTINUITY", "Pause is not at current location", event)
             if event.type == "rest" and stay and event.reference_id == stay.id:
                 if not checked_in or checked_out:
                     fail("REST_OUTSIDE_STAY", "Rest outside occupied stay", event)
                 rest_intervals.append((start, end))
+            previous_end = event.end_at
+            continue
+        if isinstance(event, DynamicTransferEvent):
+            route = dynamic_routes.get(event.id)
+            if route is not None:
+                if location != route.origin_id:
+                    fail("LOCATION_DISCONTINUITY", "Transfer does not start at the current physical location", event)
+                errs, unconfirmed = check_route(event, route, start, end, request)
+                errors.extend(errs)
+                unknown.extend(unconfirmed)
+                for walking_day, duration in walking_by_date(route, zone):
+                    walking[walking_day] += duration
+                location = route.destination_id
             previous_end = event.end_at
             continue
         item = index.unique(kinds[event.type]).get(event.reference_id) if event.type in kinds else stay
@@ -239,7 +302,7 @@ def validate_trip(catalogs, request, plan, *, context=None):
                 walking[day] += walking_part
             location = item.to_id
         else:
-            target = event.reference_id
+            target = stay_location if stay and event.reference_id == stay.id else event.reference_id
             if location != target:
                 fail("LOCATION_DISCONTINUITY", "Event is not at current location", event)
             if event.type in {"visit", "meal"}:
@@ -391,7 +454,7 @@ def validate_trip(catalogs, request, plan, *, context=None):
             missing("UNSUPPORTED_FACTS", f"Unconfirmed fields for {item.id}: {sorted(required-supported)}")
         if not assumed and source.notes and any(marker in source.notes.lower() for marker in ("synthetic", "синтетич", "not verified")):
             missing("SYNTHETIC_FACTS", f"Synthetic/unverified record: {item.id}")
-    cost = calculate_cost(catalogs, request, plan, context=context)
+    cost = calculate_cost(catalogs, request, plan, context=context, route_evidence=route_evidence)
     report.cost = cost
     cost_errors = [Problem(**p) for p in cost["violations"]]
     cost_unknown = [Problem(**p) for p in cost["incomplete_data"]]

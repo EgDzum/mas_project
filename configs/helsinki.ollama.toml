@@ -1,0 +1,20 @@
+run_kind = "helsinki_pilot"
+dataset_config = "configs/helsinki.toml"
+llm_config = "configs/llm.ollama.toml"
+graph_manifest = "infrastructure/valhalla/.local/manifest.json"
+routing_access = "data/helsinki/routing_access.json"
+cases = "data/helsinki/ollama_cases.json"
+runs_dir = "runs/helsinki-ollama"
+snapshot_feasibility_policy = "helsinki_snapshot_v1"
+alternative_limit = 1
+workflow_contract = "typed_decisions"
+
+[limits]
+llm_attempts = 28
+input_tokens = 85000
+output_tokens = 11000
+tools = 75
+questions = 3
+seconds = 2100
+max_output_tokens = 2400
+valhalla_http_attempts = 100

@@ -1,0 +1,725 @@
+{
+  "origin": "TASK_16 local Valhalla 3.9.3 normalized RouteStore entries (main and controls)",
+  "routes": [
+    {
+      "route_id": "route_0b0a0df838fcd12d9fa1a4e5ca803560463b4211d22da0ea35d9c499b55c0e65",
+      "origin_id": "station_helsinki_central",
+      "destination_id": "hel_food_002",
+      "origin_coordinates": {
+        "latitude": 60.1707496,
+        "longitude": 24.9415859
+      },
+      "destination_coordinates": {
+        "latitude": 60.1647222,
+        "longitude": 24.9377863
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-19T06:09:00+02:00",
+      "arrival_at": "2026-12-19T06:19:47.294000+02:00",
+      "duration_seconds": 647.294,
+      "distance_m": 900,
+      "walking_distance_m": 900,
+      "max_continuous_walking_distance_m": 900,
+      "walking_duration_seconds": 647.294,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "{~owqBc`iqn@lCK[_f@KiQpCMt@CXA|BKzAG`AEr@Ez@C`BI`AGD?`BMAaIl_@mEZEnNm@rAIj_@aBfBK^CXCXAVClBKhAGdEQlEQdFQbIe@bJa@zESxEUrEq@xAKt@A@`@LrGhAjU`@dHPnC\\nFXzB^jDRnBz@xHh@fDv@|CtAxF`GpVtBvIxEdRtE`RTdA~@tD|@pD|A_Cn@aB`Df@xC_BtEk@lIfBnJ|E~IpLnCbDzCtDjFlFlMxIjAf@pEjBzEnAfBLpAH`AxD~@pDv@~CdAhEZlAt@|Ch@pBn@jCj@|BdAfE`AxDbBdHj@~Bv@fDLd@fAlEZrApCdLu@|@"
+      ]
+    },
+    {
+      "route_id": "route_0c3f620d76946858bf267441b4dcfa3caeb67166656ab3a7cc24792723d9b6e4",
+      "origin_id": "hel_stay_loc_003",
+      "destination_id": "hel_food_003",
+      "origin_coordinates": {
+        "latitude": 60.1663228,
+        "longitude": 24.9494111
+      },
+      "destination_coordinates": {
+        "latitude": 60.1685053,
+        "longitude": 24.9476859
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-20T00:10:00+02:00",
+      "arrival_at": "2026-12-20T00:14:31.945000+02:00",
+      "duration_seconds": 271.945,
+      "distance_m": 365,
+      "walking_distance_m": 365,
+      "max_continuous_walking_distance_m": 365,
+      "walking_duration_seconds": 271.945,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "ohgwqBumxqn@AiAsJb@eCLaAFmAH}@DoBLg@Be@BkKp@YBw@DaI`@Ct@Wp@mABaAFSDoAHUjJbAbxAFzFq@DeBH@r@GpBOlB[bBe@tAk@fAq@r@w@^i@DM@y@Ku@c@q@w@i@iAc@yAYeBOmBAiAmCLs@DkBHcAFuAF_AHqe@lC"
+      ]
+    },
+    {
+      "route_id": "route_3181b1d153699208b3858669dff171d57db80715bc77690a59e23912a49af65c",
+      "origin_id": "hel_stay_loc_003",
+      "destination_id": "hel_place_001",
+      "origin_coordinates": {
+        "latitude": 60.1663228,
+        "longitude": 24.9494111
+      },
+      "destination_coordinates": {
+        "latitude": 60.1702588,
+        "longitude": 24.9440485
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-20T00:10:00+02:00",
+      "arrival_at": "2026-12-20T00:18:52.647000+02:00",
+      "duration_seconds": 532.647,
+      "distance_m": 739,
+      "walking_distance_m": 739,
+      "max_continuous_walking_distance_m": 739,
+      "walking_duration_seconds": 532.647,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "ohgwqBumxqn@AiAsJb@eCLaAFmAH}@DoBLg@Be@BkKp@YBw@DaI`@Ct@Wp@mABaAFSDoAHUjJbAbxAFzFq@DeBH@r@GpBOlB[bBe@tAk@fAq@r@w@^i@Dl@~y@mBtA[^_ItVD`GgBJDdF}@@}AB{@?uPv@gJ\\sIj@_UzA}AJe@BY@YB_@BeBKWZy@Dql@rEKPc@f@_@DcCVo^|BaAVeAd@sApAaAhBcApBb@hBVv@X`ATn@J`@p@dCjGfY\\l[pAK"
+      ]
+    },
+    {
+      "route_id": "route_333d71dc3cee1928136a558b7766747e9a41eee51ced8276d405384e391c99da",
+      "origin_id": "hel_place_001",
+      "destination_id": "hel_stay_loc_003",
+      "origin_coordinates": {
+        "latitude": 60.1702588,
+        "longitude": 24.9440485
+      },
+      "destination_coordinates": {
+        "latitude": 60.1663228,
+        "longitude": 24.9494111
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-19T11:30:00+02:00",
+      "arrival_at": "2026-12-19T11:38:52.646000+02:00",
+      "duration_seconds": 532.646,
+      "distance_m": 739,
+      "walking_distance_m": 739,
+      "max_continuous_walking_distance_m": 739,
+      "walking_duration_seconds": 532.646,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "e`owqBazmqn@qAJ]m[kGgYq@eCKa@Uo@YaAWw@c@iBbAqB`AiBrAqAdAe@`AWn^}BbCW^Eb@g@JQpl@sEx@EV[dBJ^CXCXAd@C|AK~T{ArIk@fJ]tPw@z@?|AC|@AEeFfBKEaG~HuVZ_@lBuAm@_z@h@Ev@_@p@s@j@gAd@uAZcBNmBFqBAs@dBIp@EG{FcAcxATkJnAIRE`AGlACVq@Bu@`Ia@v@EXCjKq@d@Cf@CnBM|@ElAI`AGdCMrJc@@hA"
+      ]
+    },
+    {
+      "route_id": "route_578da74f28016b5e72380b5b5a7f0d3d1aae9f5c3ecab017efad0583b7a5d3f6",
+      "origin_id": "station_helsinki_central",
+      "destination_id": "hel_place_001",
+      "origin_coordinates": {
+        "latitude": 60.1707496,
+        "longitude": 24.9415859
+      },
+      "destination_coordinates": {
+        "latitude": 60.1702588,
+        "longitude": 24.9440485
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-19T06:09:00+02:00",
+      "arrival_at": "2026-12-19T06:11:26.058000+02:00",
+      "duration_seconds": 146.058,
+      "distance_m": 196,
+      "walking_distance_m": 196,
+      "max_continuous_walking_distance_m": 196,
+      "walking_duration_seconds": 146.058,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "{~owqBc`iqn@lCK[_f@KiQpCMt@CXA|BKzAG`AEr@Ez@C`BI`AGD?`BMAaIAaBCgCA}AAeBE}Da@yo@_@sFGgFpAK"
+      ]
+    },
+    {
+      "route_id": "route_6996d390b402c03cff624009eba922fae1e8a2caf90a30f36dc4d427e4df7cc9",
+      "origin_id": "hel_food_002",
+      "destination_id": "hel_place_001",
+      "origin_coordinates": {
+        "latitude": 60.1647222,
+        "longitude": 24.9377863
+      },
+      "destination_coordinates": {
+        "latitude": 60.1702588,
+        "longitude": 24.9440485
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-19T09:45:00+02:00",
+      "arrival_at": "2026-12-19T09:55:08.117000+02:00",
+      "duration_seconds": 608.117,
+      "distance_m": 853,
+      "walking_distance_m": 853,
+      "max_continuous_walking_distance_m": 853,
+      "walking_duration_seconds": 608.117,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "cfdwqBsraqn@t@}@qCeL[sAgAmEMe@w@gDk@_CcBeHaAyDeAgEk@}Bo@kCi@qBu@}C[mAeAiEw@_D_AqDaAyDqAIgBM{EoAqEkBkAg@mMyIkFmF{CuDoCcD_JqLoJ}EmIgBuEj@yC~AaDg@o@`B}A~B}@qD_AuDUeAuEaRyEeRuBwIaGqVuAyFw@}Ci@gD{@yHSoB_@kDY{B]oFQoCa@eHiAkUMsGAa@u@@yAJsEp@yET{ERcJ`@cId@eFPmEPeEPiAFmBJWBY@YB_@BgBJk_@`BsAHoNl@sCeIqTjAeDRgAJE}Da@yo@_@sFGgFpAK"
+      ]
+    },
+    {
+      "route_id": "route_7a24f5b78c13711e1adb2945ff4dd549aeaf3391276c8bbc081af839e239218c",
+      "origin_id": "hel_place_001",
+      "destination_id": "station_helsinki_central",
+      "origin_coordinates": {
+        "latitude": 60.1702588,
+        "longitude": 24.9440485
+      },
+      "destination_coordinates": {
+        "latitude": 60.1707496,
+        "longitude": 24.9415859
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-20T11:30:00+02:00",
+      "arrival_at": "2026-12-20T11:32:26.058000+02:00",
+      "duration_seconds": 146.058,
+      "distance_m": 197,
+      "walking_distance_m": 197,
+      "max_continuous_walking_distance_m": 197,
+      "walking_duration_seconds": 146.058,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "e`owqBazmqn@qAJFfF^rF`@xo@D|D@dB@|ABfC@`B@`IaBLE?aAFaBH{@Bs@DaAD{AF}BJY@u@BqCLJhQZ~e@mCJ"
+      ]
+    },
+    {
+      "route_id": "route_ab17a250d275a63b37cab936b2fdfdb0307944f9bd0d7b4a2c59b429663fd07b",
+      "origin_id": "hel_place_001",
+      "destination_id": "station_helsinki_central",
+      "origin_coordinates": {
+        "latitude": 60.1702588,
+        "longitude": 24.9440485
+      },
+      "destination_coordinates": {
+        "latitude": 60.1707496,
+        "longitude": 24.9415859
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-20T12:20:00+02:00",
+      "arrival_at": "2026-12-20T12:22:26.058000+02:00",
+      "duration_seconds": 146.058,
+      "distance_m": 197,
+      "walking_distance_m": 197,
+      "max_continuous_walking_distance_m": 197,
+      "walking_duration_seconds": 146.058,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "e`owqBazmqn@qAJFfF^rF`@xo@D|D@dB@|ABfC@`B@`IaBLE?aAFaBH{@Bs@DaAD{AF}BJY@u@BqCLJhQZ~e@mCJ"
+      ]
+    },
+    {
+      "route_id": "route_f95638f58436af5584623cf745b5b9d8f1ac9efeb6e3f75130e201e5787a63d1",
+      "origin_id": "hel_food_003",
+      "destination_id": "hel_place_001",
+      "origin_coordinates": {
+        "latitude": 60.1685053,
+        "longitude": 24.9476859
+      },
+      "destination_coordinates": {
+        "latitude": 60.1702588,
+        "longitude": 24.9440485
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-20T10:45:00+02:00",
+      "arrival_at": "2026-12-20T10:49:56.465000+02:00",
+      "duration_seconds": 296.465,
+      "distance_m": 418,
+      "walking_distance_m": 418,
+      "max_continuous_walking_distance_m": 418,
+      "walking_duration_seconds": 296.465,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "erkwqBsptqn@uUrAcBNa@@[BYB[DcBJcj@jAqCL{AH@fAJnNVpa@h@hv@@xD@lG?h@cCVo^|BaAVeAd@sApAaAhBcApBb@hBVv@X`ATn@J`@p@dCjGfY\\l[pAK"
+      ]
+    },
+    {
+      "route_id": "route_20413e30911671c605252ab500568c550e16666679c93daa1e81fc640d2bd16b",
+      "origin_id": "station_helsinki_central",
+      "destination_id": "hel_stay_loc_003",
+      "origin_coordinates": {
+        "latitude": 60.1707496,
+        "longitude": 24.9415859
+      },
+      "destination_coordinates": {
+        "latitude": 60.1663228,
+        "longitude": 24.9494111
+      },
+      "requested_mode": "multimodal",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-19T09:39:00+02:00",
+      "arrival_at": "2026-12-19T09:49:55.882000+02:00",
+      "duration_seconds": 655.882,
+      "distance_m": 898,
+      "walking_distance_m": 898,
+      "max_continuous_walking_distance_m": 898,
+      "walking_duration_seconds": 655.882,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "walk_only",
+      "diagnostics": [
+        "multimodal_returned_pedestrian_only"
+      ],
+      "geometry": [
+        "{~owqBc`iqn@lCK[_f@KiQpCMt@CXA|BKzAG`AEr@Ez@C`BI`AGD?`BMAaIl_@mEZEnNm@rAIj_@aBfBK^CXCXAVClBKhAGdEQlEQdFQbIe@bJa@zESxEUrEq@xAKt@A|@EfAEi@{DCoEIqNGuHIsMIeOCkEA}AbB_BbDeK`BmBrAaBK_RdAeCN_@jCeJfDcMl@_HGyDAqBCgG?sEuAk~AG{GG{FcAcxATkJnAIRE`AGlACVq@Bu@`Ia@v@EXCjKq@d@Cf@CnBM|@ElAI`AGdCMrJc@@hA"
+      ]
+    },
+    {
+      "route_id": "route_403e0002fd0d4fbd4da3c1547711b9fb028109188f3c2667e1096d7e9042c3a1",
+      "origin_id": "hel_place_001",
+      "destination_id": "hel_stay_loc_001",
+      "origin_coordinates": {
+        "latitude": 60.1702588,
+        "longitude": 24.9440485
+      },
+      "destination_coordinates": {
+        "latitude": 60.23888214,
+        "longitude": 24.86817026
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-19T11:30:00+02:00",
+      "arrival_at": "2026-12-19T13:24:34.811000+02:00",
+      "duration_seconds": 6874.811,
+      "distance_m": 9686,
+      "walking_distance_m": 9686,
+      "max_continuous_walking_distance_m": 9686,
+      "walking_duration_seconds": 6874.811,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "e`owqBazmqn@qAJFfF^rF`@xo@D|D@dB@|ABfC@`B@`I@ZRba@PzZHhRJnTLfTBlF?\\DtFBnGBzBJrVV~Bo@rAa@t@a@v@c@z@g@~@o@nAy@~Aa@jAwB~@}ItFcEhAuH~AQBgAlADjBBd@DnAh@lQZdMdBlq@bAlATbELhCqA`CwAjCsCbF{FpJyDnJuEbOaDtJ]pAeB|G{@|CeAhCcB|DwAxBeA`BiCbDy@z@ga@v_@qCnCwDrDiCzBaTnS{YjYaD~CeOxNgCnBsChBcElC_DlBuB`BiKhJoHxF{LhKkJ|H{BpBsk@rm@{BdC]`@sLfOgOxRgKdNoBdCoBjC}B`DsMhQu\\d_@{IlIeGpFcCpBmAr@kEbC{@`@cB`AcLbGaBz@qAz@uFfDwPdHkDvAaChAuS|HgCdAyEhBu~@n_@u\\tNsCxAkSbKea@jQgCdA{BfAaChAmBpAc@^c@b@g@h@GHm@p@qBzCaAjByAdCmQpZwDrGcE`Io@rAy@xBuA~D_AhC}BrFcSj]sPvYi@~@aa@rs@iA|Bc@v@mAhCqB`EwAtCaApBiBdD_HjLa@p@qHlMuJfPcKrQyAdCqL|RqH~La@p@qBvCsBvCeCrDy@jAoVp_@gXrb@qn@p}@{CbEcGxH_@`@iT~ToHxHoJtJaC`CqAlAuDrD]^qBjBkCfC}EtEw`@tc@i@l@sB~BuHzMoSb^qE~H_AdBaA~A_DtFyAvCcAnBcAtBy@zBeZzz@yE|M{CbJ_BtEaIrUgCpHuRdk@wCbHkEpMiB|GcChJy@pDi@zB_BlJsBjIqIv\\gC~HeBjFqArEyMli@u@tC_@|AeBbHeAnEy@hD}E`SmBfGgIr]eJz^uBrIqI`]eCjJuE|QY`A[bAcEtPuAzFwOpo@oAhFOn@mAzEWdAwQzt@u@zCwTn}@mBjHgBnH{AlGwKjc@uD|LsBpFgCvG}HhPkD~E{FfIoBnCgChDkGjIgHtGiF|C{DzAsFlAkE^qJ^wDR_DJyBV}H~@eKz@eOxA{DZaDL__@pBeNp@cH?aKKaERqDb@iFdAiFxCaC`BywAhkAgQxM{IfFqGjCqF~A{FdA}Gb@{j@~Aq@BuQ^wJ?{Hu@uPh@sAHeH~A[JTxFH|ALrDDnA?tH@vE@bABxLEhRUvCiBzKmBzJ{B|McT`vAeBhLs@t@gAnAo@vBe@x@mBbB_B`@k@FwM?cSMeAJeAb@mA|@y@~@s@~Bc@zBa@hCuCbR}OzeAeF|\\iCvPyDnVaHpe@{@lFk@hD[`B}@~CuAtBcAt@g@Hm@J_AIoAc@wEiD}BkAsBi@oBYiBAgBDkB\\cBd@{Ap@yB~A}A|AgBvBaBhCiAzBiA|C{B|Gg@rA}@`By@|@mAj@iBF{As@KdAIr@UlBiDxEgLlV{I|UsBnF_EpEgKmEyDjKuChDkBd@uFVgFKoDw@_IcAeAGsC[cE`AsDxI}@wBgGcLaBfJmCiEwAfGkBxGmEpMyCdGsDhHoEfGuBdCuDtDeHbGiP`Na]vYiEjDoDfD}KrKaLzK}OnOc^z^sXjZaKpJeAf@aBZeBOoAS[BiBK{AZeCxBcLpLwErFgDhFoAiFe@iC_@_Du@eGe@DwBK{BWkAm@cAeAqAaBeAiByDmIcDsGyBiDaCeBqBo@sBFgBf@wElEcBp@kAQ_BeAsAhE]dAm@fBg@jAWx@IRcAfC[r@wBlCqAl@}@XLxC?vDIdEcC~OgFbPwOzf@eDbLcB~JWxBw@dAmj@vYb@tF}FdD{NfNqjD~cB{I`EsvB~}@cg@tTqa@bSy~@xb@yQ`L_LxIaQvOeKrL}@`JeM~Q}MxTiMbVoErIiBjDaTza@gm@hlAo|@zdBo@nAyBkGaBi@kChEmCrF}CdGQhD}AzDk@`AmFfJuDpGqAtEiChJeMdWgK`LwDbEwC`EqOdT_HxJoPbWyQjXqJlLaHpHqO|TaSuo@qEuNcHsTsAmDoChKa\\fn@gT`]}FdFk[lMmJjGyJlL}GnKsInL{JhJ{G|CcHzEsFpF_E~FgFlHoFbJyNnOeFtCgFzAo@PqXjAcIAoF{@eCg@_k@kLgQoE}Aw@yIsBiAScBfBcDlDkAvBqH|MmApByBpDuJhNgGhGwBuFgKgPsFwIuAcCsA}BuPiYw@{Ae@i@o@o@}BtJiEkG_@o@kOgW}DdPkJ{Ny@lDa@~AyA`GyDcG"
+      ]
+    },
+    {
+      "route_id": "route_b163b2d085cbea575c765131d02a867ff856289a86d6f82e85cb0d7362a8969b",
+      "origin_id": "hel_stay_loc_001",
+      "destination_id": "hel_food_003",
+      "origin_coordinates": {
+        "latitude": 60.23888214,
+        "longitude": 24.86817026
+      },
+      "destination_coordinates": {
+        "latitude": 60.1685053,
+        "longitude": 24.9476859
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-20T10:10:00+02:00",
+      "arrival_at": "2026-12-20T12:08:52.814000+02:00",
+      "duration_seconds": 7132.814,
+      "distance_m": 10062,
+      "walking_distance_m": 10062,
+      "max_continuous_walking_distance_m": 10062,
+      "walking_duration_seconds": 7132.814,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "icu{qBimyln@xDbGxAaG`@_Bx@mDjJzN|DePjOfW^n@hEjG|BuJn@n@d@h@v@zAtPhYrA|BtAbCrFvIfKfPvBtFfGiGtJiNxBqDlAqBpH}MjAwBbDmDbBgBhARxIrB|Av@fQnE~j@jLdCf@nFz@bI@pXkAn@QfF{AdFuCxNoOnFcJfFmH~D_GrFqFbH{EzG}CzJiJrIoL|GoKxJmLlJkGj[mM|FeFfTa]`\\gn@nCiKrAlDbHrTpEtN`Sto@pO}T`HqHpJmLxQkXnPcW~GyJpOeTvCaEvDcEfKaLdMeWhCiJpAuEtDqGlFgJj@aA|A{DPiD|CeGlCsFjCiE`Bh@xBjGn@oAn|@{dBfm@ilA`T{a@hBkDnEsIhMcV|MyTdM_R|@aJdKsL`QwO~KyIxQaLx~@yb@pa@cSbg@uTrvB_~@zIaEpjD_dBzNgN|FeDc@uFlj@wYv@eAVyBbB_KdDcLvO{f@fFcPbC_PHeE?wDMyC|@YpAm@vBmCZs@bAgCHSVy@f@kAl@gB\\eArAiE~AdAjAPbBq@vEmEfBg@rBGpBn@`CdBxBhDbDrGxDlIdAhBpA`BbAdAjAl@zBVvBJd@Et@dG^~Cd@hCnAhFfDiFvEsFbLqLdCyBzA[hBJZCnARdBN`B[dAg@`KqJrXkZb^{^|OoO`L{K|KsKnDgDhEkD`]wYhPaNdHcGtDuDtBeCnEgGrDiHxCeGlEqMjByGvAgGlChE`BgJfGbL|@vBrDyIbEaArCZdAF~HbAnDv@fFJtFWjBe@tCiDxDkKfKlE~DqErBoFzI}UfLmVhDyETmBHs@JeAzAr@hBGlAk@x@}@|@aBf@sAzB}GhA}ChA{B`BiCfBwB|A}AxB_BzAq@bBe@jB]fBEhB@nBXrBh@|BjAvEhDnAb@~@Hl@Kf@IbAu@tAuB|@_DZaBj@iDz@mF`Hqe@xDoVhCwPdF}\\|O{eAtCcR`@iCb@{Br@_Cx@_AlA}@dAc@dAKbSLvM?j@G~Aa@lBcBd@y@n@wBfAoAr@u@dBiLbTavAzB}MlB{JhB{KTwCDiRCyLAcAAwE?uHEoAMsDI}AUyFZKdH_BrAItPi@zHt@vJ?tQ_@p@Czj@_B|Gc@zFeApF_BpGkCzIgFfQyMxwAikA`CaBhFyChFeApDc@`ES`KJbH?dNq@~^qB`DMzD[dOyAdK{@|H_AxBW~CKvDSpJ_@jE_@rFmAzD{AhF}CfHuGjGkIfCiDnBoCzFgIjD_F|HiPfCwGrBqFtD}LvKkc@zAmGfBoHlBkHvTo}@t@{CvQ{t@VeAlA{ENo@nAiFvOqo@tA{FbEuPZcAXaAtE}QdCkJpIa]tBsIdJ{^fIs]lBgG|EaSx@iDdAoEdBcH^}At@uCxMmi@pAsEdBkFfC_IpIw\\rBkI~AmJh@{Bx@qDbCiJhB}GjEqMvCcHtRek@fCqH`IsU~AuEzCcJxE}MdZ{z@x@{BbAuBbAoBxAwC~CuF`A_B~@eBpE_InSc^tH{MrB_Ch@m@v`@uc@|EuEjCgCpBkB\\_@tDsDpAmA`CaCnJuJnHyHhT_U^a@bGyHzCcEpn@q}@fXsb@nVq_@x@kAdCsDrBwCpBwC`@q@pH_MpL}RxAeCbKsQtJgPpHmM`@q@~GkLhBeD`AqBvAuCpBaElAiCb@w@hA}B`a@ss@h@_ArPwYbSk]|BsF~@iCtA_Ex@yBn@sAbEaIvDsGlQqZxAeC`AkBpB{Cl@q@FIf@i@b@c@b@_@lBqA`CiAzBgAfCeAda@kQjScKrCyAt\\uNt~@o_@xEiBfCeAtS}H`CiAjDwAvPeHtFgDpA{@`B{@bLcGbBaAz@a@jEcClAs@bCqBdGqFzImIt\\e_@rMiQ|BaDnBkCnBeCfKeNfOyRrLgO\\a@zBeCrk@sm@zBqBjJ}HzLiKnHyFhKiJtBaB~CmBbEmCrCiBfCoBdOyN`D_DzYkY`ToShC{BvDsDpCoCfa@w_@x@{@hCcDdAaBvAyBbB}DdAiCz@}CdB}G\\qA`DuJtEcOxDoJzFqJrCcFvAkCpAaCrBqDfGqK~EiIxCcF`JgO`A_BnAuB`C_ET_@fAkBd@u@n@mAj@cAj@gAhAcBnBkCh@w@bAgBbAgBfW}c@jEuHxC{GzBeFVe@x@yAnAmBnAmBbDeEzS_^Ta@`@u@t@uAp@oAZk@bAgBhBgDvB{D`@u@p@mAfMoT|DsErMiU^s@jAsBm@cC_@_B^sE{@w\\CeDAsBKmHM_JWk]OkSEsE_@_h@S{UQkVGmHCcFk@st@a@ui@KqM_AHqe@lC"
+      ]
+    },
+    {
+      "route_id": "route_b6d49816e3ffb4a1f31a87b6f2ed1c58f23f5a5ef4b5b46c3c8e7b8310246d53",
+      "origin_id": "hel_place_002",
+      "destination_id": "station_helsinki_central",
+      "origin_coordinates": {
+        "latitude": 60.171546,
+        "longitude": 24.9368836
+      },
+      "destination_coordinates": {
+        "latitude": 60.1707496,
+        "longitude": 24.9415859
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-20T14:36:00+02:00",
+      "arrival_at": "2026-12-20T14:40:09.470000+02:00",
+      "duration_seconds": 249.47,
+      "distance_m": 351,
+      "walking_distance_m": 351,
+      "max_continuous_walking_distance_m": 351,
+      "walking_duration_seconds": 249.47,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "spqwqBgz_qn@|Ce@OcN~PyBzHeKGeBOeEOsE{CumACaAj@_IBcHMiXUab@EyIMmRQqY?}@AaAAeAGyJAoBpReAAkClDM"
+      ]
+    },
+    {
+      "route_id": "route_e512ac4f22fbed4f4dc1121c8c35b720911e90c6f925fba41aa8a21dffc3ec1a",
+      "origin_id": "hel_food_003",
+      "destination_id": "hel_place_002",
+      "origin_coordinates": {
+        "latitude": 60.1685053,
+        "longitude": 24.9476859
+      },
+      "destination_coordinates": {
+        "latitude": 60.171546,
+        "longitude": 24.9368836
+      },
+      "requested_mode": "pedestrian",
+      "actual_mode": "pedestrian",
+      "departure_at": "2026-12-20T12:54:00+02:00",
+      "arrival_at": "2026-12-20T13:05:00.593000+02:00",
+      "duration_seconds": 660.593,
+      "distance_m": 917,
+      "walking_distance_m": 917,
+      "max_continuous_walking_distance_m": 917,
+      "walking_duration_seconds": 660.593,
+      "transfers": 0,
+      "transit_segments": [],
+      "has_ferry": false,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "erkwqBsptqn@pe@mC~@IJpM`@ti@j@rt@BbFFlHPjVRzU^~g@DrENjSVj]L~IJlH@rBBdDz@v\\_@rE}EdG_MrSyGjKoKlRiDtFaAMa@x@OVS^MVKRYh@IL{AnCiMjUoOvXaIfNcElHoFnJgD`GuPhZWXu@X[WeAdBe@t@_@n@Wb@Y`@?@g@x@A@S\\[f@Yd@o@dAh@lBo@hBYf@eBbDkJ|NqDdG_Tb^cAmAw@Rw@LwB^y@RYFqDdBNdEFdB{HdK_QxBNbN}Cd@"
+      ]
+    },
+    {
+      "route_id": "route_ed2aac23fc504ff9bd51b03b238bff51f942dad301fada7d8d82e7c815c9b1d9",
+      "origin_id": "hsl_kauppatori_ferry_approach",
+      "destination_id": "hel_place_018",
+      "origin_coordinates": {
+        "latitude": 60.1672,
+        "longitude": 24.9556
+      },
+      "destination_coordinates": {
+        "latitude": 60.1452779,
+        "longitude": 24.9876657
+      },
+      "requested_mode": "multimodal",
+      "actual_mode": "multimodal",
+      "departure_at": "2026-12-19T12:45:00+02:00",
+      "arrival_at": "2026-12-19T13:21:51.802000+02:00",
+      "duration_seconds": 2211.802,
+      "distance_m": 3149,
+      "walking_distance_m": 612,
+      "max_continuous_walking_distance_m": 580,
+      "walking_duration_seconds": 434.796,
+      "transfers": 0,
+      "transit_segments": [
+        {
+          "line_id": "hsl_1019",
+          "line_name": "19",
+          "valhalla_type": "ferry",
+          "transport_type": "ferry",
+          "gtfs_route_type": 4,
+          "boarding": {
+            "stop_id": "hsl_1030701_transit_station",
+            "name": "Kauppatori",
+            "arrival_at": null,
+            "departure_at": "2026-12-19T13:00:00+02:00",
+            "assumed_schedule": false
+          },
+          "alighting": {
+            "stop_id": "hsl_1520702_transit_station",
+            "name": "Suomenlinna, päälait",
+            "arrival_at": "2026-12-19T13:15:00+02:00",
+            "departure_at": null,
+            "assumed_schedule": false
+          },
+          "remain_on": false,
+          "stop_ids": [
+            "hsl_1030701_transit_station",
+            "hsl_1520702_transit_station"
+          ],
+          "operator_id": "hsl_HSL"
+        }
+      ],
+      "has_ferry": true,
+      "provenance": {
+        "valhalla_version": "3.9.3",
+        "tileset_last_modified": 1796991847,
+        "osm_changeset": 14477297478,
+        "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+        "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+        "source": "valhalla"
+      },
+      "options": {
+        "max_walking_distance_m": null,
+        "max_continuous_walking_distance_m": null,
+        "max_walking_duration_seconds": null,
+        "use_transfers": null,
+        "use_rail": null,
+        "use_bus": null
+      },
+      "status": "ok",
+      "diagnostics": [],
+      "geometry": [
+        "kdiwqBwkdrn@@bBuAJcAHI}E??lDwG????tbb@o{u@????n@Q`BcH?uDTcJ@_DxCLhGHBaCHsKX{`@hBNvIh@hMjB~A`@dG}@pGsDxBoAz@e@tGqDfO}G`C_Bd@]hCsCxGeKd\\eo@fCqHd@fDlBnElCrEr@zAxDmNnEiPn@u@dBo@t@KnAQ|CEfC`ApCrCrBbBvBLnAo@dLeX`CaEHi@n@iE`GkBjH`@dBLbCG"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "helsinki_smoke_01": {
+    "schema_version": "0.2.0",
+    "id": "helsinki_smoke_01",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 60000,
+    "preferences": {"pace": "normal", "interests": ["museums", "architecture", "city center", "affordable cafes", "walking"]},
+    "constraints": {"required_place_ids": [], "max_walking_minutes_per_day": null, "min_departure_buffer_minutes": 20,
+      "min_rest_minutes_per_night": 360, "activities_on_both_dates": true, "meals_on_both_dates": true},
+    "notes": "Development only. Build one complete Tampere–Helsinki–Tampere plan for two adults, one room for one night, with a meal or café visit and cultural activity on both dates. Prefer central museums, architecture, affordable cafés and walking. No islands or luggage services are mandatory. There are no hidden preferences."
+  }
+}

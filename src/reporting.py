@@ -8,6 +8,47 @@ from statistics import mean
 from .contracts import read_json, write_json
 
 
+def aggregate_v2(strata, reports, repeats=3, *, verified_refusals=()):
+    """One architecture. Keys are (scenario_id, 1-based repeat). Never infer strata from outcomes."""
+    from .profiles_v2 import VERSION
+    if not strata or set(strata.values()) - {"feasible", "conflict"} or type(repeats) is not int or repeats < 1:
+        raise ValueError("Invalid preregistered design")
+    expected = {(sid, i) for sid in strata for i in range(1, repeats+1)}
+    if set(reports)-expected or set(verified_refusals)-set(reports):
+        raise ValueError("Undeclared run or missing certificate source")
+    if len({(r.get("architecture"), r.get("mode")) for r in reports.values()}) > 1:
+        raise ValueError("Mixed architectures or execution modes")
+    for (sid, i), r in reports.items():
+        if r["version"] != VERSION or r.get("scenario_id", sid) != sid:
+            raise ValueError("Incompatible evaluation")
+        if (sid, i) in verified_refusals and (strata[sid] != "conflict" or r["rows"] or
+                                             r["status"] != "no_feasible_plan"):
+            raise ValueError("Only independently certified empty refusals are admissible")
+
+    def summary(keys):
+        positive = sorted(k for k in keys if strata[k[0]] == "feasible")
+        negatives = keys-set(positive)
+        metrics = [reports[k]["metrics"] if k in reports else {} for k in positive]
+        hits = sum(m.get("SnapshotSuccess@10", False) for m in metrics)
+        correct = len(negatives.intersection(verified_refusals))
+        values = {name: mean(m.get(name, 0) for m in metrics) if metrics else None
+                  for policy in ("Strict", "Snapshot") for k in (1, 5, 10)
+                  for field in ("Feasible", "Success", "Utility", "UtilityUpper")
+                  for name in [f"{policy}{field}@{k}"]}
+        feasible = [m["SnapshotUtility@10"] for m in metrics if m.get("SnapshotFeasible@10")]
+        return dict(n=len(keys), missing=len(keys-set(reports)), feasible_n=len(positive),
+                    metrics=values, conflict_n=len(negatives),
+                    refusal_rate=correct/len(negatives) if negatives else None,
+                    all_plan_success=hits/len(keys), all_correct=(hits+correct)/len(keys),
+                    snapshot_feasible_only_n=len(feasible),
+                    snapshot_feasible_only_mean=mean(feasible) if feasible else None,
+                    five_distinct=mean(m.get("SnapshotDistinct@10", 0) >= 5 for m in metrics) if metrics else None)
+
+    first = summary({k for k in expected if k[1] == 1})
+    return dict(first=first, all_repeats=summary(expected),
+                reaches_80=first["metrics"]["SnapshotSuccess@10"] >= .8 if first["feasible_n"] else None)
+
+
 def export_runs(runs, output, include_test=False):
     rows = []
     for path in sorted(Path(runs).glob("*/evaluation.json")):

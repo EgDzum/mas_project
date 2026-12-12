@@ -1,0 +1,1594 @@
+{
+  "status": {
+    "request": {
+      "verbose": true
+    },
+    "response": {
+      "version": "3.9.3",
+      "tileset_last_modified": 1796991847,
+      "available_actions": [
+        "route",
+        "locate",
+        "sources_to_targets",
+        "optimized_route",
+        "isochrone",
+        "trace_route",
+        "trace_attributes",
+        "height",
+        "transit_available",
+        "expansion",
+        "centroid",
+        "status",
+        "tile"
+      ],
+      "has_tiles": true,
+      "has_admins": true,
+      "has_timezones": true,
+      "has_live_traffic": false,
+      "has_transit_tiles": true,
+      "osm_changeset": 14477297478
+    }
+  },
+  "route_pedestrian": {
+    "request": {
+      "costing": "pedestrian",
+      "locations": [
+        {
+          "lat": 60.1719,
+          "lon": 24.9414
+        },
+        {
+          "lat": 60.1692,
+          "lon": 24.9525
+        }
+      ],
+      "units": "kilometers"
+    },
+    "response": {
+      "trip": {
+        "status": 0,
+        "units": "kilometers",
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 60.169152,
+          "min_lon": 24.941377,
+          "max_lat": 60.171899,
+          "max_lon": 24.952501,
+          "time": 656.08,
+          "length": 0.922,
+          "cost": 681.08
+        },
+        "locations": [
+          {
+            "type": "break",
+            "lat": 60.1719,
+            "lon": 24.9414,
+            "original_index": 0
+          },
+          {
+            "type": "break",
+            "lat": 60.1692,
+            "lon": 24.9525,
+            "original_index": 1
+          }
+        ],
+        "legs": [
+          {
+            "shape": "ufrwqBashqn@v_@gBAk@|FY~BKfAGpReAAkClDMlCK[_f@KiQpCMGwIAuBAaCGiJIiL`@u@Ta@NeCIsIGuD`CmFpCgIp@qB\\iAVqATcBTyBTiDO_GYaFm@iEw@eFoBmJs@iD{@oDYkAr@{Av@eBbAqB`AiBrAqAdAe@`AWn^}BbCW?i@AmGAyDi@iv@Wqa@KoNAgAGgHEsFEaEAkBeAiqA?i@EiFGyHAcBKiNAeBAwAI_N]wg@CkCEsF|BKdDmChJgCrIm@nHSbBK~BAOmN[of@CwAUk_@",
+            "maneuvers": [
+              {
+                "type": 1,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 41.259,
+                "length": 0.058
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 0.705,
+                "length": 0.001
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 42.352,
+                "length": 0.06
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 2.823,
+                "length": 0.004
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 12.705,
+                "length": 0.018
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 36.0,
+                "length": 0.05
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 5.647,
+                "length": 0.008
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 44.058,
+                "length": 0.061
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 33.352,
+                "length": 0.043
+              },
+              {
+                "type": 16,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 37.411,
+                "length": 0.053
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 66.352,
+                "length": 0.094
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 215.588,
+                "length": 0.304
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 61.411,
+                "length": 0.087
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 56.409,
+                "length": 0.079
+              },
+              {
+                "type": 4,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 0.0,
+                "length": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "route_auto": {
+    "request": {
+      "costing": "auto",
+      "locations": [
+        {
+          "lat": 60.1719,
+          "lon": 24.9414
+        },
+        {
+          "lat": 60.21028,
+          "lon": 25.07806
+        }
+      ],
+      "units": "kilometers"
+    },
+    "response": {
+      "trip": {
+        "status": 0,
+        "units": "kilometers",
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 60.170274,
+          "min_lon": 24.939096,
+          "max_lat": 60.210027,
+          "max_lon": 25.078984,
+          "time": 794.617,
+          "length": 10.596,
+          "cost": 1801.809
+        },
+        "locations": [
+          {
+            "type": "break",
+            "lat": 60.1719,
+            "lon": 24.9414,
+            "side_of_street": "left",
+            "original_index": 0
+          },
+          {
+            "type": "break",
+            "lat": 60.21028,
+            "lon": 25.07806,
+            "original_index": 1
+          }
+        ],
+        "legs": [
+          {
+            "shape": "qdrwqB{ffqn@lNw@JdJDvDTpPRrOP~OxKk@hG[vHc@bAoAQsMyJp@MuKnFWxIZjNs@|@gAhAEIkISaB[m@k@[_A@_Mx@c@Be@n@[`AKrADfM@rABt@VrEpCdGn@u@nAi@lMoA|Cm@fBy@|AoBnBqC~@eCv@}Bd@cBXsA`@wDReDI}IA{BCsCIsJm@o{@GwHi@ot@GeHM{M]{MWuXOyZS{RO_GYaFm@iEw@eFoBmJs@iD{@oDYkAeBcGyCyM_Mgm@k@uCaAgFoBeJeFcRkCyJ_DqK_BwE_CsEGGcBeB_BkAsJsEkLqIkCmCoAsAaK_MwSmVy@{@u@y@mDeEqDiEkG}H_FgGyDqGoAaBsC_EmUuX_DwDq@mAiA{C{AiDqA}CeA{B}@oBkAeBaAmAy@q@]YUIw@YkAa@SG}@IqIu@qFFaFH}Jd@oYzAuUrAiF^_DToELsDP_H\\eCL{^`B{BT}EPkA?uAKoC_@yCCgRz@_Ux@sJb@cA@{@GaAMq@[y@_@kCsCY_@mEiGg@i@f@}[?qFMaVc@_XC{EKwIGcKE{JFmKd@_Z^sMv@iZR{HRiP@kBBuFC_CWgJE_J}@svBHyHb@cVFiGB}CAkDEwCO{BuAwHUmAY?oKBch@xB{@DiEPaDBoCOcCg@wBw@iC}AqDeE{B{EkFyKsNiYaWai@s@yAaB_EwBwFwByGqMw\\}Ts_@kAoB_^am@uU_`@aXeb@cLkRsJ_Rwe@o_AmJaRk@kAwHiReGqPiEsLeGsP{KwVwCoF}FsIwDkEeBoBcCkCwPuQwKmLmLiPaAuAsWgc@cBqCsCeEwBqDiCeEkVgYmTqUiMmT{E_NmCkNiB{Mg@wEy@_Ls@mNm@iP[iS?uVVuSl@eUlC_p@|A}_@nCal@bDuq@dCqf@NiCxB_d@~AoYlZ{yF\\aHv@iS|@oTnDip@rXcdFxE}{@dLekBzBwo@`A_Y|Ao|@Twx@Ou]q@a^}@gb@aBkb@sBq`@mCug@uDsg@sE{i@sEoe@mFce@qH{j@gImg@eLym@yKgh@sOmr@iTwcAyNu~@wG{h@aEs_@sDkc@_D}c@iDum@yDmfAgC{}@}@m_@oAwk@oA}b@eBmd@cAqUoD_l@sDyb@iF}f@yEs`@sG_e@iKuo@uGgb@_Iub@{Iqe@yQ}u@oa@keB{J}a@ig@qtByGiX{GmX{L}g@yDcPoLch@cJud@kF_ZiGqd@aFki@cFsp@qFwk@aEk]wEk[}DyTaEeRuEiPiM}`@gEqKoA_DaI}Q_NaZeKeSyJcPoKiPuYi]sT}VkNkPeQ_SqZq^qo@cv@kfCwyC}nAy{AamAozAi^{g@sNkT}HiLgTg_@ui@}`Am[mn@}MoXwc@ybAeMc[{IiTcRkg@sPye@cIyUqGaTgGuTkFcUsEqUmG}`@eHmp@{AgT{AmWeAiX{@}\\WoUEkEK{pAq@oq@QmvAu@suBg@wt@QcYiC{zBkDs|Bs@k`@eEigByEshBeAi_@mCcmBcF{gC{GcuCIsJ@_CT_BPaAh@qArAu@x@qBZqCAoC_@iCeAsBkAc@qAb@w@rAc@jB_EbAyKjAkJXaAKMA_AUk@Ea@Q]k@a@_@e@iGi@oJkAm]KmB{@q]{AwUaBcHaCyV}@}IaAsJ_Gyh@k@cFy@aH{CzCmEvEw@`AoCjDmC|G",
+            "maneuvers": [
+              {
+                "type": 3,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 4.998,
+                "length": 0.027
+              },
+              {
+                "type": 10,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 12.916,
+                "length": 0.061
+              },
+              {
+                "type": 15,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 22.233,
+                "length": 0.094
+              },
+              {
+                "type": 10,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 4.085,
+                "length": 0.011
+              },
+              {
+                "type": 10,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 14.287,
+                "length": 0.067
+              },
+              {
+                "type": 15,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 20.569,
+                "length": 0.076
+              },
+              {
+                "type": 15,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 14.002,
+                "length": 0.099
+              },
+              {
+                "type": 15,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 139.988,
+                "length": 1.258
+              },
+              {
+                "type": 10,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 44.567,
+                "length": 0.416
+              },
+              {
+                "type": 15,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 95.07,
+                "length": 1.194
+              },
+              {
+                "type": 20,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 6.204,
+                "length": 0.086
+              },
+              {
+                "type": 18,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 16.789,
+                "length": 0.233
+              },
+              {
+                "type": 24,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 321.639,
+                "length": 6.229
+              },
+              {
+                "type": 20,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 21.535,
+                "length": 0.376
+              },
+              {
+                "type": 26,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 7.68,
+                "length": 0.044
+              },
+              {
+                "type": 27,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 6.099,
+                "length": 0.066
+              },
+              {
+                "type": 26,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 0.39,
+                "length": 0.004
+              },
+              {
+                "type": 27,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 18.764,
+                "length": 0.206
+              },
+              {
+                "type": 15,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 22.793,
+                "length": 0.047
+              },
+              {
+                "type": 4,
+                "travel_mode": "drive",
+                "travel_type": "car",
+                "time": 0.0,
+                "length": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "route_multimodal_08:00": {
+    "request": {
+      "costing": "multimodal",
+      "locations": [
+        {
+          "lat": 60.1719,
+          "lon": 24.9414
+        },
+        {
+          "lat": 60.21028,
+          "lon": 25.07806
+        }
+      ],
+      "units": "kilometers",
+      "date_time": {
+        "type": 1,
+        "value": "2026-12-14T08:00"
+      },
+      "costing_options": {
+        "transit": {
+          "use_transfers": 1.0,
+          "use_rail": 0.9
+        }
+      }
+    },
+    "response": {
+      "trip": {
+        "status": 0,
+        "units": "kilometers",
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 60.154965,
+          "min_lon": 24.63786,
+          "max_lat": 60.210308,
+          "max_lon": 25.078051,
+          "time": 1287.436,
+          "length": 10.155,
+          "cost": 1740.024
+        },
+        "locations": [
+          {
+            "type": "break",
+            "lat": 60.1719,
+            "lon": 24.9414,
+            "date_time": "2026-12-14T08:00",
+            "time_zone_offset": "+02:00",
+            "time_zone_name": "Europe/Helsinki",
+            "original_index": 0
+          },
+          {
+            "type": "break",
+            "lat": 60.21028,
+            "lon": 25.07806,
+            "date_time": "2026-12-14T08:21",
+            "time_zone_offset": "+02:00",
+            "time_zone_name": "Europe/Helsinki",
+            "original_index": 1
+          }
+        ],
+        "legs": [
+          {
+            "shape": "ufrwqBashqn@v_@gB?`A@~@FxH@dA@|@@|@@fAFrH@~ABtBD~FLpOD~G|FzB~DMvRg@dFKXARAtFQt@Cj@CfEMLtTBvCF???H?b`]bylQFa@D_@Fc@J{@Ho@Fa@BMLaAaojBgiyY????lEtV}AfB_ClC_Hg_@aCqNgDcR",
+            "maneuvers": [
+              {
+                "type": 1,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 41.259,
+                "length": 0.058
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 45.176,
+                "length": 0.063
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 43.058,
+                "length": 0.061
+              },
+              {
+                "type": 8,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 10.588,
+                "length": 0.015
+              },
+              {
+                "type": 41,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 9.882,
+                "length": 0.014
+              },
+              {
+                "type": 8,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 11.294,
+                "length": 0.016
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 13.411,
+                "length": 0.019
+              },
+              {
+                "type": 33,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 4.941,
+                "length": 0.007
+              },
+              {
+                "type": 30,
+                "travel_mode": "transit",
+                "travel_type": "metro",
+                "time": 1020.999,
+                "length": 9.778,
+                "transit_info": {
+                  "onestop_id": "hsl_31M1",
+                  "short_name": "M1",
+                  "long_name": "Kivenlahti - Vuosaari",
+                  "headsign": "Vuosaari",
+                  "color": 0,
+                  "text_color": 0,
+                  "operator_onestop_id": "hsl_HSL",
+                  "operator_name": "Helsingin seudun liikenne",
+                  "operator_url": "http://www.hsl.fi/",
+                  "transit_stops": [
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000103",
+                      "name": "Rautatientorin metroasema",
+                      "departure_date_time": "2026-12-14T08:05+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.170379,
+                      "lon": 24.939846
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000104",
+                      "name": "Helsingin yliopiston metroasema",
+                      "arrival_date_time": "2026-12-14T08:06+02:00",
+                      "departure_date_time": "2026-12-14T08:06+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.172009,
+                      "lon": 24.947915
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000105",
+                      "name": "Hakaniemen metroasema",
+                      "arrival_date_time": "2026-12-14T08:08+02:00",
+                      "departure_date_time": "2026-12-14T08:08+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.180481,
+                      "lon": 24.950188
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000106",
+                      "name": "Sörnäisten metroasema",
+                      "arrival_date_time": "2026-12-14T08:09+02:00",
+                      "departure_date_time": "2026-12-14T08:09+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.187124,
+                      "lon": 24.959708
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000107",
+                      "name": "Kalasataman metroasema",
+                      "arrival_date_time": "2026-12-14T08:11+02:00",
+                      "departure_date_time": "2026-12-14T08:11+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.187389,
+                      "lon": 24.977068
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000108",
+                      "name": "Kulosaaren metroasema",
+                      "arrival_date_time": "2026-12-14T08:13+02:00",
+                      "departure_date_time": "2026-12-14T08:13+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.188834,
+                      "lon": 25.008191
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000109",
+                      "name": "Herttoniemen metroasema",
+                      "arrival_date_time": "2026-12-14T08:15+02:00",
+                      "departure_date_time": "2026-12-14T08:15+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.194802,
+                      "lon": 25.030764
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000110",
+                      "name": "Siilitien metroasema",
+                      "arrival_date_time": "2026-12-14T08:17+02:00",
+                      "departure_date_time": "2026-12-14T08:17+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.205676,
+                      "lon": 25.044593
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000111",
+                      "name": "Itäkeskuksen metroasema",
+                      "arrival_date_time": "2026-12-14T08:20+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.210024,
+                      "lon": 25.077784
+                    }
+                  ]
+                }
+              },
+              {
+                "type": 35,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 29.647,
+                "length": 0.042
+              },
+              {
+                "type": 36,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 9.882,
+                "length": 0.014
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 47.294,
+                "length": 0.067
+              },
+              {
+                "type": 4,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 0.0,
+                "length": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "route_multimodal_13:00": {
+    "request": {
+      "costing": "multimodal",
+      "locations": [
+        {
+          "lat": 60.1719,
+          "lon": 24.9414
+        },
+        {
+          "lat": 60.21028,
+          "lon": 25.07806
+        }
+      ],
+      "units": "kilometers",
+      "date_time": {
+        "type": 1,
+        "value": "2026-12-14T13:00"
+      },
+      "costing_options": {
+        "transit": {
+          "use_transfers": 1.0,
+          "use_rail": 0.9
+        }
+      }
+    },
+    "response": {
+      "trip": {
+        "status": 0,
+        "units": "kilometers",
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 60.154965,
+          "min_lon": 24.63786,
+          "max_lat": 60.210308,
+          "max_lon": 25.078051,
+          "time": 1167.436,
+          "length": 10.155,
+          "cost": 1620.024
+        },
+        "locations": [
+          {
+            "type": "break",
+            "lat": 60.1719,
+            "lon": 24.9414,
+            "date_time": "2026-12-14T13:00",
+            "time_zone_offset": "+02:00",
+            "time_zone_name": "Europe/Helsinki",
+            "original_index": 0
+          },
+          {
+            "type": "break",
+            "lat": 60.21028,
+            "lon": 25.07806,
+            "date_time": "2026-12-14T13:19",
+            "time_zone_offset": "+02:00",
+            "time_zone_name": "Europe/Helsinki",
+            "original_index": 1
+          }
+        ],
+        "legs": [
+          {
+            "shape": "ufrwqBashqn@v_@gB?`A@~@FxH@dA@|@@|@@fAFrH@~ABtBD~FLpOD~G|FzB~DMvRg@dFKXARAtFQt@Cj@CfEMLtTBvCF???H?b`]bylQFa@D_@Fc@J{@Ho@Fa@BMLaAaojBgiyY????lEtV}AfB_ClC_Hg_@aCqNgDcR",
+            "maneuvers": [
+              {
+                "type": 1,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 41.259,
+                "length": 0.058
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 45.176,
+                "length": 0.063
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 43.058,
+                "length": 0.061
+              },
+              {
+                "type": 8,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 10.588,
+                "length": 0.015
+              },
+              {
+                "type": 41,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 9.882,
+                "length": 0.014
+              },
+              {
+                "type": 8,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 11.294,
+                "length": 0.016
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 13.411,
+                "length": 0.019
+              },
+              {
+                "type": 33,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 4.941,
+                "length": 0.007
+              },
+              {
+                "type": 30,
+                "travel_mode": "transit",
+                "travel_type": "metro",
+                "time": 900.999,
+                "length": 9.778,
+                "transit_info": {
+                  "onestop_id": "hsl_31M1",
+                  "short_name": "M1",
+                  "long_name": "Kivenlahti - Vuosaari",
+                  "headsign": "Vuosaari",
+                  "color": 0,
+                  "text_color": 0,
+                  "operator_onestop_id": "hsl_HSL",
+                  "operator_name": "Helsingin seudun liikenne",
+                  "operator_url": "http://www.hsl.fi/",
+                  "transit_stops": [
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000103",
+                      "name": "Rautatientorin metroasema",
+                      "departure_date_time": "2026-12-14T13:03+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.170379,
+                      "lon": 24.939846
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000104",
+                      "name": "Helsingin yliopiston metroasema",
+                      "arrival_date_time": "2026-12-14T13:04+02:00",
+                      "departure_date_time": "2026-12-14T13:04+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.172009,
+                      "lon": 24.947915
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000105",
+                      "name": "Hakaniemen metroasema",
+                      "arrival_date_time": "2026-12-14T13:06+02:00",
+                      "departure_date_time": "2026-12-14T13:06+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.180481,
+                      "lon": 24.950188
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000106",
+                      "name": "Sörnäisten metroasema",
+                      "arrival_date_time": "2026-12-14T13:07+02:00",
+                      "departure_date_time": "2026-12-14T13:07+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.187124,
+                      "lon": 24.959708
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000107",
+                      "name": "Kalasataman metroasema",
+                      "arrival_date_time": "2026-12-14T13:09+02:00",
+                      "departure_date_time": "2026-12-14T13:09+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.187389,
+                      "lon": 24.977068
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000108",
+                      "name": "Kulosaaren metroasema",
+                      "arrival_date_time": "2026-12-14T13:11+02:00",
+                      "departure_date_time": "2026-12-14T13:11+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.188834,
+                      "lon": 25.008191
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000109",
+                      "name": "Herttoniemen metroasema",
+                      "arrival_date_time": "2026-12-14T13:13+02:00",
+                      "departure_date_time": "2026-12-14T13:13+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.194802,
+                      "lon": 25.030764
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000110",
+                      "name": "Siilitien metroasema",
+                      "arrival_date_time": "2026-12-14T13:15+02:00",
+                      "departure_date_time": "2026-12-14T13:15+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.205676,
+                      "lon": 25.044593
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000111",
+                      "name": "Itäkeskuksen metroasema",
+                      "arrival_date_time": "2026-12-14T13:18+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.210024,
+                      "lon": 25.077784
+                    }
+                  ]
+                }
+              },
+              {
+                "type": 35,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 29.647,
+                "length": 0.042
+              },
+              {
+                "type": 36,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 9.882,
+                "length": 0.014
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 47.294,
+                "length": 0.067
+              },
+              {
+                "type": 4,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 0.0,
+                "length": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "route_multimodal_transfer": {
+    "request": {
+      "costing": "multimodal",
+      "locations": [
+        {
+          "lat": 60.23972,
+          "lon": 24.87639
+        },
+        {
+          "lat": 60.20734,
+          "lon": 25.14449
+        }
+      ],
+      "units": "kilometers",
+      "date_time": {
+        "type": 1,
+        "value": "2026-12-14T08:00"
+      },
+      "costing_options": {
+        "transit": {
+          "use_transfers": 1.0,
+          "use_rail": 0.9
+        }
+      }
+    },
+    "response": {
+      "trip": {
+        "status": 0,
+        "units": "kilometers",
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 60.154951,
+          "min_lon": 24.63786,
+          "max_lat": 60.239914,
+          "max_lon": 25.144496,
+          "time": 2704.647,
+          "length": 22.996,
+          "cost": 3416.323
+        },
+        "locations": [
+          {
+            "type": "break",
+            "lat": 60.23972,
+            "lon": 24.87639,
+            "date_time": "2026-12-14T08:00",
+            "time_zone_offset": "+02:00",
+            "time_zone_name": "Europe/Helsinki",
+            "original_index": 0
+          },
+          {
+            "type": "break",
+            "lat": 60.20734,
+            "lon": 25.14449,
+            "date_time": "2026-12-14T08:45",
+            "time_zone_offset": "+02:00",
+            "time_zone_name": "Europe/Helsinki",
+            "original_index": 1
+          }
+        ],
+        "legs": [
+          {
+            "shape": "_zv{qBicjmn@uF{HtEiTjD}O|@\\xBxClA~A??n@hK??qA{Avj`Cys}B]Fa@HSDu@NrcBxk@??BlEx[wA@|@@fAFrH@~ABtBD~FLpOD~G|FzB~DMvRg@dFKXARAtFQt@Cj@CfEMLtTBvCF???H?b`]bylQFa@D_@Fc@J{@Ho@Fa@BMLaADa@L_AHi@obeBghy]??KmDCo@]FCs@a@wNAo@ODC_AqAcEGqBS_J~A[YqJO{FW_JMaFUqA",
+            "maneuvers": [
+              {
+                "type": 1,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 11.294,
+                "length": 0.016
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 28.235,
+                "length": 0.04
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 12.0,
+                "length": 0.017
+              },
+              {
+                "type": 33,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 12.0,
+                "length": 0.017
+              },
+              {
+                "type": 30,
+                "travel_mode": "transit",
+                "travel_type": "tram",
+                "time": 1017.0,
+                "length": 8.583,
+                "transit_info": {
+                  "onestop_id": "hsl_3001I",
+                  "short_name": "I",
+                  "long_name": "Helsinki-Helsinki",
+                  "headsign": "Helsinki",
+                  "color": 0,
+                  "text_color": 0,
+                  "operator_onestop_id": "hsl_HSL",
+                  "operator_name": "Helsingin seudun liikenne",
+                  "operator_url": "http://www.hsl.fi/",
+                  "transit_stops": [
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000208",
+                      "name": "Kannelmäen asema",
+                      "departure_date_time": "2026-12-14T08:04+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.239608,
+                      "lon": 24.877092
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000207",
+                      "name": "Pohjois-Haagan asema",
+                      "arrival_date_time": "2026-12-14T08:06+02:00",
+                      "departure_date_time": "2026-12-14T08:06+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.230293,
+                      "lon": 24.883444
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000204",
+                      "name": "Huopalahden asema",
+                      "arrival_date_time": "2026-12-14T08:08+02:00",
+                      "departure_date_time": "2026-12-14T08:08+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.218201,
+                      "lon": 24.893667
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000203",
+                      "name": "Ilmalan asema",
+                      "arrival_date_time": "2026-12-14T08:10+02:00",
+                      "departure_date_time": "2026-12-14T08:10+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.207587,
+                      "lon": 24.921303
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000202",
+                      "name": "Pasilan asema",
+                      "arrival_date_time": "2026-12-14T08:13+02:00",
+                      "departure_date_time": "2026-12-14T08:13+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.199449,
+                      "lon": 24.932381
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000201",
+                      "name": "Päärautatieasema",
+                      "arrival_date_time": "2026-12-14T08:18+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.172725,
+                      "lon": 24.939595
+                    }
+                  ]
+                }
+              },
+              {
+                "type": 35,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 134.823,
+                "length": 0.19
+              },
+              {
+                "type": 36,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 33.882,
+                "length": 0.048
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 43.058,
+                "length": 0.061
+              },
+              {
+                "type": 8,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 10.588,
+                "length": 0.015
+              },
+              {
+                "type": 41,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 9.882,
+                "length": 0.014
+              },
+              {
+                "type": 8,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 11.294,
+                "length": 0.016
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 13.411,
+                "length": 0.019
+              },
+              {
+                "type": 33,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 4.941,
+                "length": 0.007
+              },
+              {
+                "type": 30,
+                "travel_mode": "transit",
+                "travel_type": "metro",
+                "time": 1298.0,
+                "length": 13.861,
+                "transit_info": {
+                  "onestop_id": "hsl_31M1",
+                  "short_name": "M1",
+                  "long_name": "Kivenlahti - Vuosaari",
+                  "headsign": "Vuosaari",
+                  "color": 0,
+                  "text_color": 0,
+                  "operator_onestop_id": "hsl_HSL",
+                  "operator_name": "Helsingin seudun liikenne",
+                  "operator_url": "http://www.hsl.fi/",
+                  "transit_stops": [
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000103",
+                      "name": "Rautatientorin metroasema",
+                      "departure_date_time": "2026-12-14T08:23+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.170379,
+                      "lon": 24.939846
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000104",
+                      "name": "Helsingin yliopiston metroasema",
+                      "arrival_date_time": "2026-12-14T08:24+02:00",
+                      "departure_date_time": "2026-12-14T08:24+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.172009,
+                      "lon": 24.947915
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000105",
+                      "name": "Hakaniemen metroasema",
+                      "arrival_date_time": "2026-12-14T08:26+02:00",
+                      "departure_date_time": "2026-12-14T08:26+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.180481,
+                      "lon": 24.950188
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000106",
+                      "name": "Sörnäisten metroasema",
+                      "arrival_date_time": "2026-12-14T08:27+02:00",
+                      "departure_date_time": "2026-12-14T08:27+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.187124,
+                      "lon": 24.959708
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000107",
+                      "name": "Kalasataman metroasema",
+                      "arrival_date_time": "2026-12-14T08:29+02:00",
+                      "departure_date_time": "2026-12-14T08:29+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.187389,
+                      "lon": 24.977068
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000108",
+                      "name": "Kulosaaren metroasema",
+                      "arrival_date_time": "2026-12-14T08:31+02:00",
+                      "departure_date_time": "2026-12-14T08:31+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.188834,
+                      "lon": 25.008191
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000109",
+                      "name": "Herttoniemen metroasema",
+                      "arrival_date_time": "2026-12-14T08:33+02:00",
+                      "departure_date_time": "2026-12-14T08:33+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.194802,
+                      "lon": 25.030764
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000110",
+                      "name": "Siilitien metroasema",
+                      "arrival_date_time": "2026-12-14T08:35+02:00",
+                      "departure_date_time": "2026-12-14T08:35+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.205676,
+                      "lon": 25.044593
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000111",
+                      "name": "Itäkeskuksen metroasema",
+                      "arrival_date_time": "2026-12-14T08:38+02:00",
+                      "departure_date_time": "2026-12-14T08:38+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.210024,
+                      "lon": 25.077784
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000115",
+                      "name": "Puotilan metroasema",
+                      "arrival_date_time": "2026-12-14T08:39+02:00",
+                      "departure_date_time": "2026-12-14T08:39+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.214693,
+                      "lon": 25.093072
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000116",
+                      "name": "Rastilan metroasema",
+                      "arrival_date_time": "2026-12-14T08:42+02:00",
+                      "departure_date_time": "2026-12-14T08:42+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.205509,
+                      "lon": 25.120661
+                    },
+                    {
+                      "type": "station",
+                      "onestop_id": "hsl_1000117",
+                      "name": "Vuosaaren metroasema",
+                      "arrival_date_time": "2026-12-14T08:44+02:00",
+                      "assumed_schedule": false,
+                      "lat": 60.207216,
+                      "lon": 25.143076
+                    }
+                  ]
+                }
+              },
+              {
+                "type": 35,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 6.353,
+                "length": 0.009
+              },
+              {
+                "type": 36,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 1.411,
+                "length": 0.002
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 0.705,
+                "length": 0.001
+              },
+              {
+                "type": 41,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 9.882,
+                "length": 0.014
+              },
+              {
+                "type": 8,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 1.411,
+                "length": 0.002
+              },
+              {
+                "type": 10,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 19.058,
+                "length": 0.027
+              },
+              {
+                "type": 15,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 25.411,
+                "length": 0.036
+              },
+              {
+                "type": 4,
+                "travel_mode": "pedestrian",
+                "travel_type": "foot",
+                "time": 0.0,
+                "length": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "matrix_pedestrian": {
+    "request": {
+      "costing": "pedestrian",
+      "sources": [
+        {
+          "lat": 60.1719,
+          "lon": 24.9414
+        },
+        {
+          "lat": 60.1692,
+          "lon": 24.9525
+        }
+      ],
+      "targets": [
+        {
+          "lat": 60.21028,
+          "lon": 25.07806
+        },
+        {
+          "lat": 60.20734,
+          "lon": 25.14449
+        }
+      ],
+      "units": "kilometers",
+      "verbose": true
+    },
+    "response": {
+      "sources_to_targets": [
+        [
+          {
+            "from_index": 0,
+            "to_index": 0,
+            "time": 7378,
+            "distance": 11.206,
+            "cost": 6637.505
+          },
+          {
+            "from_index": 0,
+            "to_index": 1,
+            "time": 9314,
+            "distance": 22.14,
+            "cost": 6357.689
+          }
+        ],
+        [
+          {
+            "from_index": 1,
+            "to_index": 0,
+            "time": 7257,
+            "distance": 11.045,
+            "cost": 6514.246
+          },
+          {
+            "from_index": 1,
+            "to_index": 1,
+            "time": 9193,
+            "distance": 21.979,
+            "cost": 6234.429
+          }
+        ]
+      ],
+      "sources": [
+        {
+          "lat": 60.171899,
+          "lon": 24.941377
+        },
+        {
+          "lat": 60.169188,
+          "lon": 24.952501
+        }
+      ],
+      "targets": [
+        {
+          "lat": 60.210308,
+          "lon": 25.078051
+        },
+        {
+          "lat": 60.207342,
+          "lon": 25.144496
+        }
+      ],
+      "units": "kilometers",
+      "algorithm": "timedistancematrix"
+    }
+  },
+  "matrix_auto": {
+    "request": {
+      "costing": "auto",
+      "sources": [
+        {
+          "lat": 60.1719,
+          "lon": 24.9414
+        },
+        {
+          "lat": 60.1692,
+          "lon": 24.9525
+        }
+      ],
+      "targets": [
+        {
+          "lat": 60.21028,
+          "lon": 25.07806
+        },
+        {
+          "lat": 60.20734,
+          "lon": 25.14449
+        }
+      ],
+      "units": "kilometers",
+      "verbose": true
+    },
+    "response": {
+      "sources_to_targets": [
+        [
+          {
+            "from_index": 0,
+            "to_index": 0,
+            "time": 794,
+            "distance": 10.597,
+            "cost": 1801.807,
+            "begin_heading": 176.7,
+            "end_heading": 318.6,
+            "begin_lat": 60.171864,
+            "begin_lon": 24.940157,
+            "end_lat": 60.210027,
+            "end_lon": 25.078536
+          },
+          {
+            "from_index": 0,
+            "to_index": 1,
+            "time": 1066,
+            "distance": 14.814,
+            "cost": 1546.622,
+            "begin_heading": 176.7,
+            "end_heading": 337.2,
+            "begin_lat": 60.171864,
+            "begin_lon": 24.940157,
+            "end_lat": 60.207376,
+            "end_lon": 25.144665
+          }
+        ],
+        [
+          {
+            "from_index": 1,
+            "to_index": 0,
+            "time": 697,
+            "distance": 10.17,
+            "cost": 1496.517,
+            "begin_heading": 267.4,
+            "end_heading": 318.6,
+            "begin_lat": 60.169188,
+            "begin_lon": 24.952501,
+            "end_lat": 60.210027,
+            "end_lon": 25.078536
+          },
+          {
+            "from_index": 1,
+            "to_index": 1,
+            "time": 969,
+            "distance": 14.387,
+            "cost": 1241.332,
+            "begin_heading": 267.4,
+            "end_heading": 337.2,
+            "begin_lat": 60.169188,
+            "begin_lon": 24.952501,
+            "end_lat": 60.207376,
+            "end_lon": 25.144665
+          }
+        ]
+      ],
+      "sources": [
+        {
+          "lat": 60.171864,
+          "lon": 24.940157
+        },
+        {
+          "lat": 60.169188,
+          "lon": 24.952501
+        }
+      ],
+      "targets": [
+        {
+          "lat": 60.210027,
+          "lon": 25.078536
+        },
+        {
+          "lat": 60.207376,
+          "lon": 25.144665
+        }
+      ],
+      "units": "kilometers",
+      "algorithm": "costmatrix"
+    }
+  },
+  "invalid_costing": {
+    "request": {
+      "costing": "invalid",
+      "locations": [
+        {
+          "lat": 60.1719,
+          "lon": 24.9414
+        },
+        {
+          "lat": 60.21028,
+          "lon": 25.07806
+        }
+      ],
+      "units": "kilometers"
+    },
+    "response": {
+      "error_code": 125,
+      "error": "No costing method found: 'invalid'",
+      "status_code": 400,
+      "status": "Bad Request"
+    }
+  },
+  "invalid_departure": {
+    "request": {
+      "costing": "multimodal",
+      "locations": [
+        {
+          "lat": 60.1719,
+          "lon": 24.9414
+        },
+        {
+          "lat": 60.21028,
+          "lon": 25.07806
+        }
+      ],
+      "units": "kilometers",
+      "date_time": {
+        "type": 1,
+        "value": "2026-12-14Tinvalid"
+      },
+      "costing_options": {
+        "transit": {
+          "use_transfers": 1.0,
+          "use_rail": 0.9
+        }
+      }
+    },
+    "response": {
+      "error_code": 162,
+      "error": "Date and time is invalid.  Format is YYYY-MM-DDTHH:MM",
+      "status_code": 400,
+      "status": "Bad Request"
+    }
+  }
+}

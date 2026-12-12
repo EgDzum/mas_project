@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from hashlib import sha256
 import json
 from pathlib import Path
-from typing import Any, Callable, TypeVar
+import tomllib
+from typing import Any, Callable, TypeVar, TYPE_CHECKING
 
 from .schemas import (
     CATALOG_KINDS,
+    PILOT_CATALOG_VERSION,
     CatalogDocument,
     ManualPlan,
     Problem,
@@ -18,6 +21,10 @@ from .schemas import (
     parse_plan,
     parse_scenario,
 )
+
+if TYPE_CHECKING:
+    from .fares import FareCatalog
+    from .routing.locations import LocationCatalog
 
 
 T = TypeVar("T")
@@ -172,7 +179,109 @@ def load_dataset(data_dir: str | Path, scenario_name: str) -> LoadedDataset:
 def load_catalogs(snapshot_dir: str | Path) -> dict[str, CatalogDocument]:
     """Load facts only: no reference plans or private profiles."""
     root = Path(snapshot_dir)
-    return {kind: load_catalog(root / f"{kind}.json", kind) for kind in CATALOG_KINDS}
+    manifest = _pilot_manifest(root)
+    if manifest is None:
+        return {kind: load_catalog(root / f"{kind}.json", kind) for kind in CATALOG_KINDS}
+    return _load_pilot_catalogs(root, manifest)
+
+
+def _pilot_manifest(root):
+    path = root / "manifest.json"
+    if not path.is_file():
+        return None
+    manifest = _read_json(path)
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != PILOT_CATALOG_VERSION:
+        return None
+    required = {"places.json", "food.json", "stays.json", "transport.json", "locations.json", "fares.json"}
+    checksums = manifest.get("catalog_sha256")
+    if not isinstance(checksums, dict) or set(checksums) != required:
+        raise ValueError(f"{path}: expected six catalog checksums")
+    for file, expected in checksums.items():
+        if sha256((root / file).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"{root / file}: SHA-256 differs from manifest")
+    return manifest
+
+
+def _load_pilot_catalogs(root, manifest):
+    docs = {kind: load_catalog(root / f"{kind}.json", kind) for kind in CATALOG_KINDS if kind != "transfers"}
+    counts = manifest["record_counts"]
+    for kind, doc in docs.items():
+        if (doc.schema_version != PILOT_CATALOG_VERSION or doc.snapshot_id != manifest["dataset_id"] or
+                doc.is_template or doc.timezone != manifest["pilot"]["timezone"] or
+                len(doc.items) != counts["foods" if kind == "food" else kind] or
+                any(item.price.currency != manifest["pilot"]["currency"] for item in doc.items)):
+            raise ValueError(f"{root / (kind + '.json')}: catalog disagrees with pilot manifest")
+    docs["transfers"] = CatalogDocument(PILOT_CATALOG_VERSION, manifest["dataset_id"], False,
+                                        manifest["pilot"]["timezone"], "transfers", [])
+    return docs
+
+
+def verify_location_links(documents, locations):
+    """Check shared identity and all source references; return the number of links."""
+    required = {"places": "place", "food": "food", "stays": "stay", "transport": "station"}
+    count, seen = 0, set()
+    for kind, location_kind in required.items():
+        for item in documents[kind].items:
+            path = f"{kind}[{item.id}]"
+            if item.id in seen:
+                raise SchemaError(path, "duplicate offer/object ID across catalogs")
+            seen.add(item.id)
+            if kind in {"places", "food"}:
+                refs = [(item.id, item.name, item.city, item.address)]
+            elif kind == "stays":
+                refs = [(item.location_id, item.name, item.city, item.address)]
+            else:
+                refs = [(s.id, s.name, s.city, s.address) for s in (item.from_station, item.to_station)]
+            for id, name, city, address in refs:
+                try:
+                    location = locations.resolve(id)
+                except ValueError as exc:
+                    raise SchemaError(path, f"unknown Locations ID {id!r}") from exc
+                if ((location.kind, location.name, location.city) != (location_kind, name, city)
+                        or address is not None and location.address != address):
+                    raise SchemaError(path, f"location {id!r} has mismatched kind, name, city or address")
+                count += 1
+    return count
+
+
+@dataclass(frozen=True)
+class ConfiguredDataset:
+    catalogs: dict[str, CatalogDocument]
+    locations: LocationCatalog | None = None
+    fares: FareCatalog | None = None
+    manifest: dict | None = None
+
+
+def load_configured_dataset(config_path: str | Path) -> ConfiguredDataset:
+    """Select a local snapshot without loading LLM settings or evaluation data."""
+    from .fares import FareCatalog, parse_fare
+    from .routing.locations import LocationCatalog
+
+    config_path = Path(config_path).resolve()
+    with config_path.open("rb") as stream:
+        config = tomllib.load(stream)
+    root = config_path.parent / config["snapshot_dir"]
+    manifest = _pilot_manifest(root)
+    if manifest is None:
+        if "pilot" in config:
+            raise ValueError(f"{root}: pilot snapshot manifest missing or unsupported")
+        return ConfiguredDataset(load_catalogs(root))
+    if config.get("dataset_id") != manifest["dataset_id"] or config.get("pilot") != manifest["pilot"]:
+        raise ValueError(f"{root}: configuration does not match the snapshot manifest")
+    catalogs = _load_pilot_catalogs(root, manifest)
+    raw_locations = _read_json(root / "locations.json")
+    locations = LocationCatalog.from_rows(raw_locations)
+    raw_fares = _read_json(root / "fares.json")
+    if not isinstance(raw_fares, list):
+        raise ValueError("fares.json: expected a list of fares")
+    fares = FareCatalog(tuple(parse_fare(value, f"fares.json[{i}]") for i, value in enumerate(raw_fares)))
+    if len({f.id for f in fares.items}) != len(fares.items):
+        raise ValueError("fares.json: duplicate fare ID")
+    counts = manifest["record_counts"]
+    if (len(raw_locations) != counts["locations"] or len(fares.items) != counts["fares"] or
+            verify_location_links(catalogs, locations) != manifest["resolved_location_links"]):
+        raise ValueError("Pilot catalog or reference counts disagree with the manifest")
+    return ConfiguredDataset(catalogs, locations, fares, manifest)
 
 
 def load_public_scenario(path: str | Path) -> Scenario:

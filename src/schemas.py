@@ -11,6 +11,8 @@ from .evidence import local_zone
 
 
 SUPPORTED_SCHEMA_VERSIONS = {"0.1.0", "0.2.0"}
+PILOT_CATALOG_VERSION = "0.3.0"
+CURRENCIES = {"EUR", "RUB"}
 CATALOG_KINDS = ("transport", "stays", "places", "food", "transfers")
 
 
@@ -148,21 +150,28 @@ class Price:
     includes_mandatory_fees: bool | None
     group_size_adults: int | None = None
 
+    @property
+    def amount_minor(self) -> int | None:
+        return self.amount_kopecks
 
-PRICE_UNITS = {"adult_ticket", "room_night", "adult_visit", "adult_meal", "person_trip", "vehicle_trip", "group_storage", "group_trip"}
+
+PRICE_UNITS = {"adult_ticket", "room_night", "stay_offer", "adult_visit", "adult_meal", "person_trip", "vehicle_trip", "group_storage", "group_trip"}
 
 
 def parse_price(value: Any, path: str) -> Price:
     data = _object(value, path)
-    keys = {"amount_kopecks", "currency", "price_unit", "price_kind", "includes_mandatory_fees", "group_size_adults"}
+    amount_key = "amount_minor" if "amount_minor" in data else "amount_kopecks"
+    keys = {amount_key, "currency", "price_unit", "price_kind", "includes_mandatory_fees", "group_size_adults"}
     _only_keys(data, keys, path)
-    amount = _integer(_required(data, "amount_kopecks", path), f"{path}.amount_kopecks", nullable=True, minimum=0)
+    amount = _integer(_required(data, amount_key, path), f"{path}.{amount_key}", nullable=True, minimum=0)
     kind = _enum(_required(data, "price_kind", path), f"{path}.price_kind", {"unknown", "listed", "estimated", "free", "indicative_test_value", "synthetic_assumption"})
     if kind == "free" and amount != 0:
-        raise SchemaError(f"{path}.amount_kopecks", "для price_kind='free' сумма должна быть равна 0")
+        raise SchemaError(f"{path}.{amount_key}", "для price_kind='free' сумма должна быть равна 0")
+    if amount_key == "amount_minor" and ((amount is None) != (kind == "unknown")):
+        raise SchemaError(f"{path}.{amount_key}", "amount must be null exactly when the price is unknown")
     return Price(
         amount_kopecks=amount,
-        currency=_string(_required(data, "currency", path), f"{path}.currency"),
+        currency=_enum(_required(data, "currency", path), f"{path}.currency", CURRENCIES),
         price_unit=_enum(_required(data, "price_unit", path), f"{path}.price_unit", PRICE_UNITS),
         price_kind=kind,
         group_size_adults=_integer(data.get("group_size_adults"), f"{path}.group_size_adults", nullable=True, minimum=1),
@@ -322,7 +331,7 @@ SOURCE_KEYS = {"source_url", "checked_at", "notes", "additional_sources", "verif
 class TransportItem:
     id: str
     name: str | None
-    mode: Literal["train"]
+    mode: Literal["train", "bus"]
     direction: Literal["outbound", "return"]
     service_date: date
     from_station: Station
@@ -345,7 +354,7 @@ def parse_transport(value: Any, path: str) -> TransportItem:
     return TransportItem(
         id=_string(_required(data, "id", path), f"{path}.id"),
         name=_string(_required(data, "name", path), f"{path}.name", nullable=True),
-        mode=_enum(_required(data, "mode", path), f"{path}.mode", {"train"}),
+        mode=_enum(_required(data, "mode", path), f"{path}.mode", {"train", "bus"}),
         direction=_enum(_required(data, "direction", path), f"{path}.direction", {"outbound", "return"}),
         service_date=_date(_required(data, "service_date", path), f"{path}.service_date"),
         from_station=parse_station(_required(data, "from_station", path), f"{path}.from_station"),
@@ -384,6 +393,15 @@ class StayItem:
     source: SourceFields
     luggage_price: Price | None = None
     breakfast_hours: list[OpeningHours] = field(default_factory=list)
+
+    @property
+    def location_id(self) -> str | None:
+        return self.source.original_fields.get("location_id")
+
+    def matches_occupancy(self, adults: int, rooms: int, check_in: date, check_out: date) -> bool:
+        return ((self.requested_adults, self.requested_rooms, self.check_in_date, self.check_out_date)
+                == (adults, rooms, check_in, check_out) and self.room_capacity_adults is not None
+                and self.room_capacity_adults * rooms >= adults)
 
 
 def parse_stay(value: Any, path: str) -> StayItem:
@@ -627,12 +645,13 @@ class CatalogDocument:
     items: list[Any]
 
 
-def _base(data: dict[str, Any], path: str) -> tuple[str, str, bool, str]:
+def _base(data: dict[str, Any], path: str, *, catalog=False) -> tuple[str, str, bool, str]:
     version = _string(_required(data, "schema_version", path), f"{path}.schema_version")
-    if version not in SUPPORTED_SCHEMA_VERSIONS:
+    supported = SUPPORTED_SCHEMA_VERSIONS | {PILOT_CATALOG_VERSION} if catalog else SUPPORTED_SCHEMA_VERSIONS
+    if version not in supported:
         raise SchemaError(
             f"{path}.schema_version",
-            f"неподдерживаемая версия {version!r}; поддерживается: {', '.join(sorted(SUPPORTED_SCHEMA_VERSIONS))}",
+            f"неподдерживаемая версия {version!r}; поддерживается: {', '.join(sorted(supported))}",
         )
     zone_name = _string(_required(data, "timezone", path), f"{path}.timezone")
     try:
@@ -652,14 +671,21 @@ def parse_catalog(value: Any, kind: str, path: str = "$") -> CatalogDocument:
         raise ValueError(f"Unknown catalog kind: {kind}")
     data = _object(value, path)
     _only_keys(data, {"schema_version", "snapshot_id", "is_template", "timezone", "items"}, path)
-    version, snapshot, template, timezone = _base(data, path)
+    version, snapshot, template, timezone = _base(data, path, catalog=True)
+    items = _required(data, "items", path)
+    if version == PILOT_CATALOG_VERSION:
+        for index, row in enumerate(_list(items, f"{path}.items", _object)):
+            item_path = f"{path}.items[{index}]"
+            price_path = f"{item_path}.price"
+            price = _object(_required(row, "price", item_path), price_path)
+            _required(price, "amount_minor", price_path)
     return CatalogDocument(
         schema_version=version,
         snapshot_id=snapshot,
         is_template=template,
         timezone=timezone,
         kind=kind,
-        items=_list(_required(data, "items", path), f"{path}.items", ITEM_PARSERS[kind]),
+        items=_list(items, f"{path}.items", ITEM_PARSERS[kind]),
     )
 
 
@@ -701,6 +727,10 @@ class Scenario:
     preferences: Preferences
     constraints: Constraints
     notes: str | None
+
+    @property
+    def budget_minor(self) -> int | None:
+        return self.budget_kopecks
 
 
 def parse_preferences(value: Any, path: str) -> Preferences:
@@ -745,9 +775,10 @@ def parse_constraints(value: Any, path: str) -> Constraints:
 
 def parse_scenario(value: Any, path: str = "$") -> Scenario:
     data = _object(value, path)
+    budget_key = "budget_minor" if "budget_minor" in data else "budget_kopecks"
     keys = {
         "schema_version", "snapshot_id", "is_template", "timezone", "id", "origin_city", "destination_city",
-        "start_date", "end_date", "adults", "nights", "budget_kopecks", "currency", "preferences",
+        "start_date", "end_date", "adults", "nights", budget_key, "currency", "preferences",
         "constraints", "notes",
     }
     _only_keys(data, keys, path)
@@ -769,9 +800,9 @@ def parse_scenario(value: Any, path: str = "$") -> Scenario:
         adults=_integer(_required(data, "adults", path), f"{path}.adults", minimum=1),
         nights=_integer(_required(data, "nights", path), f"{path}.nights", minimum=0),
         budget_kopecks=_integer(
-            _required(data, "budget_kopecks", path), f"{path}.budget_kopecks", nullable=True, minimum=0
+            _required(data, budget_key, path), f"{path}.{budget_key}", nullable=True, minimum=0
         ),
-        currency=_string(_required(data, "currency", path), f"{path}.currency"),
+        currency=_enum(_required(data, "currency", path), f"{path}.currency", CURRENCIES),
         preferences=parse_preferences(_required(data, "preferences", path), f"{path}.preferences"),
         constraints=parse_constraints(_required(data, "constraints", path), f"{path}.constraints"),
         notes=_string(_required(data, "notes", path), f"{path}.notes", nullable=True),
@@ -797,6 +828,17 @@ class PlanEvent:
     booking_id: str | None = None
 
 
+@dataclass(frozen=True, kw_only=True)
+class DynamicTransferEvent(PlanEvent):
+    origin_id: str
+    destination_id: str
+    mode: str
+
+
+def is_route_id(value):
+    return isinstance(value, str) and re.fullmatch(r"route_[a-f0-9]{64}", value) is not None
+
+
 def parse_event(value: Any, path: str) -> PlanEvent:
     data = _object(value, path)
     base_keys = {"id", "day", "type", "reference_id", "label", "start_at", "end_at", "notes"}
@@ -808,6 +850,12 @@ def parse_event(value: Any, path: str) -> PlanEvent:
         expected.add("booking_id")
     if event_type == "meal":
         expected.add("meal_type")
+    reference = _string(_required(data, "reference_id", path), f"{path}.reference_id")
+    dynamic = event_type == "transfer" and reference.startswith("route_")
+    if dynamic:
+        if not is_route_id(reference):
+            raise SchemaError(f"{path}.reference_id", "Malformed dynamic route identifier")
+        expected.update({"origin_id", "destination_id", "mode"})
     _only_keys(data, expected, path)
     quantity = None
     if event_type in QUANTITY_EVENT_TYPES:
@@ -819,11 +867,15 @@ def parse_event(value: Any, path: str) -> PlanEvent:
             f"{path}.meal_type",
             {"breakfast", "lunch", "dinner", "snack"},
         )
-    return PlanEvent(
+    route_fields = dict(origin_id=_string(_required(data, "origin_id", path), f"{path}.origin_id"),
+                        destination_id=_string(_required(data, "destination_id", path), f"{path}.destination_id"),
+                        mode=_enum(_required(data, "mode", path), f"{path}.mode", {"walk", "public_transport", "car"})) if dynamic else {}
+    event_class = DynamicTransferEvent if dynamic else PlanEvent
+    return event_class(
         id=_string(_required(data, "id", path), f"{path}.id"),
         day=_integer(_required(data, "day", path), f"{path}.day", minimum=1),
         type=event_type,
-        reference_id=_string(_required(data, "reference_id", path), f"{path}.reference_id"),
+        reference_id=reference,
         label=_string(_required(data, "label", path), f"{path}.label"),
         start_at=_timestamp(_required(data, "start_at", path), f"{path}.start_at", nullable=True),
         end_at=_timestamp(_required(data, "end_at", path), f"{path}.end_at", nullable=True),
@@ -831,6 +883,7 @@ def parse_event(value: Any, path: str) -> PlanEvent:
         meal_type=meal_type,
         notes=_string(data.get("notes"), f"{path}.notes", nullable=True),
         booking_id=_string(data.get("booking_id"), path+".booking_id", nullable=True),
+        **route_fields,
     )
 
 
@@ -865,12 +918,17 @@ class ManualPlan:
     validation_status: str
     unresolved_items: list[str]
 
+    @property
+    def total_cost_minor(self) -> int | None:
+        return self.total_cost_kopecks
+
 
 def parse_plan(value: Any, path: str = "$") -> ManualPlan:
     data = _object(value, path)
+    total_key = "total_cost_minor" if "total_cost_minor" in data else "total_cost_kopecks"
     keys = {
         "schema_version", "snapshot_id", "is_template", "timezone", "id", "scenario_id", "selected_stay",
-        "items", "total_cost_kopecks", "validation_status", "unresolved_items",
+        "items", total_key, "validation_status", "unresolved_items",
     }
     _only_keys(data, keys, path)
     version, snapshot, template, timezone = _base(data, path)
@@ -884,8 +942,8 @@ def parse_plan(value: Any, path: str = "$") -> ManualPlan:
         selected_stay=parse_selected_stay(_required(data, "selected_stay", path), f"{path}.selected_stay"),
         items=_list(_required(data, "items", path), f"{path}.items", parse_event, nonempty=True),
         total_cost_kopecks=_integer(
-            _required(data, "total_cost_kopecks", path),
-            f"{path}.total_cost_kopecks",
+            _required(data, total_key, path),
+            f"{path}.{total_key}",
             nullable=True,
             minimum=0,
         ),

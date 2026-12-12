@@ -1,0 +1,4045 @@
+{
+  "schema_version": "0.3.0",
+  "snapshot_id": "helsinki_2026_12_19",
+  "is_template": false,
+  "timezone": "Europe/Helsinki",
+  "items": [
+    {
+      "id": "hel_food_001",
+      "price": {
+        "amount_minor": 665,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.caferegatta.fi/",
+      "checked_at": null,
+      "notes": "Small red waterfront cottage known for cinnamon buns and an outdoor fire where visitors can grill sausages. Rustic setting beside Sibelius Park.",
+      "additional_sources": [],
+      "name": "Cafe Regatta",
+      "city": "Helsinki",
+      "address": "Merikannontie 8",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T09:00:00+02:00",
+              "end_at": "2026-12-20T21:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "snack"
+      ],
+      "price_basis": "Coffee 2.95 + cinnamon bun 3.70; secondary source",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish",
+        "rating": 4.6,
+        "review_count": 1808,
+        "service_notes": "Fire is weather dependent. Rating/count: business listing snapshot, 2026-12-11."
+      }
+    },
+    {
+      "id": "hel_food_002",
+      "price": {
+        "amount_minor": 1890,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.ekberg.fi/en/cafe",
+      "checked_at": null,
+      "notes": "Historic bakery café with pastries, cakes, rye bread sandwiches and Nordic classics. Traditional café setting.",
+      "additional_sources": [],
+      "name": "Ekberg Café",
+      "city": "Helsinki",
+      "address": "Bulevardi 9",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T09:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "snack"
+      ],
+      "price_basis": "Salmon soup; October 2025 menu, reconfirm price",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "07:30",
+                "19:00"
+              ]
+            ],
+            "tue": [
+              [
+                "07:30",
+                "19:00"
+              ]
+            ],
+            "wed": [
+              [
+                "07:30",
+                "19:00"
+              ]
+            ],
+            "thu": [
+              [
+                "07:30",
+                "19:00"
+              ]
+            ],
+            "fri": [
+              [
+                "07:30",
+                "19:00"
+              ]
+            ],
+            "sat": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish; European",
+        "rating": 4.2,
+        "review_count": 3657,
+        "service_notes": "Weekend brunch 09:00–14:30; weekday lunch 11:00–14:00."
+      }
+    },
+    {
+      "id": "hel_food_003",
+      "price": {
+        "amount_minor": 880,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.fazer.fi/fazer-cafe/kahvilat/karl-fazer-cafe/",
+      "checked_at": null,
+      "notes": "Historic confectionery café with chocolate, cakes, pastries and a delicatessen shop. Offers a classic Finnish coffeehouse experience.",
+      "additional_sources": [],
+      "name": "Fazer Café Kluuvikatu",
+      "city": "Helsinki",
+      "address": "Kluuvikatu 3",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T22:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T20:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "snack"
+      ],
+      "price_basis": "Filter coffee 3.90 + pastry 4.90; secondary menu, snack only",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "07:30",
+                "22:00"
+              ]
+            ],
+            "tue": [
+              [
+                "07:30",
+                "22:00"
+              ]
+            ],
+            "wed": [
+              [
+                "07:30",
+                "22:00"
+              ]
+            ],
+            "thu": [
+              [
+                "07:30",
+                "22:00"
+              ]
+            ],
+            "fri": [
+              [
+                "07:30",
+                "22:00"
+              ]
+            ],
+            "sat": [
+              [
+                "09:00",
+                "22:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": []
+          }
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish; European",
+        "rating": 4.2,
+        "review_count": 2216,
+        "service_notes": "Published soup buffet price EUR 15.90 applies to weekday lunch; weekend meal price not verified. Cashless. Rating/count: business listing snapshot, 2026-12-11."
+      }
+    },
+    {
+      "id": "hel_food_004",
+      "price": {
+        "amount_minor": 1780,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.cafeengel.fi/",
+      "checked_at": null,
+      "notes": "Historic café overlooking Senate Square, serving breakfast, cakes and warm meals in an old stone building.",
+      "additional_sources": [],
+      "name": "Cafe Engel",
+      "city": "Helsinki",
+      "address": "Aleksanterinkatu 26",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T19:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "price_basis": "Finnish breakfast; secondary menu",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "European; Finnish",
+        "rating": 4.2,
+        "review_count": 492,
+        "service_notes": "Weekend breakfast until 17:00; warm meals Sat 11:00–20:30, Sun 12:00–18:30. Rating/count: business listing snapshot, 2026-12-11."
+      }
+    },
+    {
+      "id": "hel_food_005",
+      "price": {
+        "amount_minor": 1300,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/food--co/kaupungit/helsinki/oodi/",
+      "checked_at": null,
+      "notes": "Library cafeteria serving Finnish comfort food, including creamy salmon soup, in a contemporary public building.",
+      "additional_sources": [],
+      "name": "Oodi Food & Co — first floor",
+      "city": "Helsinki",
+      "address": "Töölönlahdenkatu 4",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T20:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "snack"
+      ],
+      "price_basis": "Published weekend salmon soup",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ],
+            "sun": [
+              [
+                "12:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafeteria",
+        "cuisine": "Finnish",
+        "rating": 3.3,
+        "review_count": 99,
+        "service_notes": "Weekend soup Sat 11:00–15:00, Sun 12:00–15:00; floor-specific serving location should be confirmed."
+      }
+    },
+    {
+      "id": "hel_food_006",
+      "price": {
+        "amount_minor": 2990,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://ravintolasavotta.fi/en/info/",
+      "checked_at": null,
+      "notes": "Traditional Finnish forest and lake ingredients, Karelian stew, reindeer and fish in a nostalgic logging-themed dining room.",
+      "additional_sources": [],
+      "name": "Savotta",
+      "city": "Helsinki",
+      "address": "Aleksanterinkatu 22",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T12:00:00+02:00",
+              "end_at": "2026-12-19T23:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T16:00:00+02:00",
+              "end_at": "2026-12-20T23:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Karelian stew, one main; festive menu may differ",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "tue": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "sat": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "sun": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-19": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "2026-12-20": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ]
+          }
+        },
+        "food_type": "restaurant",
+        "cuisine": "Finnish",
+        "rating": 4.1,
+        "review_count": 1463,
+        "service_notes": "Last reservations 21:00; Sunday dinner only. Rating/count: business listing snapshot, 2026-12-11."
+      }
+    },
+    {
+      "id": "hel_food_007",
+      "price": {
+        "amount_minor": 5750,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.seahorse.fi/en/restaurant-sea-horse/",
+      "checked_at": null,
+      "notes": "Long-established neighbourhood dining room with Finnish fish dishes, onion steak and traditional cranberry dessert. Vegetarian and vegan alternatives appear on the menu.",
+      "additional_sources": [],
+      "name": "Sea Horse",
+      "city": "Helsinki",
+      "address": "Kapteeninkatu 11",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T15:00:00+02:00",
+              "end_at": "2026-12-19T23:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T15:00:00+02:00",
+              "end_at": "2026-12-20T22:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Three-course menu 55 EUR plus Saturday evening cloakroom 2.50 EUR",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "12:00",
+                "22:00"
+              ]
+            ],
+            "tue": [
+              [
+                "12:00",
+                "22:00"
+              ]
+            ],
+            "wed": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "sat": [
+              [
+                "15:00",
+                "23:00"
+              ]
+            ],
+            "sun": [
+              [
+                "15:00",
+                "22:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-24": [],
+            "2026-12-25": []
+          }
+        },
+        "food_type": "restaurant",
+        "cuisine": "Finnish",
+        "rating": 4,
+        "review_count": 956,
+        "service_notes": "Last orders 90 minutes before closing; cloakroom fee applies Wed–Sat evenings. Rating/count: business listing snapshot, 2026-12-11."
+      }
+    },
+    {
+      "id": "hel_food_008",
+      "price": {
+        "amount_minor": 2250,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.kolmekruunua.fi/en",
+      "checked_at": null,
+      "notes": "Classic Helsinki dining room with preserved historical details, meatballs, potato hash and fried Baltic herring.",
+      "additional_sources": [],
+      "name": "Kolme Kruunua",
+      "city": "Helsinki",
+      "address": "Liisankatu 5",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T00:00:00+02:00",
+              "end_at": "2026-12-19T02:00:00+02:00"
+            },
+            {
+              "start_at": "2026-12-19T12:00:00+02:00",
+              "end_at": "2026-12-20T02:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T00:00:00+02:00",
+              "end_at": "2026-12-20T02:00:00+02:00"
+            },
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-21T01:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Meatballs main course",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "16:00",
+                "01:00"
+              ]
+            ],
+            "tue": [
+              [
+                "16:00",
+                "01:00"
+              ]
+            ],
+            "wed": [
+              [
+                "16:00",
+                "01:00"
+              ]
+            ],
+            "thu": [
+              [
+                "16:00",
+                "01:00"
+              ]
+            ],
+            "fri": [
+              [
+                "15:00",
+                "02:00"
+              ]
+            ],
+            "sat": [
+              [
+                "12:00",
+                "02:00"
+              ]
+            ],
+            "sun": [
+              [
+                "12:00",
+                "01:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Finnish",
+        "rating": 4.3,
+        "review_count": 526,
+        "service_notes": "Kitchen closes 30 minutes before venue. Rating/count: business listing snapshot, 2026-12-11."
+      }
+    },
+    {
+      "id": "hel_food_009",
+      "price": {
+        "amount_minor": 2000,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://kuukuu.fi/en/home/",
+      "checked_at": null,
+      "notes": "Relaxed neighbourhood bistro with Finnish meatballs, salmon soup, mushroom risotto and reindeer dishes.",
+      "additional_sources": [],
+      "name": "KuuKuu",
+      "city": "Helsinki",
+      "address": "Museokatu 17",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T12:00:00+02:00",
+              "end_at": "2026-12-19T23:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-20T23:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Meatballs main course",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "tue": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "sat": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "sun": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-24": []
+          }
+        },
+        "food_type": "restaurant",
+        "cuisine": "Finnish; Nordic",
+        "rating": 4.5,
+        "review_count": 1477,
+        "service_notes": "Kitchen closes at 22:00."
+      }
+    },
+    {
+      "id": "hel_food_010",
+      "price": {
+        "amount_minor": 2500,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://ravintolakuu.fi/en/home/",
+      "checked_at": null,
+      "notes": "Continental-style neighbourhood bistro interpreting Finnish fish, meat, berries and seasonal produce with modern cooking.",
+      "additional_sources": [],
+      "name": "Kuu",
+      "city": "Helsinki",
+      "address": "Töölönkatu 27",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T14:00:00+02:00",
+              "end_at": "2026-12-19T23:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T14:00:00+02:00",
+              "end_at": "2026-12-20T23:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Lamb meatballs; secondary winter menu; confirm reopening",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "tue": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "sat": [
+              [
+                "14:00",
+                "23:00"
+              ]
+            ],
+            "sun": [
+              [
+                "14:00",
+                "23:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Finnish; Nordic",
+        "rating": 4.6,
+        "review_count": 1622,
+        "service_notes": "Last orders one hour before closing; current winter menu price not verified."
+      }
+    },
+    {
+      "id": "hel_food_011",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://puttes.fi/tag/helsinki/",
+      "checked_at": null,
+      "notes": "Casual pizza bar with creative toppings, vegan marinara and plant-based cheese alternatives. Orders are placed at the bar.",
+      "additional_sources": [],
+      "name": "Putte’s Bar & Pizza",
+      "city": "Helsinki",
+      "address": "Kalevankatu 6",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T12:00:00+02:00",
+              "end_at": "2026-12-20T00:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T13:00:00+02:00",
+              "end_at": "2026-12-20T22:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Margherita pizza",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "24:00"
+              ]
+            ],
+            "sat": [
+              [
+                "12:00",
+                "24:00"
+              ]
+            ],
+            "sun": [
+              [
+                "13:00",
+                "22:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-24": [],
+            "2026-12-25": []
+          }
+        },
+        "food_type": "pizzeria",
+        "cuisine": "Italian",
+        "rating": 4.3,
+        "review_count": 2702,
+        "service_notes": "Kitchen closes 30 minutes before venue; gluten-free bases prepared in shared kitchen."
+      }
+    },
+    {
+      "id": "hel_food_012",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://viatribunali.fi/en/centrum-helsinki/",
+      "checked_at": null,
+      "notes": "Neapolitan artisan pizza in the historic centre; walk-in seating and a bar for guests waiting for tables.",
+      "additional_sources": [],
+      "name": "Via Tribunali Centrum",
+      "city": "Helsinki",
+      "address": "Sofiankatu 4",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T12:00:00+02:00",
+              "end_at": "2026-12-19T22:30:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-20T20:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Margherita pizza; shared chain menu",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "22:30"
+              ]
+            ],
+            "sat": [
+              [
+                "12:00",
+                "22:30"
+              ]
+            ],
+            "sun": [
+              [
+                "12:00",
+                "20:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-23": [],
+            "2026-12-24": []
+          }
+        },
+        "food_type": "pizzeria",
+        "cuisine": "Italian",
+        "rating": 4.5,
+        "review_count": 3602,
+        "service_notes": null
+      }
+    },
+    {
+      "id": "hel_food_013",
+      "price": {
+        "amount_minor": 1690,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://viatribunali.fi/en/munkkiniemi/",
+      "checked_at": null,
+      "notes": "Neighbourhood Neapolitan pizzeria in Munkkiniemi, with artisan dough and Italian-style dining.",
+      "additional_sources": [],
+      "name": "Via Tribunali Munkkiniemi",
+      "city": "Helsinki",
+      "address": "Huopalahdentie 19",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T13:00:00+02:00",
+              "end_at": "2026-12-19T22:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T13:00:00+02:00",
+              "end_at": "2026-12-20T20:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Margherita pizza; shared chain menu",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "sat": [
+              [
+                "13:00",
+                "22:00"
+              ]
+            ],
+            "sun": [
+              [
+                "13:00",
+                "20:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-23": [],
+            "2026-12-24": []
+          }
+        },
+        "food_type": "pizzeria",
+        "cuisine": "Italian",
+        "rating": 4.1,
+        "review_count": 148,
+        "service_notes": null
+      }
+    },
+    {
+      "id": "hel_food_014",
+      "price": {
+        "amount_minor": 2490,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.levant.fi/bulevardi",
+      "checked_at": null,
+      "notes": "Shared hot and cold meze, falafel, hummus, roasted vegetables and salads; extensive plant-based choices.",
+      "additional_sources": [],
+      "name": "Levant Bulevardi",
+      "city": "Helsinki",
+      "address": "Bulevardi 15",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T22:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T22:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Weekend brunch buffet",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "22:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Middle Eastern",
+        "rating": 4.6,
+        "review_count": 1442,
+        "service_notes": "Weekend brunch 11:00–15:00; reservations recommended, not mandatory."
+      }
+    },
+    {
+      "id": "hel_food_015",
+      "price": {
+        "amount_minor": 5600,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://yesyesyes.fi/",
+      "checked_at": null,
+      "notes": "Lively vegetarian dining room with seasonal shared plates, tandoor bread, creative vegetable dishes and vegan alternatives.",
+      "additional_sources": [],
+      "name": "Yes Yes Yes",
+      "city": "Helsinki",
+      "address": "Iso Roobertinkatu 1",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T12:00:00+02:00",
+              "end_at": "2026-12-19T23:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T16:00:00+02:00",
+              "end_at": "2026-12-20T21:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Tasting menu; secondary source updated November 2026",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "tue": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "16:00",
+                "23:00"
+              ]
+            ],
+            "sat": [
+              [
+                "12:00",
+                "23:00"
+              ]
+            ],
+            "sun": [
+              [
+                "16:00",
+                "21:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Vegetarian; international",
+        "rating": 4.2,
+        "review_count": 1410,
+        "service_notes": "Hours from secondary source; Sunday dinner only."
+      }
+    },
+    {
+      "id": "hel_food_016",
+      "price": {
+        "amount_minor": 2300,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.greenhippocafe.rocks/en/locations/punavuori",
+      "checked_at": null,
+      "notes": "Colourful bowls, avocado toast, banana pancakes and smoothies; many vegetarian and vegan options.",
+      "additional_sources": [],
+      "name": "Green Hippo Punavuori",
+      "city": "Helsinki",
+      "address": "Punavuorenkatu 2",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T09:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Published brunch combo; verify weekend applicability",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "International; vegetarian-friendly",
+        "rating": 4.3,
+        "review_count": 222,
+        "service_notes": "Kitchen Sat until 20:30, Sun until 17:00; Sunday brunch. Rating/count: business listing snapshot, 2026-12-11."
+      }
+    },
+    {
+      "id": "hel_food_017",
+      "price": {
+        "amount_minor": 2400,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.loylyhelsinki.fi/en/info",
+      "checked_at": null,
+      "notes": "Waterfront restaurant in a contemporary wooden sauna complex, featuring salmon soup, Nordic ingredients and sea views.",
+      "additional_sources": [],
+      "name": "Löyly",
+      "city": "Helsinki",
+      "address": "Hernesaarenranta 4",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-20T00:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T22:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "price_basis": "Salmon soup",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "24:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "24:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Finnish; Nordic",
+        "rating": 4.4,
+        "review_count": 8152,
+        "service_notes": "Kitchen Sat until 22:00, Sun until 21:00; Sunday self-service; Saturday brunch seatings 10:30 and 13:00."
+      }
+    },
+    {
+      "id": "hel_food_018",
+      "price": {
+        "amount_minor": 1800,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.carusel.fi/menu/",
+      "checked_at": null,
+      "notes": "Seaside café with salmon soup, smoked fish pasta, pizza and salads; relaxed harbour views and child-friendly dishes.",
+      "additional_sources": [],
+      "name": "Cafe Carusel",
+      "city": "Helsinki",
+      "address": "Merisatamanranta 10",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T19:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "price_basis": "Salmon soup",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "09:00",
+                "20:00"
+              ]
+            ],
+            "tue": [
+              [
+                "09:00",
+                "20:00"
+              ]
+            ],
+            "wed": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish; European",
+        "rating": 4.1,
+        "review_count": 2826,
+        "service_notes": "Weekend à la carte from 11:00; kitchen Sat until 20:00, Sun until 18:00."
+      }
+    },
+    {
+      "id": "hel_food_019",
+      "price": {
+        "amount_minor": 5000,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.kirsikka.fi/",
+      "checked_at": null,
+      "notes": "Market-hall dining room with seasonal dishes inspired by local vendors and Helsinki food traditions.",
+      "additional_sources": [],
+      "name": "Kirsikka",
+      "city": "Helsinki",
+      "address": "Hämeentie 1",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T12:00:00+02:00",
+              "end_at": "2026-12-20T00:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "closed",
+          "intervals": []
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:30",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:30",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:30",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:30",
+                "24:00"
+              ]
+            ],
+            "sat": [
+              [
+                "12:00",
+                "24:00"
+              ]
+            ],
+            "sun": []
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Finnish; seasonal",
+        "rating": 4.1,
+        "review_count": 243,
+        "service_notes": "Saturday last bookings 20:30; kitchen closes after final orders. Sunday not listed in regular hours."
+      }
+    },
+    {
+      "id": "hel_food_020",
+      "price": {
+        "amount_minor": 1000,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.kamppihelsinki.fi/en/shops-and-services/other-stores/fafas/-/25",
+      "checked_at": null,
+      "notes": "Fast-casual falafel pitas and salads with handmade street-food ingredients in the Kamppi shopping centre.",
+      "additional_sources": [],
+      "name": "Fafa’s Kamppi",
+      "city": "Helsinki",
+      "address": "Urho Kekkosen katu 1",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T23:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:30:00+02:00",
+              "end_at": "2026-12-20T21:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "23:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:30",
+                "21:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "street_food",
+        "cuisine": "Middle Eastern",
+        "rating": 4,
+        "review_count": 213,
+        "service_notes": null
+      }
+    },
+    {
+      "id": "hel_food_021",
+      "price": {
+        "amount_minor": 1590,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.friendsandbrgrs.fi/en/restaurants/",
+      "checked_at": null,
+      "notes": "Fast-casual burger restaurant serving burgers and fries; convenient for an informal meal.",
+      "additional_sources": [],
+      "name": "Friends & Brgrs Mikonkatu",
+      "city": "Helsinki",
+      "address": "Mikonkatu 8",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-20T00:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T21:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Classic meal pickup price at Mikonkatu on 2026-11-07; branch estimate, not confirmed locally",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:30",
+                "23:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:30",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:30",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:30",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:30",
+                "24:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "24:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "fast_food",
+        "cuisine": "Burgers",
+        "rating": 4.3,
+        "review_count": 5243,
+        "service_notes": null
+      }
+    },
+    {
+      "id": "hel_food_022",
+      "price": {
+        "amount_minor": 1590,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.friendsandbrgrs.fi/en/restaurants/",
+      "checked_at": null,
+      "notes": "Fast-casual burger restaurant serving burgers and fries; convenient for an informal meal.",
+      "additional_sources": [],
+      "name": "Friends & Brgrs Itis",
+      "city": "Helsinki",
+      "address": "Turunlinnantie 8",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:30:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-20T20:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Classic meal pickup price at Mikonkatu on 2026-11-07; branch estimate, not confirmed locally",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "12:00",
+                "20:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "fast_food",
+        "cuisine": "Burgers",
+        "rating": 4.1,
+        "review_count": 111,
+        "service_notes": null
+      }
+    },
+    {
+      "id": "hel_food_023",
+      "price": {
+        "amount_minor": 1590,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.friendsandbrgrs.fi/en/restaurants/",
+      "checked_at": null,
+      "notes": "Fast-casual burger restaurant serving burgers and fries; convenient for an informal meal.",
+      "additional_sources": [],
+      "name": "Friends & Brgrs Lauttis",
+      "city": "Helsinki",
+      "address": "Lauttasaarentie 28",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-20T20:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Classic meal pickup price at Mikonkatu on 2026-11-07; branch estimate, not confirmed locally",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "12:00",
+                "20:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "fast_food",
+        "cuisine": "Burgers",
+        "rating": 4,
+        "review_count": 86,
+        "service_notes": null
+      }
+    },
+    {
+      "id": "hel_food_024",
+      "price": {
+        "amount_minor": 1590,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.friendsandbrgrs.fi/en/restaurants/",
+      "checked_at": null,
+      "notes": "Fast-casual burger restaurant serving burgers and fries; convenient for an informal meal.",
+      "additional_sources": [],
+      "name": "Friends & Brgrs Mall of Tripla",
+      "city": "Helsinki",
+      "address": "Mall of Tripla, Pasila",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T22:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T20:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Classic meal pickup price at Mikonkatu on 2026-11-07; branch estimate, not confirmed locally",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "22:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "fast_food",
+        "cuisine": "Burgers",
+        "rating": 3.9,
+        "review_count": 514,
+        "service_notes": null
+      }
+    },
+    {
+      "id": "hel_food_025",
+      "price": {
+        "amount_minor": 1590,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.friendsandbrgrs.fi/en/restaurants/",
+      "checked_at": null,
+      "notes": "Fast-casual burger restaurant serving burgers and fries; convenient for an informal meal.",
+      "additional_sources": [],
+      "name": "Friends & Brgrs Kaari",
+      "city": "Helsinki",
+      "address": "Kantelettarentie 1",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-20T20:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Classic meal pickup price at Mikonkatu on 2026-11-07; branch estimate, not confirmed locally",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:30",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "12:00",
+                "20:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "fast_food",
+        "cuisine": "Burgers",
+        "rating": 4,
+        "review_count": 296,
+        "service_notes": null
+      }
+    },
+    {
+      "id": "hel_food_026",
+      "price": {
+        "amount_minor": 2500,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.allasrestaurants.fi/info/",
+      "checked_at": null,
+      "notes": "Waterfront café overlooking the harbour and the Allas pool complex.",
+      "additional_sources": [],
+      "name": "Allas Café & Terrace",
+      "city": "Helsinki",
+      "address": "Katajanokanlaituri 2 A",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "unknown",
+          "intervals": null
+        }
+      ],
+      "meal_types": [
+        "snack"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": null,
+            "tue": null,
+            "wed": null,
+            "thu": null,
+            "fri": null,
+            "sat": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "sun": null
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "European",
+        "rating": 4.1,
+        "review_count": 1087,
+        "service_notes": "Official page gives conflicting weekday and Sunday hours; Saturday agrees."
+      }
+    },
+    {
+      "id": "hel_food_027",
+      "price": {
+        "amount_minor": 1500,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://tintintango.fi/menu/ruoka/",
+      "checked_at": null,
+      "notes": "Neighbourhood coffeehouse with breakfast platters, toasted sandwiches and vegan breakfast options.",
+      "additional_sources": [],
+      "name": "Cafe Tin Tin Tango",
+      "city": "Helsinki",
+      "address": "Töölöntorinkatu 7",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T08:00:00+02:00",
+              "end_at": "2026-12-19T22:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T08:00:00+02:00",
+              "end_at": "2026-12-20T21:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "snack"
+      ],
+      "price_basis": "Tango breakfast",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "07:00",
+                "22:00"
+              ]
+            ],
+            "tue": [
+              [
+                "07:00",
+                "22:00"
+              ]
+            ],
+            "wed": [
+              [
+                "07:00",
+                "22:00"
+              ]
+            ],
+            "thu": [
+              [
+                "07:00",
+                "22:00"
+              ]
+            ],
+            "fri": [
+              [
+                "07:00",
+                "22:00"
+              ]
+            ],
+            "sat": [
+              [
+                "08:00",
+                "22:00"
+              ]
+            ],
+            "sun": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "European",
+        "rating": 3.9,
+        "review_count": 141,
+        "service_notes": "Breakfast all day; no table reservations. Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_028",
+      "price": {
+        "amount_minor": 2190,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://static1.squarespace.com/static/6410773f7d8b675453ed57b4/t/6b112690ce81cb3c0b248d56/1796286096834/Aamiainen.pdf",
+      "checked_at": null,
+      "notes": "Market-hall dining with salmon soup, egg Benedict, pancakes and bakery products.",
+      "additional_sources": [],
+      "name": "Story Old Market Hall",
+      "city": "Helsinki",
+      "address": "Eteläranta, Old Market Hall",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T08:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "snack"
+      ],
+      "price_basis": "Breakfast set",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "17:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "17:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "17:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "17:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "17:00"
+              ]
+            ],
+            "sat": [
+              [
+                "08:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish; Nordic",
+        "rating": 4.1,
+        "review_count": 190,
+        "service_notes": "Meal service windows vary. Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_029",
+      "price": {
+        "amount_minor": 1500,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Kahvila%20Rakastan%20Mannerheimintie%2013%20b%20Helsinki",
+      "checked_at": null,
+      "notes": "Small plant-based cafe with Finnish and Karelian baked goods and comfort food.",
+      "additional_sources": [],
+      "name": "Kahvila Rakastan",
+      "city": "Helsinki",
+      "address": "Mannerheimintie 13 b",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-20T16:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "snack"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": null,
+            "tue": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "12:00",
+                "16:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish; vegan",
+        "rating": 5,
+        "review_count": 10,
+        "service_notes": "Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_030",
+      "price": {
+        "amount_minor": 2000,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Scandinavia%20Cafe%20Etel%C3%A4ranta%201%20Helsinki",
+      "checked_at": null,
+      "notes": "Traditional market-hall cafe serving Nordic baked goods and casual meals.",
+      "additional_sources": [],
+      "name": "Scandinavia Cafe",
+      "city": "Helsinki",
+      "address": "Eteläranta 1",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T08:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "snack"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Scandinavian",
+        "rating": 4.3,
+        "review_count": 42,
+        "service_notes": "Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_031",
+      "price": {
+        "amount_minor": 2300,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.greenhippocafe.rocks/en/locations/punavuori",
+      "checked_at": null,
+      "notes": "Vegetable-forward bowls, avocado pasta and breakfast dishes in a relaxed neighbourhood setting.",
+      "additional_sources": [],
+      "name": "Green Hippo Töölö",
+      "city": "Helsinki",
+      "address": "Sandelsinkatu 2",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T09:00:00+02:00",
+              "end_at": "2026-12-20T21:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Estimate inherited from shared chain menu; branch price not confirmed",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "International",
+        "rating": 3.4,
+        "review_count": 13,
+        "service_notes": "Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_032",
+      "price": {
+        "amount_minor": 2300,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.greenhippocafe.rocks/en/locations/punavuori",
+      "checked_at": null,
+      "notes": "Casual bistro with colourful bowls and plant-based choices suitable for mixed dietary preferences.",
+      "additional_sources": [],
+      "name": "Green Hippo Kallio",
+      "city": "Helsinki",
+      "address": "Fleminginkatu 10",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T21:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T09:00:00+02:00",
+              "end_at": "2026-12-20T21:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": "Estimate inherited from shared chain menu; branch price not confirmed",
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ],
+            "sun": [
+              [
+                "09:00",
+                "21:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "International",
+        "rating": 4.6,
+        "review_count": 16,
+        "service_notes": "Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_033",
+      "price": {
+        "amount_minor": 2500,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Harju%208%20Harjutori%208%20Helsinki",
+      "checked_at": null,
+      "notes": "Informal Kallio neighbourhood dining room with seasonal dishes and weekend brunch.",
+      "additional_sources": [],
+      "name": "Harju 8",
+      "city": "Helsinki",
+      "address": "Harjutori 8",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T00:00:00+02:00",
+              "end_at": "2026-12-19T02:00:00+02:00"
+            },
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-20T02:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T00:00:00+02:00",
+              "end_at": "2026-12-20T02:00:00+02:00"
+            },
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-21T00:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "02:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "02:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "24:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Nordic",
+        "rating": 4.1,
+        "review_count": 37,
+        "service_notes": "Kitchen hours not verified; old brunch menu excluded from price estimate. Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_034",
+      "price": {
+        "amount_minor": 1500,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Cafe%20Marocco%20Museokatu%207%20Helsinki",
+      "checked_at": null,
+      "notes": "Neighbourhood bakery cafe with Finnish cinnamon buns and Karelian pastries.",
+      "additional_sources": [],
+      "name": "Cafe Marocco",
+      "city": "Helsinki",
+      "address": "Museokatu 7",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T09:00:00+02:00",
+              "end_at": "2026-12-19T15:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "unknown",
+          "intervals": null
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "tue": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "09:00",
+                "15:00"
+              ]
+            ],
+            "sun": null
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish",
+        "rating": 4.4,
+        "review_count": 9,
+        "service_notes": "Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_035",
+      "price": {
+        "amount_minor": 1500,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=IPI%20Kulmakuppila%20Porthaninkatu%2013%20Helsinki",
+      "checked_at": null,
+      "notes": "Bright neighbourhood meeting place with bakery products, coffee and salads.",
+      "additional_sources": [],
+      "name": "IPI Kulmakuppila",
+      "city": "Helsinki",
+      "address": "Porthaninkatu 13",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "unknown",
+          "intervals": null
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sun": null
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish",
+        "rating": 4.5,
+        "review_count": 49,
+        "service_notes": "Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_036",
+      "price": {
+        "amount_minor": 5000,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Krog%20Roba%20Pieni%20Roobertinkatu%203%20Helsinki",
+      "checked_at": null,
+      "notes": "Nordic hotel restaurant focused on regional ingredients, fish and seasonal produce.",
+      "additional_sources": [],
+      "name": "Krog Roba",
+      "city": "Helsinki",
+      "address": "Pieni Roobertinkatu 3",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T08:00:00+02:00",
+              "end_at": "2026-12-19T11:00:00+02:00"
+            },
+            {
+              "start_at": "2026-12-19T12:30:00+02:00",
+              "end_at": "2026-12-19T15:00:00+02:00"
+            },
+            {
+              "start_at": "2026-12-19T17:00:00+02:00",
+              "end_at": "2026-12-19T23:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T08:00:00+02:00",
+              "end_at": "2026-12-20T11:00:00+02:00"
+            },
+            {
+              "start_at": "2026-12-20T12:30:00+02:00",
+              "end_at": "2026-12-20T15:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "07:00",
+                "10:00"
+              ],
+              [
+                "11:30",
+                "13:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "tue": [
+              [
+                "07:00",
+                "10:00"
+              ],
+              [
+                "11:30",
+                "13:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "wed": [
+              [
+                "07:00",
+                "10:00"
+              ],
+              [
+                "11:30",
+                "13:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "thu": [
+              [
+                "07:00",
+                "10:00"
+              ],
+              [
+                "11:30",
+                "13:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "fri": [
+              [
+                "07:00",
+                "10:00"
+              ],
+              [
+                "11:30",
+                "13:30"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "sat": [
+              [
+                "08:00",
+                "11:00"
+              ],
+              [
+                "12:30",
+                "15:00"
+              ],
+              [
+                "17:00",
+                "23:00"
+              ]
+            ],
+            "sun": [
+              [
+                "08:00",
+                "11:00"
+              ],
+              [
+                "12:30",
+                "15:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Nordic",
+        "rating": 4,
+        "review_count": 179,
+        "service_notes": "Sunday dinner not listed. Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_037",
+      "price": {
+        "amount_minor": 1250,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Fazer%20Caf%C3%A9%20Bulevardi%20Bulevardi%207%20Helsinki",
+      "checked_at": null,
+      "notes": "Finnish confectionery cafe with cakes, chocolates, artisan bread and savoury bakery items.",
+      "additional_sources": [],
+      "name": "Fazer Café Bulevardi",
+      "city": "Helsinki",
+      "address": "Bulevardi 7",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T08:00:00+02:00",
+              "end_at": "2026-12-19T20:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T08:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "snack"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "07:30",
+                "20:00"
+              ]
+            ],
+            "tue": [
+              [
+                "07:30",
+                "20:00"
+              ]
+            ],
+            "wed": [
+              [
+                "07:30",
+                "20:00"
+              ]
+            ],
+            "thu": [
+              [
+                "07:30",
+                "20:00"
+              ]
+            ],
+            "fri": [
+              [
+                "07:30",
+                "20:00"
+              ]
+            ],
+            "sat": [
+              [
+                "08:00",
+                "20:00"
+              ]
+            ],
+            "sun": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish; European",
+        "rating": 4.3,
+        "review_count": 12,
+        "service_notes": "Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_038",
+      "price": {
+        "amount_minor": 750,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Kahvisiskot%20Hakaniemen%20torikatu%20Helsinki",
+      "checked_at": null,
+      "notes": "Market-square cafe with traditional pastries and filled rolls.",
+      "additional_sources": [],
+      "name": "Kahvisiskot",
+      "city": "Helsinki",
+      "address": "Hakaniemen torikatu",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T06:30:00+02:00",
+              "end_at": "2026-12-19T14:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "unknown",
+          "intervals": null
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "06:30",
+                "14:00"
+              ]
+            ],
+            "tue": [
+              [
+                "06:30",
+                "14:00"
+              ]
+            ],
+            "wed": [
+              [
+                "06:30",
+                "14:00"
+              ]
+            ],
+            "thu": [
+              [
+                "06:30",
+                "14:00"
+              ]
+            ],
+            "fri": [
+              [
+                "06:30",
+                "14:00"
+              ]
+            ],
+            "sat": [
+              [
+                "06:30",
+                "14:00"
+              ]
+            ],
+            "sun": null
+          },
+          "exceptions": {}
+        },
+        "food_type": "cafe",
+        "cuisine": "Finnish",
+        "rating": 4.6,
+        "review_count": 64,
+        "service_notes": "Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_039",
+      "price": {
+        "amount_minor": 1300,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Zucchini%20Vegetarian%20Cafe%20Fabianinkatu%204%20Helsinki",
+      "checked_at": null,
+      "notes": "Long-running vegetarian lunch restaurant with simple plant-forward meals.",
+      "additional_sources": [],
+      "name": "Zucchini Vegetarian Cafe",
+      "city": "Helsinki",
+      "address": "Fabianinkatu 4",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "unknown",
+          "intervals": null
+        },
+        {
+          "date": "2026-12-20",
+          "status": "unknown",
+          "intervals": null
+        }
+      ],
+      "meal_types": [
+        "lunch"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "15:00"
+              ]
+            ],
+            "sat": null,
+            "sun": null
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Vegetarian",
+        "rating": 4.6,
+        "review_count": 162,
+        "service_notes": "Weekday-only candidate; exclude from weekend pilot. Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    },
+    {
+      "id": "hel_food_040",
+      "price": {
+        "amount_minor": 1750,
+        "currency": "EUR",
+        "price_unit": "adult_meal",
+        "price_kind": "estimated",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Ravintola%20Bruket%20Kaikukatu%203%20Helsinki",
+      "checked_at": null,
+      "notes": "Seasonal handmade food in an informal daytime restaurant.",
+      "additional_sources": [],
+      "name": "Ravintola Bruket",
+      "city": "Helsinki",
+      "address": "Kaikukatu 3",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "unknown",
+          "intervals": null
+        },
+        {
+          "date": "2026-12-20",
+          "status": "unknown",
+          "intervals": null
+        }
+      ],
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "price_basis": null,
+      "reservation_required": null,
+      "original_fields": {
+        "checked_at_date": "2026-12-11",
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "16:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "16:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "16:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "16:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "16:00"
+              ]
+            ],
+            "sat": null,
+            "sun": null
+          },
+          "exceptions": {}
+        },
+        "food_type": "restaurant",
+        "cuisine": "Nordic",
+        "rating": 4.9,
+        "review_count": 100,
+        "service_notes": "Regular weekday hours; special weekend events not confirmed. Hours and ratings from business listing; pilot-date exceptions not confirmed."
+      }
+    }
+  ]
+}

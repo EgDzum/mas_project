@@ -1,0 +1,4275 @@
+{
+  "schema_version": "0.3.0",
+  "snapshot_id": "helsinki_2026_12_19",
+  "is_template": false,
+  "timezone": "Europe/Helsinki",
+  "items": [
+    {
+      "id": "hel_place_001",
+      "price": {
+        "amount_minor": 2300,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://ateneum.fi/en/opening-hours-and-tickets/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "One of Finland's major collections of classical art, featuring works by Akseli Gallen-Kallela, Helene Schjerfbeck and other prominent artists. Explores Finnish cultural identity, national romanticism and the development of visual arts.",
+      "additional_sources": [],
+      "name": "Ateneum Art Museum",
+      "city": "Helsinki",
+      "address": "Kaivokatu 2, 00100 Helsinki",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; art; painting",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-06": [],
+            "2026-12-23": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_002",
+      "price": {
+        "amount_minor": 2300,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://kiasma.fi/en/visitor-information/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Finnish and international contemporary art, multimedia installations, video art and experimental exhibitions. The building, designed by Steven Holl, features unconventional geometry, curved interiors and distinctive natural lighting.",
+      "additional_sources": [],
+      "name": "Kiasma Museum of Contemporary Art",
+      "city": "Helsinki",
+      "address": "Mannerheiminaukio 2, 00100 Helsinki",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; art; contemporary_art",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-06": [],
+            "2026-12-23": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_003",
+      "price": {
+        "amount_minor": 2200,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://amosrex.fi/en/visit-us/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Experimental contemporary art, immersive installations and digital exhibitions. Underground exhibition halls and sculptural domes in Lasipalatsi Square combine art with innovative urban architecture.",
+      "additional_sources": [],
+      "name": "Amos Rex",
+      "city": "Helsinki",
+      "address": "Mannerheimintie 22–24, 00100 Helsinki",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; art; contemporary_art",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "tue": [],
+            "wed": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-31": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_004",
+      "price": {
+        "amount_minor": 2000,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.hamhelsinki.fi/en/visitors/opening-hours/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Finnish and international visual art, contemporary exhibitions and works by Tove Jansson, including monumental paintings. The museum also manages Helsinki's public art collection.",
+      "additional_sources": [],
+      "name": "HAM Helsinki Art Museum",
+      "city": "Helsinki",
+      "address": "Eteläinen Rautatiekatu 8, 00100 Helsinki",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; art",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-23": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-31": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_005",
+      "price": {
+        "amount_minor": 2100,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://sinebrychoffintaidemuseo.fi/en/opening-hours-tickets-and-getting-here/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "European Old Master paintings, historical portraits, antique furniture and decorative arts. Located in a former family mansion with preserved historical residential interiors.",
+      "additional_sources": [],
+      "name": "Sinebrychoff Art Museum — paid exhibitions",
+      "city": "Helsinki",
+      "address": "Bulevardi 40, 00120 Helsinki",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; art; painting",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-06": [],
+            "2026-12-23": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_006",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.helsinginkaupunginmuseo.fi/en/museum/helsinki-city-museum/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Explores Helsinki's history through everyday life, archival photographs, personal stories and historical objects. Includes Children's Town, an interactive exhibition introducing younger visitors to the city's past.",
+      "additional_sources": [],
+      "name": "Helsinki City Museum",
+      "city": "Helsinki",
+      "address": "Aleksanterinkatu 16, 00170 Helsinki",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; history; city_history",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-23": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2027-01-01": []
+          }
+        },
+        "visit_type": "free_access",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_007",
+      "price": {
+        "amount_minor": 1700,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.helsinginkaupunginmuseo.fi/en/museum/villa-hakasalmi/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A nineteenth-century villa associated with Aurora Karamzin. Temporary exhibitions explore Helsinki's urban culture, photography, social history and everyday life across generations.",
+      "additional_sources": [],
+      "name": "Villa Hakasalmi",
+      "city": "Helsinki",
+      "address": "Mannerheimintie 13 B, 00100 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; history; architecture; temporary_exhibition",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-23": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2027-01-01": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_008",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.helsinginkaupunginmuseo.fi/en/museum/tram-museum/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Historical tram vehicles, transport equipment and archival materials displayed in a former tram depot. Explores the development of Helsinki's public transport and urban mobility.",
+      "additional_sources": [],
+      "name": "Tram Museum",
+      "city": "Helsinki",
+      "address": "Töölönkatu 51 A, 00250 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; transport; history",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "tue": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2027-01-01": []
+          }
+        },
+        "visit_type": "free_access",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_009",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.helsinginkaupunginmuseo.fi/en/museum/burghers-house-museum/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "One of the oldest surviving wooden residential buildings in central Helsinki. Preserved interiors, furniture and household objects illustrate nineteenth-century urban family life.",
+      "additional_sources": [],
+      "name": "Burgher’s House Museum",
+      "city": "Helsinki",
+      "address": "Kristianinkatu 12, 00170 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; history; historic_house",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [],
+            "wed": [
+              [
+                "13:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "13:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "13:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-19": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-20": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-23": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-30": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2027-01-01": []
+          }
+        },
+        "visit_type": "free_access",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_010",
+      "price": {
+        "amount_minor": 2100,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.helsinki.fi/en/luomus/visit-us/natural-history-museum",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Dinosaur skeletons, animal collections, reconstructed ecosystems and exhibitions on evolution. Explores Finnish and global biodiversity through educational displays suitable for children and adults.",
+      "additional_sources": [],
+      "name": "Natural History Museum (LUOMUS)",
+      "city": "Helsinki",
+      "address": "Pohjoinen Rautatiekatu 13, Helsinki",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T16:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; nature; science",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-06": [],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-28": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-31": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_011",
+      "price": {
+        "amount_minor": 1600,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.valokuvataiteenmuseo.fi/en/visit-us/opening-hours-admission-location",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Historical and contemporary photography, documentary projects and conceptual visual art. Exhibitions explore the relationship between photographic images, society, culture and visual perception.",
+      "additional_sources": [],
+      "name": "Finnish Museum of Photography — Cable Factory",
+      "city": "Helsinki",
+      "address": "Kaapeliaukio 3, 00180 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; art; photography",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-06": [],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-31": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_012",
+      "price": {
+        "amount_minor": 1500,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://suomenkansallismuseo.fi/en/museums/tamminiemi/visit-us/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Former presidential residence associated with Urho Kekkonen. Preserved domestic interiors, personal objects and a presidential sauna provide insight into Finnish political history and presidential life.",
+      "additional_sources": [],
+      "name": "Tamminiemi",
+      "city": "Helsinki",
+      "address": "Seurasaarentie 15, 00250 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; history; historic_house",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [],
+            "wed": [],
+            "thu": [],
+            "fri": [],
+            "sat": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-26": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_013",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/the-winter-garden",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Historical greenhouses containing tropical plants, palms, cacti and other botanical collections. Offers a peaceful indoor environment for botanical exploration, relaxation and photography.",
+      "additional_sources": [],
+      "name": "Helsinki Winter Garden",
+      "city": "Helsinki",
+      "address": "Hammarskjöldintie 1 A, 00250 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T16:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T16:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "garden; plants; architecture",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "fri": [],
+            "sat": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-24": [],
+            "2026-12-25": []
+          }
+        },
+        "visit_type": "free_access",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_014",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://oodihelsinki.fi/en/arrival/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A contemporary public library with a distinctive curved wooden facade. Combines reading areas, creative workshops, recording studios and collaborative public spaces, reflecting modern Nordic architecture and social design.",
+      "additional_sources": [],
+      "name": "Oodi Central Library",
+      "city": "Helsinki",
+      "address": "Töölönlahdenkatu 4, 00100 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T20:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T20:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "library; architecture; culture",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "20:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-23": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-31": [
+              [
+                "08:00",
+                "16:00"
+              ]
+            ],
+            "2027-01-01": []
+          }
+        },
+        "visit_type": "free_access",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_015",
+      "price": {
+        "amount_minor": 2450,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.visitsealife.com/helsinki/en/prices/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "An aquarium featuring sharks, rays, jellyfish, tropical fish and other marine species. Includes an underwater tunnel and educational displays about marine ecosystems and conservation.",
+      "additional_sources": [],
+      "name": "SEA LIFE Helsinki",
+      "city": "Helsinki",
+      "address": "Tivolitie 10, 00510 Helsinki",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "aquarium; wildlife; family",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": null,
+            "tue": null,
+            "wed": null,
+            "thu": null,
+            "fri": null,
+            "sat": null,
+            "sun": null
+          },
+          "exceptions": {
+            "2026-12-19": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-20": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-23": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-27": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-28": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-29": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-30": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_016",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://vanhakauppahalli.fi/en/contact-information/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A historical indoor market featuring Finnish food products, seafood, cheeses, pastries and local delicacies. Provides insight into traditional Finnish gastronomy and historical urban trading culture.",
+      "additional_sources": [],
+      "name": "Old Market Hall",
+      "city": "Helsinki",
+      "address": "Eteläranta 9, 00130 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T08:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "market; architecture; food_culture",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "sun": null
+          },
+          "exceptions": {
+            "2026-12-06": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-13": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-20": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-24": [
+              [
+                "08:00",
+                "14:00"
+              ]
+            ],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "2027-01-01": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2027-01-06": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": null,
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_017",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://torikorttelit.fi/en/contact-information/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Historical city blocks connecting Senate Square and Market Square. Features preserved architecture, courtyards, independent design shops, artisan businesses and cafes, reflecting Helsinki's creative urban culture.",
+      "additional_sources": [],
+      "name": "Torikorttelit — historic outdoor blocks",
+      "city": "Helsinki",
+      "address": "Sofiankatu 4, 00170 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T00:00:00+02:00",
+              "end_at": "2026-12-19T23:59:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T00:00:00+02:00",
+              "end_at": "2026-12-20T23:59:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "architecture; history; walking",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "tue": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "wed": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "thu": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "fri": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sat": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sun": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "exterior_only",
+        "environment": "outdoor"
+      }
+    },
+    {
+      "id": "hel_place_018",
+      "price": {
+        "amount_minor": 1000,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://suomenlinnatours.com/en/activities-at-suomenlinna/suomenlinna-museum/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Explores the construction, military significance and everyday life of Suomenlinna. Exhibitions cover the Swedish, Russian and Finnish periods of the fortress's history.",
+      "additional_sources": [],
+      "name": "Suomenlinna Museum",
+      "city": "Helsinki",
+      "address": "Suomenlinna C 74, 00190 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:30:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:30:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; history; fortress",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:30",
+                "17:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:30",
+                "17:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:30",
+                "17:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:30",
+                "17:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:30",
+                "17:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:30",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:30",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-24": [],
+            "2026-12-25": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_019",
+      "price": {
+        "amount_minor": 2300,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://admuseo.fi/en/visit-us/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Explores Finnish industrial design, furniture, textiles, glassware and everyday objects. Exhibitions examine Nordic design principles, craftsmanship and the relationship between design and contemporary life.",
+      "additional_sources": [],
+      "name": "Architecture & Design Museum — Korkeavuorenkatu",
+      "city": "Helsinki",
+      "address": "Korkeavuorenkatu 23, Helsinki",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; architecture; design",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_020",
+      "price": {
+        "amount_minor": 1700,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.didrichsenmuseum.fi/en/museovierailu",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "An art museum housed in a modernist villa designed by Viljo Revell. Combines Finnish and international art, residential architecture, outdoor sculpture and coastal scenery.",
+      "additional_sources": [],
+      "name": "Didrichsen Art Museum",
+      "city": "Helsinki",
+      "address": "Kuusilahdenkuja 1, 00340 Helsinki",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; art; painting",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-06": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-23": [],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-27": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-29": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-30": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_021",
+      "price": {
+        "amount_minor": 1600,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://hotellijaravintolamuseo.fi/en/opening-hours-and-tickets/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Explores Finnish culinary traditions, restaurant culture, hospitality and changing food habits. Multisensory exhibitions examine the relationship between gastronomy, social history and everyday life.",
+      "additional_sources": [],
+      "name": "Hotel and Restaurant Museum",
+      "city": "Helsinki",
+      "address": "Kaapeliaukio 3, 00180 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; food_culture; history",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-06": [],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-31": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_022",
+      "price": {
+        "amount_minor": 1600,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://teatterimuseo.fi/en/info/opening-hours/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Interactive exhibitions exploring theatre, dance, opera, circus and performing arts. Features costumes, stage design, theatrical equipment and opportunities to experiment with performance and stage techniques.",
+      "additional_sources": [],
+      "name": "Theatre Museum (Teatterimuseo)",
+      "city": "Helsinki",
+      "address": "Kaapeliaukio 3, 00180 Helsinki",
+      "recommended_duration_minutes": 75,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; theatre; performing_arts",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-04": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-06": [],
+            "2026-12-09": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-11": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-15": [
+              [
+                "11:00",
+                "15:00"
+              ]
+            ],
+            "2026-12-16": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-18": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-31": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_023",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://reitz.fi/en/visit-museum/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A private art collection displayed in historical residential interiors. Features Finnish paintings, antique furniture, silverware, porcelain and decorative arts, illustrating historical collecting practices and domestic culture.",
+      "additional_sources": [],
+      "name": "The Reitz Collection",
+      "city": "Helsinki",
+      "address": "Apollonkatu 23 B 64, 6th floor, 00100 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "closed",
+          "intervals": []
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T12:00:00+02:00",
+              "end_at": "2026-12-20T16:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; art; historic_interior",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [],
+            "wed": [
+              [
+                "15:00",
+                "18:00"
+              ]
+            ],
+            "thu": [],
+            "fri": [],
+            "sat": [],
+            "sun": [
+              [
+                "12:00",
+                "16:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "free_access",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_024",
+      "price": {
+        "amount_minor": 500,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://kampinkappeli.fi/en/index/visitus.html",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A minimalist wooden chapel designed as a quiet retreat within a busy urban environment. Its curved exterior and restrained interior reflect contemporary Finnish architecture and contemplative spatial design.",
+      "additional_sources": [],
+      "name": "Kamppi Chapel",
+      "city": "Helsinki",
+      "address": "Simonkatu 7, 00100 Helsinki",
+      "recommended_duration_minutes": 20,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "closed",
+          "intervals": []
+        }
+      ],
+      "category": "chapel; architecture; quiet",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sun": []
+          },
+          "exceptions": {}
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_025",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.kansalliskirjasto.fi/en/using-library/opening-hours",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A historical library featuring monumental columns, decorative ceilings and a multi-level rotunda. Represents Finland's literary, academic and cultural heritage through classical architecture and historical interiors.",
+      "additional_sources": [],
+      "name": "National Library of Finland",
+      "city": "Helsinki",
+      "address": "Unioninkatu 36, 00170 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "closed",
+          "intervals": []
+        },
+        {
+          "date": "2026-12-20",
+          "status": "closed",
+          "intervals": []
+        }
+      ],
+      "category": "library; architecture; culture",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "tue": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "09:00",
+                "20:00"
+              ]
+            ],
+            "thu": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "sat": [],
+            "sun": []
+          },
+          "exceptions": {
+            "2026-12-23": [
+              [
+                "09:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-30": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "09:00",
+                "16:00"
+              ]
+            ],
+            "2027-01-01": []
+          }
+        },
+        "visit_type": "free_access",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_026",
+      "price": {
+        "amount_minor": 1000,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.helsinki.fi/en/helsinki-university-museum-flame/visit-us/opening-hours-and-ticket-prices",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A historical university observatory featuring exhibitions about astronomy, celestial objects and scientific discoveries. Historical instruments illustrate the development of astronomical observation and research.",
+      "additional_sources": [],
+      "name": "Helsinki Observatory",
+      "city": "Helsinki",
+      "address": "Kopernikuksentie 1, 00130 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T12:00:00+02:00",
+              "end_at": "2026-12-19T16:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "closed",
+          "intervals": []
+        }
+      ],
+      "category": "museum; science; astronomy",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [],
+            "wed": [],
+            "thu": [
+              [
+                "12:00",
+                "20:00"
+              ]
+            ],
+            "fri": [
+              [
+                "12:00",
+                "16:00"
+              ]
+            ],
+            "sat": [
+              [
+                "12:00",
+                "16:00"
+              ]
+            ],
+            "sun": []
+          },
+          "exceptions": {
+            "2026-12-22": [],
+            "2026-12-23": [],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-27": [],
+            "2026-12-28": [],
+            "2026-12-29": [],
+            "2026-12-30": [],
+            "2026-12-31": [],
+            "2027-01-01": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_027",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.myhelsinki.fi/places/esplanade-park/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A central urban park with symmetrical avenues, historical monuments and surrounding architecture. Offers opportunities for leisurely walks, people-watching and relaxation between cultural activities.",
+      "additional_sources": [],
+      "name": "Esplanade Park",
+      "city": "Helsinki",
+      "address": "Eteläesplanadi–Pohjoisesplanadi, 00170 Helsinki",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T00:00:00+02:00",
+              "end_at": "2026-12-19T23:59:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T00:00:00+02:00",
+              "end_at": "2026-12-20T23:59:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "park; walking; art",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "tue": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "wed": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "thu": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "fri": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sat": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sun": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "exterior_only",
+        "environment": "outdoor"
+      }
+    },
+    {
+      "id": "hel_place_028",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.myhelsinki.fi/places/kaivopuisto-park/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A historical coastal park featuring hills, rocky terrain and panoramic views of the Gulf of Finland. Suitable for landscape photography, outdoor recreation and peaceful walks. Some paths involve elevation changes.",
+      "additional_sources": [],
+      "name": "Kaivopuisto Park",
+      "city": "Helsinki",
+      "address": "Iso Puistotie–Ehrenströmintie–Itäinen Puistotie, 00140 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T00:00:00+02:00",
+              "end_at": "2026-12-19T23:59:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T00:00:00+02:00",
+              "end_at": "2026-12-20T23:59:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "park; nature; seaside; walking",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "tue": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "wed": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "thu": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "fri": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sat": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sun": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "exterior_only",
+        "environment": "outdoor"
+      }
+    },
+    {
+      "id": "hel_place_029",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.hel.fi/en/urban-environment-and-traffic/urban-planning-and-construction/plans-and-building-projects/toolonlahdenpuisto-park",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "An urban green space overlooking Töölönlahti Bay, surrounded by cultural landmarks and contemporary architecture. Suitable for waterfront walks, birdwatching and relaxation between city activities.",
+      "additional_sources": [],
+      "name": "Töölönlahdenpuisto Park",
+      "city": "Helsinki",
+      "address": "Töölönlahden puisto, 00100 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T00:00:00+02:00",
+              "end_at": "2026-12-19T23:59:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T00:00:00+02:00",
+              "end_at": "2026-12-20T23:59:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "park; walking; nature",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "tue": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "wed": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "thu": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "fri": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sat": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sun": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "exterior_only",
+        "environment": "outdoor"
+      }
+    },
+    {
+      "id": "hel_place_030",
+      "price": {
+        "amount_minor": 1200,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.helsinki.fi/en/luomus/visit-us/kaisaniemi-botanic-garden",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Botanical collections representing different climatic regions, including tropical and desert ecosystems. Historical greenhouses provide opportunities to explore plant diversity, botanical science and nature photography.",
+      "additional_sources": [],
+      "name": "Kaisaniemi Botanic Garden — greenhouses",
+      "city": "Helsinki",
+      "address": "Kaisaniemenranta 2, 00170 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "garden; plants; science",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-06": [],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-28": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-30": [],
+            "2026-12-31": [],
+            "2027-01-01": [],
+            "2027-01-04": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "2027-01-06": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_031",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/public-beaches/helsinkis-public-beaches/hietaranta-beach",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A sandy urban beach on the Baltic Sea, locally known as Hietsu. Offers coastal scenery, open landscapes and opportunities for waterfront walks and outdoor relaxation.",
+      "additional_sources": [],
+      "name": "Hietaranta Beach — outdoor shore",
+      "city": "Helsinki",
+      "address": "Hiekkarannantie 11, 00100 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T00:00:00+02:00",
+              "end_at": "2026-12-19T23:59:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T00:00:00+02:00",
+              "end_at": "2026-12-20T23:59:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "beach; seaside; walking",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "tue": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "wed": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "thu": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "fri": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sat": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ],
+            "sun": [
+              [
+                "00:00",
+                "23:59"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "exterior_only",
+        "environment": "outdoor"
+      }
+    },
+    {
+      "id": "hel_place_032",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://helsingintorit.fi/en/market-squares/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A historical waterfront marketplace featuring local products, handicrafts and souvenirs. Combines traditional trading culture, Finnish gastronomy and views of Helsinki's harbour and surrounding islands.",
+      "additional_sources": [],
+      "name": "Market Square — Kauppatori",
+      "city": "Helsinki",
+      "address": "Eteläranta, 00170 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T06:30:00+02:00",
+              "end_at": "2026-12-19T16:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "market; seaside; history",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "tue": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "06:30",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "06:30",
+                "16:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "free_access",
+        "environment": "outdoor"
+      }
+    },
+    {
+      "id": "hel_place_033",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.myhelsinki.fi/events/helsinki-christmas-market-2026/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A traditional Christmas market featuring seasonal decorations, Finnish handicrafts, festive food and a carousel. Offers opportunities to explore local Christmas traditions, purchase gifts and enjoy seasonal urban scenery.",
+      "additional_sources": [],
+      "name": "Helsinki Christmas Market 2026 — Tuomaan Markkinat",
+      "city": "Helsinki",
+      "address": "Senaatintori, 00170 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T20:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T19:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "seasonal_event; christmas; market",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": null,
+            "tue": null,
+            "wed": null,
+            "thu": null,
+            "fri": null,
+            "sat": null,
+            "sun": null
+          },
+          "exceptions": {
+            "2026-11-27": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-11-28": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-11-29": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-11-30": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-01": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-02": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-03": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-04": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-12-05": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-12-06": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-07": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-08": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-09": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-10": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-11": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-12-12": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-12-13": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-14": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-15": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-16": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-17": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-18": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-12-19": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-12-20": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-21": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-22": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "free_access",
+        "environment": "outdoor"
+      }
+    },
+    {
+      "id": "hel_place_034",
+      "price": {
+        "amount_minor": 0,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "free",
+        "includes_mandatory_fees": true
+      },
+      "source_url": "https://www.myhelsinki.fi/events/teurastamo-christmas-market/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "A Christmas market located in a repurposed industrial complex. Features local producers, independent designers, artisan products and seasonal food in a creative industrial setting.",
+      "additional_sources": [],
+      "name": "Teurastamo Christmas Market 2026",
+      "city": "Helsinki",
+      "address": "Työpajankatu 2, 00580 Helsinki",
+      "recommended_duration_minutes": 60,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "seasonal_event; christmas; market; food_culture",
+      "ticket_required": false,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": null,
+            "tue": null,
+            "wed": null,
+            "thu": null,
+            "fri": null,
+            "sat": null,
+            "sun": null
+          },
+          "exceptions": {
+            "2026-12-19": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-20": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "free_access",
+        "environment": "mixed"
+      }
+    },
+    {
+      "id": "hel_place_035",
+      "price": {
+        "amount_minor": 2400,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://korkeasaari.fi/en/visit-us/opening-hours-and-tickets/ticket-prices/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "An island zoo featuring animals from different climatic regions, including large cats, northern species and tropical wildlife. Focuses on biodiversity and conservation. Exploring the grounds involves substantial outdoor walking.",
+      "additional_sources": [],
+      "name": "Korkeasaari Zoo",
+      "city": "Helsinki",
+      "address": "Mischan ja Maschan aukio 1, 00570 Helsinki",
+      "recommended_duration_minutes": 180,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T16:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T16:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "zoo; wildlife; nature; family",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-19": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-20": [
+              [
+                "10:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-24": [
+              [
+                "10:00",
+                "14:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "mixed"
+      }
+    },
+    {
+      "id": "hel_place_036",
+      "price": {
+        "amount_minor": 1500,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://skywheel.fi/en/home/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "An observation wheel offering panoramic views of Helsinki's harbour, historical centre, cathedrals and Baltic Sea islands. Suitable for skyline photography and sightseeing with limited walking.",
+      "additional_sources": [],
+      "name": "SkyWheel Helsinki",
+      "city": "Helsinki",
+      "address": "Katajanokanlaituri 2, 00160 Helsinki",
+      "recommended_duration_minutes": 30,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "unknown",
+          "intervals": null
+        },
+        {
+          "date": "2026-12-20",
+          "status": "unknown",
+          "intervals": null
+        }
+      ],
+      "category": "observation_wheel; viewpoint; family",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "12:00",
+                "18:00"
+              ]
+            ],
+            "tue": [
+              [
+                "12:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "12:00",
+                "18:00"
+              ]
+            ],
+            "thu": [
+              [
+                "12:00",
+                "18:00"
+              ]
+            ],
+            "fri": [
+              [
+                "12:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-19": null,
+            "2026-12-20": null,
+            "2026-12-21": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-22": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-23": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-24": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "2026-12-25": [
+              [
+                "12:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-26": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "2026-12-27": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "2026-12-28": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-29": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-30": [
+              [
+                "11:00",
+                "19:00"
+              ]
+            ],
+            "2026-12-31": [
+              [
+                "11:00",
+                "23:00"
+              ]
+            ],
+            "2027-01-01": [
+              [
+                "12:00",
+                "19:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "mixed"
+      }
+    },
+    {
+      "id": "hel_place_037",
+      "price": {
+        "amount_minor": 750,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.stadion.fi/en/visit-stadium/visit-tower",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "An observation tower associated with the historic 1952 Summer Olympics. Offers panoramic views of Helsinki and provides a connection to Finnish sporting heritage and functionalist architecture.",
+      "additional_sources": [],
+      "name": "Olympic Stadium Tower",
+      "city": "Helsinki",
+      "address": "Paavo Nurmen tie 1, 00250 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T18:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "viewpoint; tower; architecture; sports",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "tue": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "wed": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "thu": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "fri": [
+              [
+                "08:00",
+                "21:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-23": [],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-27": [],
+            "2027-01-06": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "mixed"
+      }
+    },
+    {
+      "id": "hel_place_038",
+      "price": {
+        "amount_minor": 1500,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://www.tekniikanmuseo.fi/en/opening-hours-and-tickets/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Explores Finnish technological development, industrial history, engineering, energy and communications. Historical machinery and interactive exhibits illustrate the influence of technology on everyday life.",
+      "additional_sources": [],
+      "name": "Museum of Technology (Tekniikan museo)",
+      "city": "Helsinki",
+      "address": "Viikintie 1 D, 00560 Helsinki",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T18:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; science; technology; family",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [],
+            "tue": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "wed": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "thu": [
+              [
+                "11:00",
+                "20:00"
+              ]
+            ],
+            "fri": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ],
+            "sat": [
+              [
+                "11:00",
+                "18:00"
+              ]
+            ],
+            "sun": [
+              [
+                "11:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {
+            "2026-12-11": [],
+            "2026-12-21": [],
+            "2026-12-22": [],
+            "2026-12-23": [],
+            "2026-12-24": [],
+            "2026-12-25": [],
+            "2026-12-26": [],
+            "2026-12-27": [],
+            "2026-12-28": [],
+            "2026-12-29": [],
+            "2026-12-30": [],
+            "2026-12-31": [],
+            "2027-01-01": []
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_039",
+      "price": {
+        "amount_minor": 700,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://suomenlinnatours.com/en/activities-at-suomenlinna/ehrensvard-museum/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "The historical residence of Suomenlinna's fortress commandant. Eighteenth-century interiors, portraits, furniture and domestic objects illustrate the life of the Swedish military elite and the legacy of Augustin Ehrensvärd.",
+      "additional_sources": [],
+      "name": "Ehrensvärd Museum",
+      "city": "Helsinki",
+      "address": "Suomenlinna B 40, 00190 Helsinki",
+      "recommended_duration_minutes": 45,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T11:00:00+02:00",
+              "end_at": "2026-12-19T16:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T11:00:00+02:00",
+              "end_at": "2026-12-20T16:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; history; architecture",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": null,
+            "tue": null,
+            "wed": null,
+            "thu": null,
+            "fri": null,
+            "sat": null,
+            "sun": null
+          },
+          "exceptions": {
+            "2026-11-28": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "2026-11-29": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "2026-11-30": [],
+            "2026-12-01": [],
+            "2026-12-02": [],
+            "2026-12-03": [],
+            "2026-12-04": [],
+            "2026-12-05": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-06": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-07": [],
+            "2026-12-08": [],
+            "2026-12-09": [],
+            "2026-12-10": [],
+            "2026-12-11": [],
+            "2026-12-12": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-13": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-14": [],
+            "2026-12-15": [],
+            "2026-12-16": [],
+            "2026-12-17": [],
+            "2026-12-18": [],
+            "2026-12-19": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ],
+            "2026-12-20": [
+              [
+                "11:00",
+                "16:00"
+              ]
+            ]
+          }
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    },
+    {
+      "id": "hel_place_040",
+      "price": {
+        "amount_minor": 1700,
+        "currency": "EUR",
+        "price_unit": "adult_visit",
+        "price_kind": "listed",
+        "includes_mandatory_fees": null
+      },
+      "source_url": "https://tahto.com/en/visit-us/",
+      "checked_at": "2026-12-11T13:08:16+00:00",
+      "notes": "Explores Finnish sporting history, Olympic achievements and prominent athletes. Features historical sports equipment, photographs, memorabilia and multimedia exhibitions about national sporting culture.",
+      "additional_sources": [],
+      "name": "TAHTO Sports Museum",
+      "city": "Helsinki",
+      "address": "Paavo Nurmen tie 1, 00250 Helsinki",
+      "recommended_duration_minutes": 90,
+      "opening_hours": [
+        {
+          "date": "2026-12-19",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-19T10:00:00+02:00",
+              "end_at": "2026-12-19T17:00:00+02:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "status": "open",
+          "intervals": [
+            {
+              "start_at": "2026-12-20T10:00:00+02:00",
+              "end_at": "2026-12-20T17:00:00+02:00"
+            }
+          ]
+        }
+      ],
+      "category": "museum; sports; history; family",
+      "ticket_required": true,
+      "booking_required": false,
+      "availability_status": "unknown",
+      "original_fields": {
+        "opening_hours": {
+          "weekly": {
+            "mon": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "tue": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "wed": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "thu": [
+              [
+                "10:00",
+                "19:00"
+              ]
+            ],
+            "fri": [
+              [
+                "10:00",
+                "18:00"
+              ]
+            ],
+            "sat": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ],
+            "sun": [
+              [
+                "10:00",
+                "17:00"
+              ]
+            ]
+          },
+          "exceptions": {}
+        },
+        "visit_type": "ticketed_entry",
+        "environment": "indoor"
+      }
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "origin": "Test-only hand correction from TASK_13 audit, no model generation",
+  "snapshot_hash": "3e258f7ecb064987bb7f20c7ad21b14f2367a41126999517fb5d94b8124bf5f3",
+  "third_partial": {
+    "transport": {
+      "outbound_id": "hel_transport_002",
+      "return_id": "hel_transport_061"
+    },
+    "stay": {
+      "offer_id": "hel_stay_003",
+      "rooms": 1
+    },
+    "activities": {
+      "activities": [
+        {
+          "kind": "meal",
+          "offer_id": "hel_food_002",
+          "date": "2026-12-19",
+          "meal_type": "breakfast",
+          "booking_id": null
+        },
+        {
+          "kind": "visit",
+          "offer_id": "hel_place_001",
+          "date": "2026-12-19",
+          "meal_type": null,
+          "booking_id": null
+        },
+        {
+          "kind": "meal",
+          "offer_id": "hel_food_003",
+          "date": "2026-12-20",
+          "meal_type": "breakfast",
+          "booking_id": null
+        },
+        {
+          "kind": "visit",
+          "offer_id": "hel_place_001",
+          "date": "2026-12-20",
+          "meal_type": null,
+          "booking_id": null
+        }
+      ]
+    },
+    "itinerary": {
+      "events": [
+        {
+          "kind": "outbound",
+          "activity_index": null,
+          "start_at": null,
+          "duration_minutes": null,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-19T06:09:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "meal",
+          "activity_index": 0,
+          "start_at": "2026-12-19T09:00:00+02:00",
+          "duration_minutes": 45,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-19T09:45:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "visit",
+          "activity_index": 1,
+          "start_at": "2026-12-19T10:00:00+02:00",
+          "duration_minutes": 90,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-19T11:30:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "check_in",
+          "activity_index": null,
+          "start_at": "2026-12-19T14:00:00+02:00",
+          "duration_minutes": 10,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "rest",
+          "activity_index": null,
+          "start_at": "2026-12-19T23:00:00+02:00",
+          "duration_minutes": 360,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "check_out",
+          "activity_index": null,
+          "start_at": "2026-12-20T10:00:00+02:00",
+          "duration_minutes": 10,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "meal",
+          "activity_index": 2,
+          "start_at": "2026-12-20T10:15:00+02:00",
+          "duration_minutes": 45,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-20T11:00:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "visit",
+          "activity_index": 3,
+          "start_at": "2026-12-20T11:10:00+02:00",
+          "duration_minutes": 90,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-20T12:40:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "buffer",
+          "activity_index": null,
+          "start_at": "2026-12-20T12:03:00+02:00",
+          "duration_minutes": 17,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "return",
+          "activity_index": null,
+          "start_at": null,
+          "duration_minutes": null,
+          "mode": null,
+          "route_id": null
+        }
+      ]
+    }
+  },
+  "witness": {
+    "transport": {
+      "outbound_id": "hel_transport_002",
+      "return_id": "hel_transport_063"
+    },
+    "stay": {
+      "offer_id": "hel_stay_003",
+      "rooms": 1
+    },
+    "activities": {
+      "activities": [
+        {
+          "kind": "meal",
+          "offer_id": "hel_food_002",
+          "date": "2026-12-19",
+          "meal_type": "breakfast",
+          "booking_id": null
+        },
+        {
+          "kind": "visit",
+          "offer_id": "hel_place_001",
+          "date": "2026-12-19",
+          "meal_type": null,
+          "booking_id": null
+        },
+        {
+          "kind": "meal",
+          "offer_id": "hel_food_003",
+          "date": "2026-12-20",
+          "meal_type": "breakfast",
+          "booking_id": null
+        },
+        {
+          "kind": "visit",
+          "offer_id": "hel_place_001",
+          "date": "2026-12-20",
+          "meal_type": null,
+          "booking_id": null
+        }
+      ]
+    },
+    "itinerary": {
+      "events": [
+        {
+          "kind": "outbound",
+          "activity_index": null,
+          "start_at": null,
+          "duration_minutes": null,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-19T06:09:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "meal",
+          "activity_index": 0,
+          "start_at": "2026-12-19T09:00:00+02:00",
+          "duration_minutes": 45,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-19T09:45:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "visit",
+          "activity_index": 1,
+          "start_at": "2026-12-19T10:00:00+02:00",
+          "duration_minutes": 90,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-19T11:30:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "check_in",
+          "activity_index": null,
+          "start_at": "2026-12-19T14:00:00+02:00",
+          "duration_minutes": 10,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "rest",
+          "activity_index": null,
+          "start_at": "2026-12-19T23:00:00+02:00",
+          "duration_minutes": 360,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "check_out",
+          "activity_index": null,
+          "start_at": "2026-12-20T09:45:00+02:00",
+          "duration_minutes": 10,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-20T09:55:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "meal",
+          "activity_index": 2,
+          "start_at": "2026-12-20T10:00:00+02:00",
+          "duration_minutes": 45,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-20T10:45:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "visit",
+          "activity_index": 3,
+          "start_at": "2026-12-20T10:50:00+02:00",
+          "duration_minutes": 90,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "transfer",
+          "activity_index": null,
+          "start_at": "2026-12-20T12:20:00+02:00",
+          "duration_minutes": null,
+          "mode": "walk",
+          "route_id": null
+        },
+        {
+          "kind": "buffer",
+          "activity_index": null,
+          "start_at": "2026-12-20T12:25:00+02:00",
+          "duration_minutes": 35,
+          "mode": null,
+          "route_id": null
+        },
+        {
+          "kind": "return",
+          "activity_index": null,
+          "start_at": null,
+          "duration_minutes": null,
+          "mode": null,
+          "route_id": null
+        }
+      ]
+    }
+  },
+  "matrix_responses": [
+    {
+      "run_id": "helsinki_smoke_01-task13-03",
+      "seq": 55,
+      "at": "2026-12-11T22:45:12.988672+00:00",
+      "actor": "routing",
+      "kind": "valhalla_http_response",
+      "parent_id": null,
+      "action": "sources_to_targets",
+      "attempt": 1,
+      "request": {
+        "costing": "pedestrian",
+        "sources": [
+          {
+            "lat": 60.1707496,
+            "lon": 24.9415859
+          }
+        ],
+        "targets": [
+          {
+            "lat": 60.23888214,
+            "lon": 24.86817026
+          },
+          {
+            "lat": 60.20752095,
+            "lon": 25.07614045
+          },
+          {
+            "lat": 60.1663228,
+            "lon": 24.9494111
+          }
+        ],
+        "units": "kilometers",
+        "verbose": true
+      },
+      "http_status": 200,
+      "response_b64": "eyJzb3VyY2VzX3RvX3RhcmdldHMiOltbeyJmcm9tX2luZGV4IjowLCJ0b19pbmRleCI6MCwidGltZSI6Njc0NywiZGlzdGFuY2UiOjkuNTE4LCJjb3N0Ijo3NDAyLjIyM30seyJmcm9tX2luZGV4IjowLCJ0b19pbmRleCI6MSwidGltZSI6NzIzNywiZGlzdGFuY2UiOjExLjAyMywiY29zdCI6NjQ5MC45NH0seyJmcm9tX2luZGV4IjowLCJ0b19pbmRleCI6MiwidGltZSI6NjU1LCJkaXN0YW5jZSI6MC44OTgsImNvc3QiOjY2NS44ODJ9XV0sInNvdXJjZXMiOlt7ImxhdCI6NjAuMTcwNzQ5LCJsb24iOjI0Ljk0MTU4NX1dLCJ0YXJnZXRzIjpbeyJsYXQiOjYwLjIzODkxNiwibG9uIjoyNC44NjgwNjl9LHsibGF0Ijo2MC4yMDc1MTMsImxvbiI6MjUuMDc2MTR9LHsibGF0Ijo2MC4xNjYyOTYsImxvbiI6MjQuOTQ5NDgzfV0sInVuaXRzIjoia2lsb21ldGVycyIsImFsZ29yaXRobSI6InRpbWVkaXN0YW5jZW1hdHJpeCJ9",
+      "response_sha256": "2d36d135f903e154a48dc99a55dc127db0ff768a1ff4c32f86ad12aed11857ec",
+      "truncated": false
+    },
+    {
+      "run_id": "helsinki_smoke_01-task13-03",
+      "seq": 126,
+      "at": "2026-12-11T22:45:28.795953+00:00",
+      "actor": "routing",
+      "kind": "valhalla_http_response",
+      "parent_id": null,
+      "action": "sources_to_targets",
+      "attempt": 1,
+      "request": {
+        "costing": "pedestrian",
+        "sources": [
+          {
+            "lat": 60.1707496,
+            "lon": 24.9415859
+          },
+          {
+            "lat": 60.1663228,
+            "lon": 24.9494111
+          },
+          {
+            "lat": 60.1647222,
+            "lon": 24.9377863
+          },
+          {
+            "lat": 60.1685053,
+            "lon": 24.9476859
+          },
+          {
+            "lat": 60.1702588,
+            "lon": 24.9440485
+          }
+        ],
+        "targets": [
+          {
+            "lat": 60.1707496,
+            "lon": 24.9415859
+          },
+          {
+            "lat": 60.1663228,
+            "lon": 24.9494111
+          },
+          {
+            "lat": 60.1647222,
+            "lon": 24.9377863
+          },
+          {
+            "lat": 60.1685053,
+            "lon": 24.9476859
+          },
+          {
+            "lat": 60.1702588,
+            "lon": 24.9440485
+          }
+        ],
+        "units": "kilometers",
+        "verbose": true
+      },
+      "http_status": 200,
+      "response_b64": "eyJzb3VyY2VzX3RvX3RhcmdldHMiOltbeyJmcm9tX2luZGV4IjowLCJ0b19pbmRleCI6MCwidGltZSI6MCwiZGlzdGFuY2UiOjAuMCwiY29zdCI6MC4wfSx7ImZyb21faW5kZXgiOjAsInRvX2luZGV4IjoxLCJ0aW1lIjo2NTUsImRpc3RhbmNlIjowLjg5OCwiY29zdCI6NjY1Ljg4Mn0seyJmcm9tX2luZGV4IjowLCJ0b19pbmRleCI6MiwidGltZSI6NjQ3LCJkaXN0YW5jZSI6MC45LCJjb3N0Ijo3MDIuMjk0fSx7ImZyb21faW5kZXgiOjAsInRvX2luZGV4IjozLCJ0aW1lIjo0MTEsImRpc3RhbmNlIjowLjU3NiwiY29zdCI6NDMxLjk5NX0seyJmcm9tX2luZGV4IjowLCJ0b19pbmRleCI6NCwidGltZSI6MTQ2LCJkaXN0YW5jZSI6MC4xOTcsImNvc3QiOjE3Ni4wNTh9XSxbeyJmcm9tX2luZGV4IjoxLCJ0b19pbmRleCI6MCwidGltZSI6NjU1LCJkaXN0YW5jZSI6MC44OTgsImNvc3QiOjY2NS44ODJ9LHsiZnJvbV9pbmRleCI6MSwidG9faW5kZXgiOjEsInRpbWUiOjAsImRpc3RhbmNlIjowLjAsImNvc3QiOjAuMH0seyJmcm9tX2luZGV4IjoxLCJ0b19pbmRleCI6MiwidGltZSI6NjE1LCJkaXN0YW5jZSI6MC44MzYsImNvc3QiOjY0NS4xMTd9LHsiZnJvbV9pbmRleCI6MSwidG9faW5kZXgiOjMsInRpbWUiOjI3MSwiZGlzdGFuY2UiOjAuMzY1LCJjb3N0IjoyNzYuOTQ1fSx7ImZyb21faW5kZXgiOjEsInRvX2luZGV4Ijo0LCJ0aW1lIjo1MzIsImRpc3RhbmNlIjowLjczOSwiY29zdCI6NTc3LjY0N31dLFt7ImZyb21faW5kZXgiOjIsInRvX2luZGV4IjowLCJ0aW1lIjo2NDcsImRpc3RhbmNlIjowLjksImNvc3QiOjY3Mi4yOTR9LHsiZnJvbV9pbmRleCI6MiwidG9faW5kZXgiOjEsInRpbWUiOjYxNSwiZGlzdGFuY2UiOjAuODM2LCJjb3N0Ijo2MTUuMTE3fSx7ImZyb21faW5kZXgiOjIsInRvX2luZGV4IjoyLCJ0aW1lIjowLCJkaXN0YW5jZSI6MC4wLCJjb3N0IjowLjB9LHsiZnJvbV9pbmRleCI6MiwidG9faW5kZXgiOjMsInRpbWUiOjU2NCwiZGlzdGFuY2UiOjAuNzY3LCJjb3N0Ijo1NjkuNzF9LHsiZnJvbV9pbmRleCI6MiwidG9faW5kZXgiOjQsInRpbWUiOjYwOCwiZGlzdGFuY2UiOjAuODUzLCJjb3N0Ijo2NjMuMTE3fV0sW3siZnJvbV9pbmRleCI6MywidG9faW5kZXgiOjAsInRpbWUiOjQxMSwiZGlzdGFuY2UiOjAuNTc2LCJjb3N0Ijo0MzEuOTk1fSx7ImZyb21faW5kZXgiOjMsInRvX2luZGV4IjoxLCJ0aW1lIjoyNzEsImRpc3RhbmNlIjowLjM2NSwiY29zdCI6Mjc2Ljk0NX0seyJmcm9tX2luZGV4IjozLCJ0b19pbmRleCI6MiwidGltZSI6NTY0LCJkaXN0YW5jZSI6MC43NjcsImNvc3QiOjU5OS43MX0seyJmcm9tX2luZGV4IjozLCJ0b19pbmRleCI6MywidGltZSI6MCwiZGlzdGFuY2UiOjAuMCwiY29zdCI6MC4wfSx7ImZyb21faW5kZXgiOjMsInRvX2luZGV4Ijo0LCJ0aW1lIjoyOTYsImRpc3RhbmNlIjowLjQxOCwiY29zdCI6MzQxLjQ2NX1dLFt7ImZyb21faW5kZXgiOjQsInRvX2luZGV4IjowLCJ0aW1lIjoxNDYsImRpc3RhbmNlIjowLjE5NywiY29zdCI6MTQ2LjA1OH0seyJmcm9tX2luZGV4Ijo0LCJ0b19pbmRleCI6MSwidGltZSI6NTMyLCJkaXN0YW5jZSI6MC43MzksImNvc3QiOjU0Ny42NDd9LHsiZnJvbV9pbmRleCI6NCwidG9faW5kZXgiOjIsInRpbWUiOjYwOCwiZGlzdGFuY2UiOjAuODUzLCJjb3N0Ijo2NjMuMTE3fSx7ImZyb21faW5kZXgiOjQsInRvX2luZGV4IjozLCJ0aW1lIjoyOTYsImRpc3RhbmNlIjowLjQxOCwiY29zdCI6MzExLjQ2NX0seyJmcm9tX2luZGV4Ijo0LCJ0b19pbmRleCI6NCwidGltZSI6MCwiZGlzdGFuY2UiOjAuMCwiY29zdCI6MC4wfV1dLCJzb3VyY2VzIjpbeyJsYXQiOjYwLjE3MDc0OSwibG9uIjoyNC45NDE1ODV9LHsibGF0Ijo2MC4xNjYyOTYsImxvbiI6MjQuOTQ5NDgzfSx7ImxhdCI6NjAuMTY0NzIyLCJsb24iOjI0LjkzNzc4Nn0seyJsYXQiOjYwLjE2ODQ5OSwibG9uIjoyNC45NDc0ODF9LHsibGF0Ijo2MC4xNzAyNTgsImxvbiI6MjQuOTQ0MDQ4fV0sInRhcmdldHMiOlt7ImxhdCI6NjAuMTcwNzQ5LCJsb24iOjI0Ljk0MTU4NX0seyJsYXQiOjYwLjE2NjI5NiwibG9uIjoyNC45NDk0ODN9LHsibGF0Ijo2MC4xNjQ3MjIsImxvbiI6MjQuOTM3Nzg2fSx7ImxhdCI6NjAuMTY4NDk5LCJsb24iOjI0Ljk0NzQ4MX0seyJsYXQiOjYwLjE3MDI1OCwibG9uIjoyNC45NDQwNDh9XSwidW5pdHMiOiJraWxvbWV0ZXJzIiwiYWxnb3JpdGhtIjoidGltZWRpc3RhbmNlbWF0cml4In0=",
+      "response_sha256": "9559cadedc16e9a463faab4a99981e5d180e5e0e833a93c2103cf273fd4be984",
+      "truncated": false
+    }
+  ]
+}

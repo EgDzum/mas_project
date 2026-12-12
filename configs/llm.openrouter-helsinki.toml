@@ -1,0 +1,23 @@
+api_enabled = true
+provider = "openrouter"
+transport = "chat_completions"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+model = "openai/gpt-4.1"
+upstream_model = "openai/gpt-4.1-2025-04-14"
+diagnostic_wire_checks = true
+tokenizer = "o200k_base"
+context_window = 1047576
+max_completion_tokens = 32768
+timeout_seconds = 75
+max_attempts = 1
+
+[generation]
+temperature = 0.0
+
+[provider_routing]
+order = ["openai"]
+only = ["openai"]
+require_parameters = true
+allow_fallbacks = false
+

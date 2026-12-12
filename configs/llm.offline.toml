@@ -1,0 +1,17 @@
+api_enabled = false
+provider = "openrouter"
+transport = "chat_completions"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+model = "openai/gpt-4.1-mini"
+timeout_seconds = 120
+max_attempts = 3
+retry_backoff_seconds = 1
+
+[generation]
+temperature = 0.0
+
+[provider_routing]
+order = ["openrouter"]
+allow_fallbacks = false
+require_parameters = true

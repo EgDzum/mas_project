@@ -1,0 +1,138 @@
+{
+  "dataset_id": "helsinki_2026_12_19",
+  "schema_version": "0.3.0",
+  "importer_version": "1.0.0",
+  "pilot": {
+    "origin": "Tampere",
+    "destination": "Helsinki",
+    "departure_date": "2026-12-19",
+    "return_date": "2026-12-20",
+    "timezone": "Europe/Helsinki",
+    "currency": "EUR",
+    "adults": 2,
+    "rooms": 1,
+    "nights": 1
+  },
+  "source_sha256": {
+    "places_catalog.xlsx": "95ab4dfa5fc609f4f506d4671574aa14d66e1e743e35421e4b696202edfe5744",
+    "foods_catalog.xlsx": "93b5faa3899d09ad544b80a5b6e795922269ecd15327d3abf044896310043eb5",
+    "stays_catalog.xlsx": "aa406c149fd05df547abc19aab8971d5658cae2e9523940709ddff999e05189e",
+    "transport_catalog.xlsx": "b901b32bfe0b58a1c26f31dc9efc177a00981580155aff8ea3d51c182bf7e70b",
+    "locations_catalog.xlsx": "028658755c80d2847e77f2ecd26c5de7324b54508ce6380cd7f31f4d8ffe5777",
+    "fares_catalog.xlsx": "89cddd9febb5a0f2fd2ca99df404ccfdab00760f3b44d8b633bcb956ae67b6bd"
+  },
+  "catalog_sha256": {
+    "places.json": "3992591994f793bb6beeb0eea9534bfe1419649bf8811278e4899fec2a7301b8",
+    "food.json": "3a4b51a584992fcaaa460cd9ddecbc1a8571f2c0b379cbc4e58b09f43c88e94f",
+    "stays.json": "3738383fe393df2c4b5c7e5c06a2cf4c59fb451b688562f34d0aafe03740d42d",
+    "transport.json": "454973ea658463c4ea318f6e9aca61b7d9f00a88fd84c3dbcfedc3f454718b04",
+    "locations.json": "b6fcab49efba4b38397e6de776992c85b84e2466c05f41525b5d2e4f023447f4",
+    "fares.json": "4c63632181dd2b3d4f11cecfe091900dbdf6cf7b51caf796a4f23a4ee01d5068"
+  },
+  "record_counts": {
+    "places": 40,
+    "foods": 40,
+    "stays": 146,
+    "transport": 122,
+    "locations": 96,
+    "fares": 40
+  },
+  "total_records": 484,
+  "resolved_location_links": 470,
+  "routing": {
+    "valhalla_version": "3.9.3",
+    "tileset_last_modified": 1796991847,
+    "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+    "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+    "gtfs_url": "https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip",
+    "gtfs_imported_from": "2026-12-10",
+    "gtfs_imported_until": "2026-12-23"
+  },
+  "audit": {
+    "places": {
+      "missing": {
+        "visit_type": 1
+      },
+      "string_null": {},
+      "price_kinds": {
+        "listed": 24,
+        "free": 16
+      },
+      "pilot_schedule_days": {
+        "open": 73,
+        "closed": 5,
+        "unknown": 2
+      }
+    },
+    "foods": {
+      "missing": {
+        "service_notes": 8,
+        "price_basis": 13
+      },
+      "string_null": {},
+      "price_kinds": {
+        "estimated": 40
+      },
+      "pilot_schedule_days": {
+        "open": 71,
+        "closed": 1,
+        "unknown": 8
+      }
+    },
+    "stays": {
+      "missing": {
+        "rating": 1,
+        "review_count": 1
+      },
+      "string_null": {
+        "rating": 1,
+        "review_count": 1
+      },
+      "price_kinds": {
+        "listed": 146
+      },
+      "reported_room_counts": {
+        "1": 46,
+        "2": 6,
+        "5": 8,
+        "10": 65,
+        "3": 15,
+        "7": 2,
+        "6": 4
+      },
+      "booking_session_urls": 120,
+      "unconfirmed_inventory": 146,
+      "unknown_genius_eligibility": 146
+    },
+    "transport": {
+      "missing": {},
+      "string_null": {},
+      "price_kinds": {
+        "listed": 122
+      },
+      "overnight": 9,
+      "connection_labels": 13
+    },
+    "locations": {
+      "missing": {},
+      "string_null": {}
+    },
+    "fares": {
+      "missing": {
+        "valid_until": 40
+      },
+      "string_null": {},
+      "price_kinds": {
+        "listed": 40
+      }
+    }
+  },
+  "limitations": [
+    "Hotel room counts are unverified observations. Offers can share inventory; counts must not be added.",
+    "Booking.com Genius eligibility is unknown without source evidence. Booking URLs are stripped of query and fragment.",
+    "The Cozy Studio Near The City listing is not independently linked to Trumpettitie 6.",
+    "Intercity fares are search prices for one adult. Seat inventory, transfer-leg times and booking are unconfirmed.",
+    "Food prices are estimates. HSL products are searchable; no fare cap, purchase or itinerary optimization is modeled.",
+    "No Helsinki city transfers, reference plan, or evaluation profile are supplied."
+  ]
+}

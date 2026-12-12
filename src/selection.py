@@ -4,14 +4,28 @@ from statistics import mean
 import json
 import math
 from .checks import validate_trip
-from .schemas import parse_plan
+from .schemas import DynamicTransferEvent, parse_plan
+from .checks.dynamic_routes import resolve_routes
 
 FEATURES = {"culture", "food", "comfort", "pace", "economy", "quiet", "location"}
 
 
-def features(catalogs, request, raw, *, context=None):
+def conditional_issues(plan, report):
+    """Keep complete candidates with unresolved facts outside strict results."""
+    if (report["exit_code"] != 3 or not report["full_trip_feasibility_evaluated"]
+            or any(not item.get("start_at") or not item.get("end_at") for item in plan["items"])):
+        return []
+    issues = [issue for check in report["checks"] for issue in check["incomplete_data"]]
+    if any(issue["code"] in {"UNKNOWN_SEQUENCE", "UNKNOWN_ROUTE_TIME"} or
+           (issue["code"] == "ROUTE_UNCONFIRMED" and "unscheduled_ferry" in issue["message"]) for issue in issues):
+        return []
+    return issues
+
+
+def features(catalogs, request, raw, *, context=None, route_evidence=None):
     plan = parse_plan(raw) if isinstance(raw, dict) else raw
-    report = validate_trip(catalogs, request, plan, context=context)
+    report = validate_trip(catalogs, request, plan, context=context, route_evidence=route_evidence)
+    routes, _ = resolve_routes(catalogs, request, plan, route_evidence)
     by_id = {i.id: i for d in catalogs.values() for i in d.items}
     chosen = [by_id[e.reference_id] for e in plan.items if e.type in {"visit", "meal"} and e.reference_id in by_id]
     if plan.selected_stay.reference_id in by_id:
@@ -29,16 +43,20 @@ def features(catalogs, request, raw, *, context=None):
     modes = []
     for event in plan.items:
         item = by_id.get(event.reference_id)
-        if event.type == "transfer" and item:
+        if isinstance(event, DynamicTransferEvent) and (route := routes.get(event.id)) is not None:
+            walking += (route.walking_duration_seconds or 0) / 60
+            travel += route.duration_seconds / 60
+            modes.append(str(route.actual_mode))
+        elif event.type == "transfer" and item:
             walking += (item.duration_minutes or 0) if item.mode == "walk" else (item.walking_minutes or 0)
             travel += item.duration_minutes or 0
             modes.append(item.mode)
         elif event.type == "transport" and event.start_at and event.end_at:
             travel += (event.end_at-event.start_at).total_seconds()/60
     days = (request.end_date-request.start_date).days+1
-    cost = (report.cost or {}).get("total_kopecks")
+    cost = (report.cost or {}).get("total_kopecks" if request.currency == "RUB" else "total_minor")
     values["pace"] = max(0, 1-walking/(120*days))
-    values["economy"] = max(0, 1-cost/request.budget_kopecks) if cost is not None and request.budget_kopecks else 0.0
+    values["economy"] = max(0, 1-cost/request.budget_minor) if cost is not None and request.budget_minor else 0.0
     return {"utility": values, "cost": cost, "walking": walking, "travel": travel,
             "valid": report.exit_code == 0, "modes": tuple(modes), "report": report.to_dict()}
 
@@ -89,14 +107,18 @@ def public_weights(request, revealed):
     return {k: v/total for k, v in weights.items()}
 
 
-def select(catalogs, request, candidates, revealed=None, *, context=None):
+def select(catalogs, request, candidates, revealed=None, *, context=None, route_evidence=None, limit=5, validation_log=None):
     valid, rejected = [], []
-    for raw in candidates:
+    for index, raw in enumerate(candidates):
         try:
-            f = features(catalogs, request, raw, context=context)
+            f = features(catalogs, request, raw, context=context, route_evidence=route_evidence)
         except (ValueError, TypeError, KeyError) as exc:
             rejected.append({"reason": "schema", "message": str(exc), "plan": raw})
+            if validation_log is not None:
+                validation_log.append({"candidate_index": index, "input_error": str(exc)})
             continue
+        if validation_log is not None:
+            validation_log.append({"candidate_index": index, "report": f["report"]})
         if not f["valid"]:
             rejected.append({"reason": "invalid", "report": f["report"], "plan": raw})
         else:
@@ -109,4 +131,22 @@ def select(catalogs, request, candidates, revealed=None, *, context=None):
     for p, f in frontier:
         if all(distinct(p, f, q, g) for q, g in unique):
             unique.append((p, f))
-    return [p for p, _ in unique[:5]], rejected
+    return [p for p, _ in unique[:limit]], rejected
+
+
+def conditional_candidates(rejected, limit):
+    if limit <= 0:
+        return []
+    results, seen = [], set()
+    for candidate in rejected:
+        if "report" not in candidate:
+            continue
+        plan = candidate["plan"]
+        issues = conditional_issues(plan, candidate["report"])
+        if not issues or identity(plan) in seen:
+            continue
+        seen.add(identity(plan))
+        results.append({"plan": {**plan, "validation_status": "incomplete"}, "conditions": issues})
+        if len(results) >= limit:
+            break
+    return results

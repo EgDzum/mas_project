@@ -18,7 +18,7 @@ from .evaluator import Evaluator, verify_conflict, validate_profile
 from .llm import OpenAIClient, APIUnavailable
 from .evidence import valid_url
 from .runtime import Runtime, Limits, LimitExceeded
-from .selection import select
+from .selection import conditional_candidates, select
 from .simulator import UserSimulator
 from .tools import ToolRegistry
 
@@ -95,45 +95,115 @@ def validate_case(root, case, catalogs, request, *, context=None):
             raise ValueError("Changed conditions lack a valid final witness")
 
 
-def run_one(architecture, request, catalogs, client, runtime, profile, *, changes=None, context=None):
+def run_one(architecture, request, catalogs, client, runtime, profile, *, changes=None, context=None,
+            routing=None, route_evidence=None, alternative_limit=None, snapshot_policy=None, workflow_contract="legacy"):
     """Does not load private files. Test clients must be supplied explicitly."""
-    registry = ToolRegistry(catalogs, request, runtime, UserSimulator(profile), context=context)
+    from .profiles_v2 import AtomicSimulator, PrivateProfile
+    v2 = isinstance(profile, PrivateProfile)
+    if v2:
+        from .evaluator_v2 import EvaluatorV2, POLICY
+        if snapshot_policy != POLICY or not route_evidence or context or (changes and workflow_contract not in {"sequential_pool", "sequential_pool_v2"}):
+            raise ValueError("v2 requires one frozen Helsinki scenario and its route store")
+        profile.public.check(request)
+        profile.target.check(request)
+    selection = None
+    simulator = AtomicSimulator(profile) if v2 else UserSimulator(profile)
+    registry = ToolRegistry(catalogs, request, runtime, simulator, context=context,
+                            routing=routing, route_evidence=route_evidence, alternative_limit=alternative_limit,
+                            snapshot_policy=snapshot_policy, workflow_contract=workflow_contract)
     result = RunResult(runtime.run_id, architecture, request.id, digest(catalogs), mode=client.mode,
                        trace=str(runtime.path or ""))
-    rejected, submitted, versions = [], [], []
+    rejected, submitted, versions, validation_log = [], [], [], []
     try:
         for version, change in enumerate([None, *(changes or [])], 1):
             if change:
                 request = apply_change(registry, change)
+                if v2:
+                    profile.target.check(request)
+                    registry.public_profile.check(request)
+                    selection = None
+                    result.plans, result.snapshot_plans = [], []
                 registry.previous_result = result.to_dict()
                 runtime.event("runner", "condition_change", version=version, change=change)
             result.request_version = version
+            registry.request_version = version
             rejected, submitted = [], []
+            validation_start = len(validation_log)
             submission = PLANNERS[architecture]().run(client, registry)
             submitted = submission["plans"]
             runtime.event("runner", "submission", request_version=version, submission=submission)
-            plans, rejected = select(registry.catalogs, registry.request, submitted, registry.revealed, context=registry.context)
+            if v2:
+                selection = EvaluatorV2(catalogs, request, route_evidence).select(
+                    submitted, registry.public_profile, registry.alternative_limit)
+                rejected = selection["rejected"]
+                result.explanation, result.unresolved = submission["explanation"], submission["unresolved"]
+                result.status = submission["status"]
+                limited = result.status in {"budget_exhausted", "resource_limit", "error"}
+                if not limited or workflow_contract in {"sequential_pool", "sequential_pool_v2"}:
+                    result.snapshot_plans = selection["final"]
+                    result.plans = [submitted[i] for i in selection["selected"] if selection["checks"][i]["strict"]]
+                if not limited:
+                    if result.snapshot_plans:
+                        result.status = "strict_valid" if result.plans else "snapshot_feasible"
+                    elif submitted or result.status == "completed":
+                        result.status = "insufficient_evidence"
+                versions.append(dict(version=version, result=result.to_dict(), resources_cumulative=runtime.summary(),
+                                     workflow_state=submission.get("workflow_state")))
+                continue
+            plans, rejected = select(registry.catalogs, registry.request, submitted, registry.revealed,
+                                     context=registry.context, route_evidence=registry.route_evidence,
+                                     limit=registry.alternative_limit, validation_log=validation_log if route_evidence else None)
             result.plans = plans
+            result.conditional_plans = (conditional_candidates(rejected, registry.alternative_limit - len(plans))
+                                        if route_evidence and len(plans) < registry.alternative_limit else [])
             result.status = submission["status"]
             if submitted and not plans:
                 result.status = "insufficient_data"
             if not submitted and result.status == "completed":
                 result.status = "insufficient_data"
             result.explanation, result.unresolved = submission["explanation"], submission["unresolved"]
+            if snapshot_policy:
+                from .checks.snapshot_feasibility import assess_snapshot
+                current_validation = validation_log[validation_start:]
+                for entry in current_validation:
+                    if "report" in entry:
+                        raw = submitted[entry["candidate_index"]]
+                        entry["snapshot_feasibility"] = assess_snapshot(registry.catalogs, registry.request, raw, entry["report"], snapshot_policy)
+                result.snapshot_plans = [submitted[e["candidate_index"]] for e in current_validation
+                                         if e.get("snapshot_feasibility", {}).get("status") == "passed"][:registry.alternative_limit]
+                if result.snapshot_plans and not result.plans:
+                    result.status = "snapshot_feasible"
+            if route_evidence and result.status == "no_feasible_plan":
+                result.status = "insufficient_data"
+                result.explanation = "Strict feasibility has not been established from the available pilot evidence."
+                result.unresolved = [*result.unresolved, "The open pilot catalog cannot certify global infeasibility."]
+            if result.conditional_plans:
+                result.unresolved = list(dict.fromkeys([*result.unresolved, "Conditional candidates require the saved checks and confirmations."]))
             versions.append({"version": version, "result": result.to_dict(), "resources_cumulative": runtime.summary()})
+            if "workflow_state" in submission:
+                versions[-1]["workflow_state"] = submission["workflow_state"]
     except LimitExceeded as exc:
-        result.status, result.plans = "budget_exhausted", []
+        result.status, result.plans, result.conditional_plans, result.snapshot_plans = "budget_exhausted", [], [], []
         result.unresolved.append(str(exc))
     except Exception as exc:
         runtime.counts["errors"] += 1
         runtime.event("runner", "run_error", error_type=type(exc).__name__, message=str(exc) if client.mode == "test" else "See typed error; provider payload excluded")
-        result.status, result.plans = "error", []
+        result.status, result.plans, result.conditional_plans, result.snapshot_plans = "error", [], [], []
         result.unresolved.append(type(exc).__name__)
     result.resources = runtime.summary()
     result.resources["submitted_count"] = len(submitted)
     result.resources["submitted_valid_fraction"] = (len(submitted)-len(rejected))/len(submitted) if submitted else 0
     result.resources["candidate_valid_fraction"] = sum(c["valid"] for c in registry.candidates)/len(registry.candidates) if registry.candidates else None
-    return result, {"submitted_plans": submitted, "rejected": rejected, "versions": versions}, registry.request, registry.catalogs
+    result.resources["conditional_plan_count"] = len(result.conditional_plans)
+    details = {"submitted_plans": submitted, "rejected": rejected, "versions": versions}
+    if v2:
+        details.update(selection_v2=selection, revealed=registry.revealed)
+        result.resources["submitted_valid_fraction"] = (
+            sum(row["strict"] for row in selection["checks"])/len(submitted) if selection and submitted else 0)
+        result.resources["submitted_snapshot_valid_fraction"] = selection["valid_fraction"] if selection else 0
+    if route_evidence:
+        details["validation"] = validation_log
+    return result, details, registry.request, registry.catalogs
 
 
 def apply_change(registry, change):
@@ -160,7 +230,9 @@ def apply_change(registry, change):
             raise ValueError("Changed offer does not exist")
         if registry.context:
             registry.context = registry.context.changed(before_catalogs, registry.catalogs, change)
-        registry.rows = {k: [registry._row(i) for i in d.items] for k, d in registry.catalogs.items()}
+        from .schemas import PILOT_CATALOG_VERSION
+        registry.rows = {k: [registry._row(i, d.schema_version == PILOT_CATALOG_VERSION) for i in d.items]
+                         for k, d in registry.catalogs.items()}
     else:
         raise ValueError("Unknown condition change")
     registry.latest_change = dict(change)
@@ -208,6 +280,12 @@ def real_run(config, architecture, scenario_id, split="dev", allow_api=False, ru
     # Fail closed before creating a provider client or any experiment artifacts.
     if not allow_api or not config["llm"].get("api_enabled"):
         raise APIUnavailable("Real requests disabled: API key and explicit later authorization required")
+    if config.get("run_kind") == "helsinki_pilot":
+        if config["llm"].get("provider") == "ollama":
+            from .helsinki_runs import local_helsinki_run
+            return local_helsinki_run(config, architecture, scenario_id, split, run_id)
+        from .helsinki_runs import real_helsinki_run
+        return real_helsinki_run(config, architecture, scenario_id, split, run_id, allow_api=allow_api)
     root = ROOT / config.get("data_dir", "data/benchmark")
     ready = readiness(root)
     if not ready["ready"]:

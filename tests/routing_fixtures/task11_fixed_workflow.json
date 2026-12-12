@@ -1,0 +1,193 @@
+{
+  "scenario": "helsinki_smoke_01",
+  "snapshot_hash": "3e258f7ecb064987bb7f20c7ad21b14f2367a41126999517fb5d94b8124bf5f3",
+  "code_hash": "5dff5b026d33f84cf3b6be318be31112fe94bd955977b8a9a3756bfefdd062ba",
+  "responses": [
+    {
+      "seq": 4,
+      "stage": "clarification",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "No further preferences need to be asked. All required information for planning is available based on your interests (museums, architecture, city center, affordable cafes, walking), pace (normal), and constraints. I will proceed with evidence discovery for your Tampere–Helsinki–Tampere trip."
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "stage": "transport",
+      "output": [
+        {
+          "type": "function_call",
+          "name": "search_transport",
+          "arguments": "{\"filters_json\":\"{\\\"direction\\\":\\\"outbound\\\",\\\"service_date\\\":\\\"2026-12-19\\\"}\",\"offset\":0,\"limit\":3}",
+          "call_id": "call_PF2pd5UUwePljO6UruSnZPwj"
+        },
+        {
+          "type": "function_call",
+          "name": "search_transport",
+          "arguments": "{\"filters_json\":\"{\\\"direction\\\":\\\"return\\\",\\\"service_date\\\":\\\"2026-12-20\\\"}\",\"offset\":0,\"limit\":3}",
+          "call_id": "call_ll9B7NYKW9WPKxj7vFA687Vl"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "stage": "transport",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "There are multiple train options available for both outbound (Tampere → Helsinki, 2026-12-19) and return (Helsinki → Tampere, 2026-12-20) journeys. All depart and arrive at central stations, which is ideal for your city center and walking preferences. The earliest outbound trains arrive in Helsinki early in the morning, and the first return trains depart Helsinki early as well. All options are within the same day and compatible with your requirement for activities and meals on both dates. \n\nIf you need later departures or arrivals, I can search for more options. Let me know your preferred time window or if you want to see more departures."
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "stage": "transport",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "{\"status\":\"completed\",\"decision\":{\"outbound_id\":\"hel_transport_002\",\"return_id\":\"hel_transport_050\"},\"unresolved\":[]}"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "stage": "stay",
+      "output": [
+        {
+          "type": "function_call",
+          "name": "search_stays",
+          "arguments": "{\"filters_json\":\"{\\\"city\\\":\\\"Helsinki\\\",\\\"check_in_date\\\":\\\"2026-12-19\\\",\\\"check_out_date\\\":\\\"2026-12-20\\\",\\\"min_capacity\\\":2}\",\"offset\":0,\"limit\":3}",
+          "call_id": "call_Ck7QSctwaEdt4BXY4bN5rPRF"
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "stage": "stay",
+      "output": [
+        {
+          "type": "function_call",
+          "name": "get_item",
+          "arguments": "{\"id\":\"hel_stay_loc_001\"}",
+          "call_id": "call_dgvJoXvkEFwZMapBHufklUO8"
+        },
+        {
+          "type": "function_call",
+          "name": "get_item",
+          "arguments": "{\"id\":\"hel_stay_loc_002\"}",
+          "call_id": "call_IRAk9x7yXuSyG1nXCPXB70k8"
+        },
+        {
+          "type": "function_call",
+          "name": "get_item",
+          "arguments": "{\"id\":\"hel_stay_loc_003\"}",
+          "call_id": "call_mmLV3sUr3KGCqf0DMmZOBvdw"
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "stage": "stay",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "Three stay offers are available for two adults in Helsinki for the requested dates:\n- Cozy Studio Near The City (apartment, €62, check-in from 15:00)\n- Cozy Room Near Itäkeskus Metro (guesthouse, €48, check-in from 17:00, breakfast included)\n- Hotel F6 (hotel, €224, check-in from 14:00, breakfast included)\n\nLocation details for these offers are not currently available. All options fit the group size and budget. If you need more central or specific location information, further lookup or filtering may be required."
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "stage": "stay",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "{\"status\":\"completed\",\"decision\":{\"offer_id\":\"hel_stay_001\",\"rooms\":1},\"unresolved\":[]}"
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "stage": "activities",
+      "output": [
+        {
+          "type": "function_call",
+          "name": "search_places",
+          "arguments": "{\"filters_json\":\"{\\\"city\\\":\\\"Helsinki\\\",\\\"category\\\":\\\"museum\\\"}\",\"offset\":0,\"limit\":3}",
+          "call_id": "call_HXM0TuGEkxyrgj9uZlJpUui1"
+        },
+        {
+          "type": "function_call",
+          "name": "search_places",
+          "arguments": "{\"filters_json\":\"{\\\"city\\\":\\\"Helsinki\\\",\\\"category\\\":\\\"architecture\\\"}\",\"offset\":0,\"limit\":3}",
+          "call_id": "call_HPxIVBOUHbZV0wPOC1iDtD4W"
+        },
+        {
+          "type": "function_call",
+          "name": "search_food",
+          "arguments": "{\"filters_json\":\"{\\\"city\\\":\\\"Helsinki\\\"}\",\"offset\":0,\"limit\":3}",
+          "call_id": "call_yeo7P6HEH2t7dJJrDtMr8gYa"
+        }
+      ]
+    },
+    {
+      "seq": 79,
+      "stage": "activities",
+      "output": [
+        {
+          "type": "function_call",
+          "name": "search_places",
+          "arguments": "{\"filters_json\":\"{\\\"city\\\":\\\"Helsinki\\\",\\\"tag\\\":\\\"city center\\\"}\",\"offset\":0,\"limit\":3}",
+          "call_id": "call_stJRFhQnyY9YzL2Yyy0RmOyB"
+        },
+        {
+          "type": "function_call",
+          "name": "search_places",
+          "arguments": "{\"filters_json\":\"{\\\"city\\\":\\\"Helsinki\\\"}\",\"offset\":0,\"limit\":3}",
+          "call_id": "call_T7yyqfNy5Mbg1A7ygCLLs6st"
+        }
+      ]
+    },
+    {
+      "seq": 90,
+      "stage": "activities",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "I have found several central Helsinki museums with available hours on both December 19 and 20, 2026, that match your interests in art, architecture, and walking. I have also found affordable, walk-in cafés open on both dates, suitable for breakfast, lunch, or snacks. All options are within the city center and fit your preferences for cultural activities and meals on both days. \n\nWould you like a sample itinerary with specific visit and meal times, or do you want to review the museum and café options first?"
+        }
+      ]
+    },
+    {
+      "seq": 94,
+      "stage": "activities",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "{\"status\":\"completed\",\"decision\":{\"activities\":[{\"kind\":\"visit\",\"offer_id\":\"hel_place_001\",\"date\":\"2026-12-19\",\"meal_type\":null,\"booking_id\":null},{\"kind\":\"meal\",\"offer_id\":\"hel_food_003\",\"date\":\"2026-12-19\",\"meal_type\":\"snack\",\"booking_id\":null},{\"kind\":\"visit\",\"offer_id\":\"hel_place_002\",\"date\":\"2026-12-20\",\"meal_type\":null,\"booking_id\":null},{\"kind\":\"meal\",\"offer_id\":\"hel_food_002\",\"date\":\"2026-12-20\",\"meal_type\":\"breakfast\",\"booking_id\":null}]},\"unresolved\":[]}"
+        }
+      ]
+    },
+    {
+      "seq": 98,
+      "stage": "activities",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "{\"fix_0\":{\"kind\":\"visit\",\"offer_id\":\"hel_place_002\",\"date\":\"2026-12-19\",\"meal_type\":null,\"booking_id\":null},\"fix_1\":{\"kind\":\"meal\",\"offer_id\":\"hel_food_002\",\"date\":\"2026-12-19\",\"meal_type\":\"breakfast\",\"booking_id\":null}}"
+        }
+      ]
+    },
+    {
+      "seq": 102,
+      "stage": "activities",
+      "output": [
+        {
+          "role": "assistant",
+          "content": "{\"fix_0\":[{\"kind\":\"visit\",\"offer_id\":\"hel_place_003\",\"date\":\"2026-12-20\",\"meal_type\":null,\"booking_id\":null},{\"kind\":\"meal\",\"offer_id\":\"hel_food_001\",\"date\":\"2026-12-20\",\"meal_type\":\"snack\",\"booking_id\":null}]}"
+        }
+      ]
+    }
+  ]
+}

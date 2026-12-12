@@ -51,6 +51,8 @@ class RunResult:
     resources: dict = field(default_factory=dict)
     trace: str = ""
     mode: str = "test"
+    conditional_plans: list[dict] = field(default_factory=list)
+    snapshot_plans: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return jsonable(self)
@@ -68,12 +70,19 @@ RESULT_SCHEMA = {
 }
 
 
-def parse_submission(value: dict) -> dict:
+def result_schema(limit=5):
+    if limit == 5:
+        return RESULT_SCHEMA
+    return {**RESULT_SCHEMA, "properties": {**RESULT_SCHEMA["properties"], "plans_json": {
+        "type": "string", "description": f"JSON array of at most {limit} complete plans using the supplied plan_contract."}}}
+
+
+def parse_submission(value: dict, *, limit=5) -> dict:
     if set(value) != {"status", "plans_json", "explanation", "unresolved"}:
         raise ValueError("Submission has unexpected or missing fields")
     plans = json.loads(value["plans_json"])
-    if not isinstance(plans, list) or len(plans) > 5 or not all(isinstance(p, dict) for p in plans):
-        raise ValueError("Expected zero to five plan objects")
+    if not isinstance(plans, list) or len(plans) > limit or not all(isinstance(p, dict) for p in plans):
+        raise ValueError(f"Expected zero to {limit} plan objects")
     if value["status"] not in {"completed", "no_feasible_plan", "insufficient_data"}:
         raise ValueError("Invalid result status")
     if not isinstance(value["explanation"], str) or not isinstance(value["unresolved"], list) or not all(isinstance(x, str) for x in value["unresolved"]):

@@ -49,6 +49,8 @@ CSV/JSON, SVG и возобновление. **Это не измерение к
 
 ## Компоненты
 
+Пилот локальной маршрутизации для Хельсинки описан в [инструкции Valhalla](infrastructure/valhalla/README.md) и [документации Python-модуля](docs/routing_python.md).
+
 | Файлы | Назначение |
 | --- | --- |
 | `src/schemas.py`, `src/catalog.py` | Модели и загрузка |
@@ -78,3 +80,7 @@ CSV/JSON, SVG и возобновление. **Это не измерение к
 Подробнее: [среда](docs/synthetic_benchmark.md),
 [протокол](docs/experiment_protocol.md), [OpenRouter](docs/openrouter.md),
 [происхождение](docs/data_audit.md).
+
+## Датасет Хельсинки
+
+Команды импорта Excel, выбор датасета и результаты аудита описаны в [документации пилота Хельсинки](docs/helsinki_dataset.md).

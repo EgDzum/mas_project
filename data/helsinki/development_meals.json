@@ -1,0 +1,41 @@
+{
+  "helsinki_meals_dev_01": {
+    "schema_version": "0.2.0",
+    "id": "helsinki_meals_dev_01",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 60000,
+    "preferences": {
+      "pace": "normal",
+      "interests": [
+        "museums",
+        "architecture",
+        "city center",
+        "affordable cafes",
+        "walking"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 20,
+      "min_rest_minutes_per_night": 360,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ]
+    },
+    "notes": "Development only. Choose an early arrival and a late return so both dates allow breakfast, lunch and dinner in Helsinki. Plan all six meals explicitly, allowing dinner from 17:00 before the return train. Include a cultural visit on each day."
+  }
+}

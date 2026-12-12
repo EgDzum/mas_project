@@ -1,0 +1,802 @@
+[
+  {
+    "id": "hsl_ab_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "AB",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1060,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_ab_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "AB",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1590,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_ab_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "AB",
+    "passenger_type": "adult",
+    "validity_minutes": 80,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 330,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_ab_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "AB",
+    "passenger_type": "adult",
+    "validity_minutes": 80,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 350,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abc_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "ABC",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1280,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abc_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "ABC",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1920,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abc_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "ABC",
+    "passenger_type": "adult",
+    "validity_minutes": 90,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 450,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abc_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "ABC",
+    "passenger_type": "adult",
+    "validity_minutes": 90,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 480,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abcd_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "ABCD",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1380,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abcd_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "ABCD",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 2070,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abcd_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "ABCD",
+    "passenger_type": "adult",
+    "validity_minutes": 110,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 500,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abcd_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "ABCD",
+    "passenger_type": "adult",
+    "validity_minutes": 110,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 530,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abcde_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "ABCDE",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1720,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abcde_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "ABCDE",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 2580,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abcde_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "ABCDE",
+    "passenger_type": "adult",
+    "validity_minutes": 110,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 610,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_abcde_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "ABCDE",
+    "passenger_type": "adult",
+    "validity_minutes": 110,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 650,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bc_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "BC",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1060,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bc_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "BC",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1590,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bc_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "BC",
+    "passenger_type": "adult",
+    "validity_minutes": 80,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 330,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bc_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "BC",
+    "passenger_type": "adult",
+    "validity_minutes": 80,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 350,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bcd_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "BCD",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1280,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bcd_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "BCD",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1920,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bcd_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "BCD",
+    "passenger_type": "adult",
+    "validity_minutes": 100,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 450,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bcd_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "BCD",
+    "passenger_type": "adult",
+    "validity_minutes": 100,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 480,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bcde_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "BCDE",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1380,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bcde_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "BCDE",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 2070,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bcde_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "BCDE",
+    "passenger_type": "adult",
+    "validity_minutes": 100,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 500,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_bcde_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "BCDE",
+    "passenger_type": "adult",
+    "validity_minutes": 100,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 530,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_cd_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "CD",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1060,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_cd_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "CD",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1590,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_cd_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "CD",
+    "passenger_type": "adult",
+    "validity_minutes": 90,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 330,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_cd_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "CD",
+    "passenger_type": "adult",
+    "validity_minutes": 90,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 350,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_cde_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "CDE",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1280,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_cde_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "CDE",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1920,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_cde_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "CDE",
+    "passenger_type": "adult",
+    "validity_minutes": 90,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 450,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_cde_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "CDE",
+    "passenger_type": "adult",
+    "validity_minutes": 90,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 480,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_de_day_1",
+    "operator": "HSL",
+    "ticket_type": "day_1",
+    "zones": "DE",
+    "passenger_type": "adult",
+    "validity_minutes": 1440,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "24-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1060,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_de_day_2",
+    "operator": "HSL",
+    "ticket_type": "day_2",
+    "zones": "DE",
+    "passenger_type": "adult",
+    "validity_minutes": 2880,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "48-hour ticket in HSL app; unlimited journeys in purchased zones.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/day-tickets/prices-of-day-tickets-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 1590,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_de_single",
+    "operator": "HSL",
+    "ticket_type": "single",
+    "zones": "DE",
+    "passenger_type": "adult",
+    "validity_minutes": 80,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "HSL app fare; transfers allowed while valid. Ticket must be valid at boarding.",
+    "source_url": "https://www.hsl.fi/en/tickets-and-fares/single-tickets/single-ticket-prices-in-the-hsl-area",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 330,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  },
+  {
+    "id": "hsl_de_single_contactless",
+    "operator": "HSL",
+    "ticket_type": "single_contactless",
+    "zones": "DE",
+    "passenger_type": "adult",
+    "validity_minutes": 80,
+    "valid_from": "2026-06-02",
+    "valid_until": null,
+    "additional_info": "Adult contactless fare; same payment method required for 24-hour fare cap. Not accepted on U-line buses.",
+    "source_url": "https://www.hsl.fi/en/support-and-instructions/instructions-for-contactless-payment",
+    "checked_at": "2026-12-11",
+    "price": {
+      "amount_minor": 350,
+      "currency": "EUR",
+      "price_unit": "adult_ticket",
+      "price_kind": "listed",
+      "includes_mandatory_fees": null
+    }
+  }
+]

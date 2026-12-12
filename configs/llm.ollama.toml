@@ -1,0 +1,13 @@
+provider = "ollama"
+transport = "native_chat"
+api_enabled = true
+base_url = "http://127.0.0.1:11434"
+model = "qwen2.5:7b"
+num_ctx = 8192
+timeout_seconds = 450
+keep_alive = "5m"
+
+[generation]
+temperature = 0.0
+seed = 42
+num_thread = 8

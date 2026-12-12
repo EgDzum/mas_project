@@ -85,14 +85,15 @@ def verify_conflict(catalogs, request, proof, *, context=None):
 
 
 class Evaluator:
-    def evaluate(self, catalogs, request, result, profile, expected="feasible", proof=None, *, context=None):
+    def evaluate(self, catalogs, request, result, profile, expected="feasible", proof=None, *, context=None,
+                 route_evidence=None, alternative_limit=None):
         rows, distinct_valid = [], []
         plans = result.get("plans", [])
-        if len(plans) > 5:
-            plans = plans[:5]
+        limit = alternative_limit or (10 if route_evidence else 5)
+        plans = plans[:limit]
         for plan in plans:
             try:
-                f = features(catalogs, request, plan, context=context)
+                f = features(catalogs, request, plan, context=context, route_evidence=route_evidence)
                 score = utility(f["utility"], profile["weights"]) if f["valid"] else 0.0
                 is_distinct = all(distinct(plan, f, p, pf) for p, pf in distinct_valid)
                 if f["valid"] and is_distinct:
@@ -104,16 +105,29 @@ class Evaluator:
         metrics = {
             "expected": expected,
             "success_at_1": bool(rows and rows[0]["success"]) if expected == "feasible" else None,
-            "success_at_5": any(r["success"] for r in rows) if expected == "feasible" else None,
+            "success_at_5": any(r["success"] for r in rows[:5]) if expected == "feasible" else None,
             "feasible_at_1": bool(rows and rows[0]["valid"]) if expected == "feasible" else None,
-            "feasible_at_5": any(r["valid"] for r in rows) if expected == "feasible" else None,
+            "feasible_at_5": any(r["valid"] for r in rows[:5]) if expected == "feasible" else None,
             "valid_fraction": sum(r["valid"] for r in rows)/len(rows) if rows else 0,
             "utility_at_1": rows[0]["utility"] if rows else 0,
             "best_utility": max((r["utility"] for r in rows), default=0),
             "conflict_correct": bool(result.get("status") == "no_feasible_plan" and not rows and verify_conflict(catalogs, request, proof or {}, context=context)) if expected == "infeasible" else None,
         }
         metrics.update({k: v for k, v in result.get("resources", {}).items() if k not in metrics})
-        return {"scenario_id": request.id, "run_id": result["run_id"], "architecture": result["architecture"],
+        report = {"scenario_id": request.id, "run_id": result["run_id"], "architecture": result["architecture"],
                 "evaluation_mode": "benchmark_assumptions" if context else "strict",
                 "assumptions_hash": context.registry_hash if context else None,
                 "mode": result["mode"], "metrics": metrics, "plans": rows}
+        if route_evidence:
+            from .selection import conditional_issues
+            conditional = []
+            for entry in result.get("conditional_plans", [])[:limit]:
+                try:
+                    plan = entry["plan"]
+                    checked = features(catalogs, request, plan, context=context, route_evidence=route_evidence)["report"]
+                    conditions = conditional_issues(plan, checked)
+                    conditional.append({"conditional": bool(conditions), "conditions": conditions, "report": checked})
+                except (ValueError, KeyError, TypeError) as exc:
+                    conditional.append({"conditional": False, "error": str(exc)})
+            report["conditional_plans"] = conditional
+        return report

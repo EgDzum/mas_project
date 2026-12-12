@@ -1,0 +1,20 @@
+run_kind = "helsinki_pilot"
+dataset_config = "configs/helsinki.toml"
+llm_config = "configs/llm.offline.toml"
+graph_manifest = "infrastructure/valhalla/.local/manifest.json"
+routing_access = "data/helsinki/routing_access.json"
+cases = "data/helsinki/smoke_cases.json"
+runs_dir = "runs/helsinki-pilot"
+pricing = "configs/pricing.json"
+alternative_limit = 10
+
+[limits]
+llm_attempts = 48
+input_tokens = 250000
+output_tokens = 60000
+tools = 120
+questions = 3
+seconds = 600
+max_output_tokens = 8000
+valhalla_http_attempts = 120
+cost_usd = 0.50

@@ -1,12 +1,40 @@
 """Atomic local tools; no route generator, repair solver or private evaluator."""
 from __future__ import annotations
 import json
+import re
 import time
 
 from .contracts import jsonable, digest
 from .checks import calculate_cost, validate_trip
-from .schemas import parse_plan
+from .schemas import PILOT_CATALOG_VERSION, parse_plan
 from .runtime import LimitExceeded
+from .search_cards import category_tags, search_card
+from .routing.exceptions import RoutingError
+from .routing.tools import SCHEMAS as ROUTING_SCHEMAS, routing_tool
+from .selection import conditional_issues
+from .checks.snapshot_feasibility import assess_snapshot
+
+
+PILOT_SEARCH_FIELDS = {
+    "transport": ("direction", "service_date", "mode", "id"),
+    "stays": ("city", "check_in_date", "check_out_date", "room_type", "room_capacity_adults", "id"),
+    "places": ("city", "category", "booking_required", "ticket_required", "id"),
+    "food": ("city", "id"),
+    "transfers": (),
+}
+DEPARTURE_TIME_FILTERS = ("departure_time_from", "departure_time_to")
+PILOT_SEARCH_HELP = {
+    "transport": ('Search each direction separately with limit 2 or 3. Use departure_time_from and departure_time_to '
+                  'as inclusive local HH:MM bounds to find suitable departures before paging. '
+                  'Example: {"direction":"return","departure_time_from":"15:00"}. '
+                  "Mode values are train and bus. Seat class, seat inventory, refundability and baggage inclusion are unknown."),
+    "stays": ("Use offer_id in selected_stay and location_id for routes. "
+              "Use min_capacity for at least that many adults per room. Room inventory is unverified."),
+    "places": ('Use category for the exact full saved value, for example "museum; art; painting". '
+               'Use tag for one component, for example "museum".'),
+    "food": "Price basis is a free-text quote note and can be missing. Reservation requirements are unknown in the source.",
+    "transfers": "Use get_route for city transfers in this snapshot.",
+}
 
 
 def function(name, description, properties, required):
@@ -15,18 +43,58 @@ def function(name, description, properties, required):
 
 
 class ToolRegistry:
-    def __init__(self, catalogs, request, runtime, simulator=None, *, context=None):
+    @property
+    def public_profile(self):
+        from .profiles_v2 import AtomicSimulator
+        return self.simulator.public if isinstance(self.simulator, AtomicSimulator) else None
+
+    def __init__(self, catalogs, request, runtime, simulator=None, *, context=None, routing=None, route_evidence=None,
+                 alternative_limit=None, snapshot_policy=None, workflow_contract="legacy"):
+        if workflow_contract not in {"legacy", "typed_decisions", "joint_decision", "sequential_temporal", "sequential_pool", "sequential_pool_v2"}:
+            raise ValueError("Unknown Fixed Workflow contract")
+        if workflow_contract != "legacy" and route_evidence is None:
+            raise ValueError("Typed workflow decisions require city routing evidence")
+        self.workflow_contract = workflow_contract
+        self._pages = {}
+        self.request_version = 1
         self.context = context
+        self.snapshot_policy = snapshot_policy
+        self.routing, self.route_evidence = routing, route_evidence
+        if routing is not None and (route_evidence is None or routing.store.path.resolve() != route_evidence.store.path.resolve()
+                                    or route_evidence.manifest["dataset_id"] != request.snapshot_id):
+            raise ValueError("Routing service and evidence must use the same store and scenario snapshot")
         self.catalogs, self.request, self.runtime, self.simulator = catalogs, request, runtime, simulator
         self.candidates = []
         self.verification_receipts = set()
+        self.conditional_receipts = set()
+        self.alternative_limit = alternative_limit if alternative_limit is not None else (10 if route_evidence else 5)
+        if type(self.alternative_limit) is not int or not 1 <= self.alternative_limit <= 10:
+            raise ValueError("alternative_limit must be an integer from 1 to 10")
         self.revealed = {}
-        self.rows = {kind: [self._row(item) for item in doc.items] for kind, doc in catalogs.items()}
+        self.rows = {kind: [self._row(item, doc.schema_version == PILOT_CATALOG_VERSION) for item in doc.items]
+                     for kind, doc in catalogs.items()}
+        self.pilot_filters = {}
+        if catalogs["transport"].schema_version == PILOT_CATALOG_VERSION:
+            self.pilot_filters = {
+                kind: {key: {type(row[key]) for row in self.rows.get(kind, ()) if row.get(key) is not None}
+                       for key in fields if any(row.get(key) is not None for row in self.rows.get(kind, ()))}
+                for kind, fields in PILOT_SEARCH_FIELDS.items()
+            }
+            if any(row.get("departure_at") is not None for row in self.rows["transport"]):
+                self.pilot_filters["transport"].update({key: {str} for key in DEPARTURE_TIME_FILTERS})
+            if "room_capacity_adults" in self.pilot_filters["stays"]:
+                self.pilot_filters["stays"]["min_capacity"] = {int}
+            if "category" in self.pilot_filters["places"]:
+                self.pilot_filters["places"]["tag"] = {str}
 
     @staticmethod
-    def _row(item):
+    def _row(item, minor_units=False):
         row = jsonable(item)
         row.update(row.pop("source"))
+        if minor_units:
+            for key in ("price", "luggage_price"):
+                if row.get(key) is not None:
+                    row[key]["amount_minor"] = row[key].pop("amount_kopecks")
         return row
 
     @property
@@ -47,21 +115,38 @@ class ToolRegistry:
             "transfers": ("Allowed filters: from_id, to_id, mode, applicable_date, availability_status, id. "
                           "Use exact catalog IDs for endpoints."),
         }
+        for kind, filters in self.pilot_filters.items():
+            fields = ", ".join(filters) or "none"
+            search_help[kind] = f"Supported filters: {fields}. {PILOT_SEARCH_HELP[kind]}"
         for kind in ("transport", "stays", "places", "food", "transfers"):
+            if not self.rows.get(kind):
+                continue
+            guidance = f" Model page size is capped at {self.runtime.limits.search_page_size}. Use next_offset to continue."
             definitions.append(function(f"search_{kind}",
-                "Filter saved facts by exact field values. " + search_help[kind] +
+                "Search saved facts; ordinary filters match exact values. " + search_help[kind] + guidance +
                 " Start with {} or one documented filter when unsure; never invent fields or translate saved values.",
-                {"filters_json": {"type": "string", "description": search_help[kind]},
+                {"filters_json": {"type": "string", "description": "JSON object of optional exact filters. Use {} to browse."},
                  "offset": {"type": "integer", "minimum": 0}, "limit": {"type": "integer", "minimum": 1, "maximum": 20}}, ["filters_json", "offset", "limit"]))
         definitions += [
-            function("get_item", "Get one uniquely identified saved object.", {"id": {"type": "string"}}, ["id"]),
-            function("get_reviews", "Get only saved review sources and supported attributes.", {"id": {"type": "string"}}, ["id"]),
+            function("get_item", "Get one uniquely identified catalog object. For lodging pass the offer_id "
+                     "from search_stays as id. The location_id identifies a physical point for route tools.",
+                     {"id": {"type": "string"}}, ["id"]),
             function("calculate_cost", "Compute the proposed plan cost; does not build or repair it.", {"plan_json": {"type": "string"}}, ["plan_json"]),
             function("validate_plan", "Check the proposed complete plan against public hard constraints and evidence.", {"plan_json": {"type": "string"}}, ["plan_json"]),
             function("ask_user", "Ask ONE preference topic; global maximum three distinct topics. Never repeat a topic: unknown is a final answer. Hard constraints cannot be changed.",
                      {"topic": {"type": "string", "enum": ["interests", "pace", "comfort", "economy", "quiet", "location"]}, "text": {"type": "string"},
                       "options": {"type": "array", "items": {"type": "string"}}}, ["topic", "text", "options"]),
         ]
+        if self.public_profile is not None:
+            from .profiles_v2 import QUESTIONS
+            definitions[-1] = function("ask_user", "Choose one canonical preference question. " + " ".join(
+                f"{key}: {value[0]}" for key, value in QUESTIONS.items()),
+                {"topic": {"type": "string", "enum": [key.value for key in QUESTIONS]}}, ["topic"])
+        if any(row.get("reviews") for rows in self.rows.values() for row in rows):
+            definitions.append(function("get_reviews", "Get saved reviews for an offer.", {"id": {"type": "string"}}, ["id"]))
+        if self.routing is not None:
+            definitions.extend({"type": "function", "name": name, "description": description, "strict": True,
+                                "parameters": schema} for name, (schema, description) in ROUTING_SCHEMAS.items())
         return definitions
 
     def verification_key(self, plan):
@@ -86,50 +171,156 @@ class ToolRegistry:
             if expected is list and not all(isinstance(v, str) for v in value):
                 raise ValueError("Options must be strings")
 
-    def execute(self, name, arguments, actor="planner"):
+    def execute(self, name, arguments, actor="planner", *, parent_id=None, model_page=False):
+        if name == "ask_user" and self.public_profile is not None and parent_id is None:
+            self.runtime.question_attempt()
         self.runtime.consume("tools")
-        parent = self.runtime.event(actor, "tool_call", name=name, arguments=arguments)
+        logged = arguments
+        try:
+            json.dumps(arguments, allow_nan=False)
+        except (ValueError, TypeError, RecursionError):
+            logged = {"invalid_json_arguments": True}
+        parent = self.runtime.event(actor, "tool_call", name=name, arguments=logged, parent_id=parent_id)
         start = time.monotonic()
         try:
-            self._validate(name, arguments)
-            value = self._execute(name, arguments, actor)
+            if self.routing is not None and name in ROUTING_SCHEMAS:
+                self.runtime.routing_tool_call(name)
+                value = routing_tool(name, arguments, self.routing, self.route_evidence, self.runtime, self.request)
+                self.runtime.check()
+            else:
+                self._validate(name, arguments)
+                self.runtime.event(actor, "tool_execution", parent_id=parent, name=name)
+                cache = self.workflow_contract in {"sequential_pool", "sequential_pool_v2"} and name.startswith("search_")
+                key = digest([self.request_version, name, arguments, model_page]) if cache else None
+                if key in self._pages:
+                    value = self._pages[key]
+                    self.runtime.counts["page_hits"] = self.runtime.counts.get("page_hits", 0) + 1
+                else:
+                    value = self._execute(name, arguments, actor, model_page=model_page)
+                    if cache and "items" in value:
+                        self._pages[key] = value
         except LimitExceeded:
+            self.runtime.event(actor, "tool_limit", parent_id=parent, name=name)
             raise
+        except RoutingError as exc:
+            self.runtime.counts["errors"] += 1
+            value = {"error": exc.code, "message": str(exc)}
+            for key in ("http_status", "error_code"):
+                if getattr(exc, key, None) is not None:
+                    value[key] = getattr(exc, key)
         except (ValueError, TypeError, KeyError) as exc:
             self.runtime.counts["errors"] += 1
             value = {"error": type(exc).__name__, "message": str(exc)}
         self.runtime.event(actor, "tool_result", parent_id=parent, name=name, result=value, duration=time.monotonic()-start)
         return value
 
-    def _execute(self, name, args, actor="planner"):
+    def search_view(self, name, page):
+        kind = name.removeprefix("search_")
+        return {**page, "items": [
+            search_card(kind, row, self.request, pilot=kind in self.pilot_filters,
+                        walk_in=self.snapshot_policy == "helsinki_snapshot_v1") for row in page["items"]
+        ]}
+
+    def _execute(self, name, args, actor="planner", *, model_page=False):
         if name.startswith("search_"):
             kind = name.removeprefix("search_")
             filters = json.loads(args["filters_json"])
             if not isinstance(filters, dict):
                 raise ValueError("filters_json must be an object")
+            normalized = dict(sorted(filters.items()))
+            rows = self.rows[kind]
+            interval = {}
+            if kind in self.pilot_filters:
+                supported = self.pilot_filters[kind]
+                unsupported = {key: filters[key] for key in sorted(filters.keys() - supported.keys())}
+                if unsupported:
+                    self.runtime.counts["errors"] += 1
+                    return {"error": "unsupported_snapshot_filters", "unsupported_filters": unsupported,
+                            "supported_filters": list(supported), "snapshot_id": self.request.snapshot_id,
+                            "message": "This snapshot cannot verify the rejected filters. If a filter came from a "
+                                       "hard user requirement, report it as unverified. Otherwise retry without that filter."}
+                for key, value in filters.items():
+                    if type(value) not in supported[key]:
+                        raise ValueError(f"Invalid filter value type for {key}")
+                if kind == "transport":
+                    interval = {key: filters.pop(key) for key in DEPARTURE_TIME_FILTERS if key in filters}
+                if "min_capacity" in filters:
+                    minimum = filters.pop("min_capacity")
+                    if minimum < 1:
+                        raise ValueError("min_capacity must be positive")
+                    rows = [row for row in rows if (row.get("room_capacity_adults") or 0) >= minimum]
+                if "tag" in filters:
+                    tag = filters.pop("tag").strip().casefold()
+                    if not tag:
+                        raise ValueError("tag must not be empty")
+                    normalized["tag"] = tag
+                    rows = [row for row in rows if tag in {value.casefold() for value in category_tags(row.get("category"))}]
+            if interval:
+                for key, value in interval.items():
+                    if re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", value) is None:
+                        raise ValueError(f"{key} must be a local time in HH:MM format")
+                earliest = interval.get("departure_time_from", "00:00")
+                latest = interval.get("departure_time_to", "23:59")
+                if latest < earliest:
+                    raise ValueError("Departure time bounds must be ordered within one local day")
+                rows = [row for row in rows if row.get("departure_at") and earliest <= row["departure_at"][11:16] <= latest]
             fields = set().union(*(set(r) for r in self.rows[kind])) if self.rows[kind] else set()
             unknown = sorted(set(filters) - fields)
             if unknown:
                 raise ValueError(f"Unknown filter fields {unknown}; allowed fields: {sorted(fields)}")
-            matches = sorted((r for r in self.rows[kind] if all(r.get(k) == v for k, v in filters.items())), key=lambda r: r["id"])
-            return {"total": len(matches), "items": matches[args["offset"]:args["offset"]+args["limit"]]}
+            matches = sorted((r for r in rows if all(r.get(k) == v for k, v in filters.items())), key=lambda r: r["id"])
+            offset, limit = args["offset"], args["limit"]
+            if model_page:
+                limit = min(limit, self.runtime.limits.search_page_size)
+            items = matches[offset:offset+limit]
+            query_id = digest({"catalog": self.catalogs[kind], "filters": normalized, "offset": offset, "limit": limit})
+            result = {"total": len(matches), "offset": offset, "next_offset": offset + limit if offset + limit < len(matches) else None,
+                      "filters": normalized, "query_id": query_id, "items": items}
+            if not items:
+                result["diagnostic"] = ("Offset is beyond the last result." if matches else
+                                        "No exact matches. Review optional filters and keep hard requirements unverified.")
+                if not matches and kind == "places" and kind in self.pilot_filters and {"category", "tag"} & normalized.keys():
+                    result["filter_guidance"] = {
+                        "category": "Use the full category value as saved.",
+                        "tag": "Use one saved component, such as museum. Search by city alone to see saved categories and tags.",
+                    }
+            return result
         if name in {"get_item", "get_reviews"}:
             matches = [r for rows in self.rows.values() for r in rows if r["id"] == args["id"]]
             if len(matches) != 1:
+                if name == "get_item" and not matches and "stays" in self.pilot_filters:
+                    count = sum(row["original_fields"].get("location_id") == args["id"]
+                                for row in self.rows["stays"])
+                    if count:
+                        self.runtime.counts["errors"] += 1
+                        return {"error": "location_id_requires_offer_id", "location_id": args["id"],
+                                "matching_offer_count": count,
+                                "message": "Use the offer_id from search_stays as id. This location_id is for routing."}
                 raise ValueError("Object not found or ambiguous")
             return matches[0] if name == "get_item" else {"id": args["id"], "reviews": matches[0]["reviews"]}
         if name == "ask_user":
-            self.runtime.consume("questions")
-            value = self.simulator.answer(args) if self.simulator else {"status": "unknown"}
+            if self.public_profile is not None:
+                value = self.simulator.ask(args["topic"], self.runtime)
+            else:
+                self.runtime.consume("questions")
+                value = self.simulator.answer(args) if self.simulator else {"status": "unknown"}
             if value["status"] == "answered":
                 self.revealed[args["topic"]] = value["answer"]
             return value
         plan = parse_plan(json.loads(args["plan_json"]))
-        if name == "calculate_cost":
-            return calculate_cost(self.catalogs, self.request, plan, context=self.context)
-        value = validate_trip(self.catalogs, self.request, plan, context=self.context).to_dict()
+        if name == "calculate_cost" and not self.snapshot_policy:
+            return calculate_cost(self.catalogs, self.request, plan, context=self.context, route_evidence=self.route_evidence)
+        value = validate_trip(self.catalogs, self.request, plan, context=self.context, route_evidence=self.route_evidence).to_dict()
+        if self.snapshot_policy:
+            snapshot = assess_snapshot(self.catalogs, self.request, plan, value, self.snapshot_policy)
+            value["snapshot_feasibility"] = snapshot
+            if name == "calculate_cost":
+                return {**(value["cost"] or {}), "snapshot_feasibility": snapshot}
         raw = json.loads(args["plan_json"])
         self.candidates.append({"plan": raw, "valid": value["exit_code"] == 0})
         if actor == "verification" and value["exit_code"] == 0:
             self.verification_receipts.add(self.verification_key(raw))
+        elif actor == "verification" and self.route_evidence and (value.get("snapshot_feasibility", {}).get("status") == "passed"
+                                                                   or (not self.snapshot_policy and conditional_issues(raw, value))):
+            self.conditional_receipts.add(self.verification_key(raw))
         return value

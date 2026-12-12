@@ -1,8 +1,8 @@
-# Future proposal only. API remains disabled by configs/llm.toml.
+# Future proposal only. This profile always uses the offline provider configuration.
 data_dir = "data/benchmark"
 evaluation_mode = "benchmark_assumptions"
 runs_dir = "runs/pilot-v2"
-llm_config = "configs/llm.toml"
+llm_config = "configs/llm.offline.toml"
 pricing = "configs/pricing.json"
 seed = 42
 experiment_cost_usd = 0.6
