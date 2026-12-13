@@ -1,0 +1,59 @@
+name: helsinki-review
+services:
+  prepare:
+    platform: linux/amd64
+    image: python:3.13.15-slim-bookworm@sha256:2325bb286ec344af3e5898cc224b5844e2707ac6e26b1632516fd3edc84a5e26
+    network_mode: none
+    command: ["python", "-B", "/prepare.py"]
+    volumes:
+      - ./prepare.py:/prepare.py:ro
+      - ${HEL_PACKAGES:-.}/submission-v1.0.0.zip:/input/submission-v1.0.0.zip:ro
+      - ${HEL_PACKAGES:-.}/valhalla-hel-3.9.3.zip:/input/valhalla-hel-3.9.3.zip:ro
+      - study:/study
+      - graph:/graphs
+
+  valhalla:
+    platform: linux/amd64
+    image: ghcr.io/valhalla/valhalla-scripted:3.9.3@sha256:d438516425e785442562852d2f38d048478b6895bb15850491b81332f85bc4be
+    entrypoint: ["valhalla_service", "/graphs/4973f70eebdb43c8eb722b00d7738f20adde1af1180b5a00ec4cb0ebb9a3d516/valhalla.json", "2"]
+    command: []
+    volumes:
+      - graph:/graphs:ro
+    ports:
+      - "127.0.0.1:${HEL_PORT:-8501}:8501"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8002/status"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  studio:
+    platform: linux/amd64
+    image: helsinki-studio:1.0.0
+    build: .
+    network_mode: service:valhalla
+    depends_on:
+      valhalla:
+        condition: service_healthy
+    volumes:
+      - study:/study:ro
+      - sessions:/study/research_ui/.sessions
+      - ./entry.py:/entry.py:ro
+    tmpfs:
+      - /study/tests/.tmp
+    secrets:
+      - openrouter
+    command: ["python", "/entry.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=3)"]
+      interval: 4s
+      timeout: 5s
+      retries: 20
+
+secrets:
+  openrouter:
+    environment: HEL_SESSION_KEY
+volumes:
+  study:
+  graph:
+  sessions:
