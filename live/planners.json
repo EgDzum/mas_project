@@ -1,0 +1,66 @@
+{
+  "workflow": {
+    "implementation_version": "sequential_pool_v2",
+    "workflow_contract": "sequential_pool_v2",
+    "branching": {
+      "width": 6,
+      "proposals": 10,
+      "internal_candidates": 32,
+      "schedule_attempts": 72,
+      "compiler_attempts": 24,
+      "extra_rounds": 0
+    },
+    "schedule_quality": {
+      "night_start": "23:00",
+      "night_end": "07:00",
+      "reserve_minutes": 5
+    },
+    "recovery": {
+      "minimum": 2,
+      "rounds": 2,
+      "transport_returns": 1
+    }
+  },
+  "single_agent": {
+    "implementation_version": "single_agent_v4",
+    "workflow_contract": "planning_v1",
+    "branching": {
+      "internal_candidates": 32,
+      "schedule_attempts": 72,
+      "compiler_attempts": 24
+    },
+    "schedule_quality": {
+      "night_start": "23:00",
+      "night_end": "07:00",
+      "reserve_minutes": 5
+    }
+  },
+  "mas": {
+    "implementation_version": "simple_mas_v2",
+    "workflow_contract": "planning_v1",
+    "branching": {
+      "internal_candidates": 32,
+      "schedule_attempts": 72,
+      "compiler_attempts": 24
+    },
+    "schedule_quality": {
+      "night_start": "23:00",
+      "night_end": "07:00",
+      "reserve_minutes": 5
+    }
+  },
+  "blackboard": {
+    "implementation_version": "blackboard_v1",
+    "workflow_contract": "planning_v1",
+    "branching": {
+      "internal_candidates": 32,
+      "schedule_attempts": 72,
+      "compiler_attempts": 24
+    },
+    "schedule_quality": {
+      "night_start": "23:00",
+      "night_end": "07:00",
+      "reserve_minutes": 5
+    }
+  }
+}

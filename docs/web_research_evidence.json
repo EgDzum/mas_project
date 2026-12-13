@@ -1,0 +1,245 @@
+{
+  "scope": "manual research via Playwright MCP 0.0.87, anonymous isolated Chromium. No LLM quote generation, no booking. Not for direct import.",
+  "currency": "EUR",
+  "timezone": "Europe/Helsinki",
+  "search_date": "2026-12-13",
+  "hotel": {
+    "location_id": "hel_stay_loc_011",
+    "name": "Citybox Helsinki",
+    "source": "https://cityboxhotels.com/hotels/helsinki/helsinki?from=2026-12-19&to=2026-12-20",
+    "checkin": "2026-12-19",
+    "checkout": "2026-12-20",
+    "occupancy_price_confirmed": false,
+    "amount_basis": "from",
+    "evidence": {
+      "utc": "2026-12-13T03:37:36.172Z",
+      "mcp_snapshot": 26,
+      "local_sha256": "bd88c29d6cf9823c5968fb2621f9bd1c1934902516ae9e79d6a3cc614e3770d3"
+    },
+    "selection_cleared": {
+      "utc": "2026-12-13T03:38:07.550Z",
+      "mcp_snapshot": 28,
+      "local_sha256": "783775bdd139b50ec52edb715df0d8cfbb3f1d9d843e6e1ade47e2cc09e3a6f2"
+    },
+    "rooms": [
+      {
+        "room": "Double Room Small",
+        "capacity_displayed": 2,
+        "from_minor": null,
+        "status": "fully_booked"
+      },
+      {
+        "room": "Double Room standard",
+        "capacity_displayed": 3,
+        "from_minor": 12600,
+        "status": "advertised"
+      },
+      {
+        "room": "Twin Room",
+        "capacity_displayed": 3,
+        "from_minor": 12600,
+        "status": "advertised"
+      },
+      {
+        "room": "Double Room Large",
+        "capacity_displayed": 2,
+        "from_minor": 13100,
+        "status": "advertised"
+      },
+      {
+        "room": "Family Room",
+        "capacity_displayed": 4,
+        "from_minor": null,
+        "status": "fully_booked"
+      },
+      {
+        "room": "Family Loft Room",
+        "capacity_displayed": 4,
+        "from_minor": 16500,
+        "status": "advertised"
+      },
+      {
+        "room": "Family Room 6 persons",
+        "capacity_displayed": 6,
+        "from_minor": 20500,
+        "status": "advertised"
+      },
+      {
+        "room": "Junior Suite",
+        "capacity_displayed": 2,
+        "from_minor": 20500,
+        "status": "advertised"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "source": "https://liput.matkahuolto.fi/connectionlist",
+      "entry": "https://www.matkahuolto.fi/passengers/saver-ticket/helsinki-tampere",
+      "date": "2026-12-19",
+      "departure": "07:00",
+      "arrival": "09:40",
+      "location_candidates": [
+        "station_tampere_bus",
+        "station_helsinki_kamppi"
+      ],
+      "operator": "Valkeakosken Liikenne Oy",
+      "service": "V130",
+      "displayed_minor": 1090,
+      "adult_unit_confirmed": false,
+      "available_for_two": null,
+      "proof": {
+        "utc": "2026-12-13T03:42:05.042Z",
+        "mcp_snapshot": 56,
+        "local_sha256": "29bf38b8ab814e4555be1a945d3b49cfec415856274066c8929161c053f7e5a6"
+      },
+      "matched_snapshot_service_id": "hel_transport_097",
+      "snapshot_amount_minor": 1090
+    },
+    {
+      "source": "https://liput.matkahuolto.fi/connectionlist",
+      "entry": "https://www.matkahuolto.fi/passengers/saver-ticket/helsinki-tampere",
+      "date": "2026-12-19",
+      "departure": "08:30",
+      "arrival": "11:15",
+      "location_candidates": [
+        "station_tampere_bus",
+        "station_helsinki_kamppi"
+      ],
+      "operator": "Valkeakosken Liikenne Oy",
+      "service": "V130",
+      "displayed_minor": 1190,
+      "adult_unit_confirmed": false,
+      "available_for_two": null,
+      "proof": {
+        "utc": "2026-12-13T03:42:05.042Z",
+        "mcp_snapshot": 56,
+        "local_sha256": "29bf38b8ab814e4555be1a945d3b49cfec415856274066c8929161c053f7e5a6"
+      },
+      "matched_snapshot_service_id": "hel_transport_098",
+      "snapshot_amount_minor": 1190
+    },
+    {
+      "source": "https://liput.matkahuolto.fi/connectionlist",
+      "entry": "https://www.matkahuolto.fi/passengers/saver-ticket/helsinki-tampere",
+      "date": "2026-12-19",
+      "departure": "09:30",
+      "arrival": "11:45",
+      "location_candidates": [
+        "station_tampere_bus",
+        "station_helsinki_kamppi"
+      ],
+      "operator": "OnniBus",
+      "service": "OB3",
+      "displayed_minor": 1619,
+      "adult_unit_confirmed": false,
+      "available_for_two": null,
+      "proof": {
+        "utc": "2026-12-13T03:42:05.042Z",
+        "mcp_snapshot": 56,
+        "local_sha256": "29bf38b8ab814e4555be1a945d3b49cfec415856274066c8929161c053f7e5a6"
+      },
+      "matched_snapshot_service_id": "hel_transport_099",
+      "snapshot_amount_minor": 1350
+    },
+    {
+      "source": "https://liput.matkahuolto.fi/connectionlist",
+      "entry": "https://www.matkahuolto.fi/passengers/saver-ticket/helsinki-tampere",
+      "date": "2026-12-19",
+      "departure": "10:45",
+      "arrival": "13:00",
+      "location_candidates": [
+        "station_tampere_bus",
+        "station_helsinki_kamppi"
+      ],
+      "operator": "OnniBus",
+      "service": "OB3",
+      "displayed_minor": 1489,
+      "adult_unit_confirmed": false,
+      "available_for_two": null,
+      "proof": {
+        "utc": "2026-12-13T03:42:05.042Z",
+        "mcp_snapshot": 56,
+        "local_sha256": "29bf38b8ab814e4555be1a945d3b49cfec415856274066c8929161c053f7e5a6"
+      },
+      "matched_snapshot_service_id": "hel_transport_100",
+      "snapshot_amount_minor": 1280
+    },
+    {
+      "source": "https://liput.matkahuolto.fi/connectionlist",
+      "entry": "https://www.matkahuolto.fi/passengers/saver-ticket/helsinki-tampere",
+      "date": "2026-12-20",
+      "departure": "16:45",
+      "arrival": "19:30",
+      "location_candidates": [
+        "station_helsinki_kamppi",
+        "station_tampere_bus"
+      ],
+      "operator": "Valkeakosken Liikenne Oy",
+      "service": "V130",
+      "displayed_minor": 1090,
+      "adult_unit_confirmed": false,
+      "available_for_two": null,
+      "proof": {
+        "utc": "2026-12-13T03:41:21.307Z",
+        "mcp_snapshot": 51,
+        "local_sha256": "5a944a3eed22e8bcb99ba4d5246b8cefa5c45faacbffc26d191790a5f8b3b17b"
+      },
+      "sales_end_local": "2026-12-20T16:35",
+      "matched_snapshot_service_id": "hel_transport_118",
+      "snapshot_amount_minor": 990
+    },
+    {
+      "source": "https://liput.matkahuolto.fi/connectionlist",
+      "entry": "https://www.matkahuolto.fi/passengers/saver-ticket/helsinki-tampere",
+      "date": "2026-12-20",
+      "departure": "17:25",
+      "arrival": "19:40",
+      "location_candidates": [
+        "station_helsinki_kamppi",
+        "station_tampere_bus"
+      ],
+      "operator": "OnniBus",
+      "service": "OB3",
+      "displayed_minor": 1089,
+      "adult_unit_confirmed": false,
+      "available_for_two": null,
+      "proof": {
+        "utc": "2026-12-13T03:41:21.307Z",
+        "mcp_snapshot": 51,
+        "local_sha256": "5a944a3eed22e8bcb99ba4d5246b8cefa5c45faacbffc26d191790a5f8b3b17b"
+      },
+      "matched_snapshot_service_id": "hel_transport_119",
+      "snapshot_amount_minor": 990
+    }
+  ],
+  "limitations": [
+    {
+      "site": "https://www.vr.fi/en",
+      "result": "search HTTP 403, Tampere to Helsinki, 2026-12-19, 2 adults",
+      "proof": {
+        "utc": "2026-12-13T03:36:11.702Z",
+        "mcp_snapshot": 14,
+        "local_sha256": "80972c871ae0cbd929bf9680b4aa164a97e16576f9bae472b2806b9647457f36"
+      }
+    },
+    {
+      "site": "https://www.onnibus.com/en",
+      "result": "HTTP 403",
+      "proof": {
+        "utc": "2026-12-13T03:38:24.315Z",
+        "mcp_snapshot": 31,
+        "local_sha256": "944f6763fa8045f6a827f09db7485c9e6c7374110cf2c66e97cbc1d1f0600a65"
+      }
+    },
+    {
+      "site": "https://hotelf6.fi/",
+      "result": "calendar pointer intercepted by widget, no dated offer",
+      "proof": {
+        "utc": "2026-12-13T03:39:34.599Z",
+        "mcp_snapshot": 38,
+        "local_sha256": "44fd74fea0629c6ad07c8d74d53259c0a3e7c9ea9e51b42bdaac19ebcdee6327"
+      }
+    }
+  ]
+}

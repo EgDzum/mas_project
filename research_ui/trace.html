@@ -1,0 +1,97 @@
+<style>
+body{margin:0;display:grid;grid-template-columns:54fr 46fr;gap:24px;height:100vh;overflow:hidden}
+main,aside{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+h2{font-size:18px;letter-spacing:-.5px;font-weight:620;flex:1}
+select{max-width:31%;border:1px solid var(--line);border-radius:5px;padding:7px;background:white;font-size:12px}
+section{overflow:auto;scrollbar-width:thin;border-block:1px solid var(--line);flex:1}
+summary{display:grid;grid-template-columns:68px 25% 1fr 16px;align-items:center;gap:8px;min-height:44px;font-size:13px}
+summary:after{content:"＋";color:var(--muted)}
+details[open] summary:after{content:"−"}
+details{border-bottom:1px solid var(--line);padding:0 6px}
+details:hover,details[open]{background:var(--tint)}
+b{font-weight:550;overflow-wrap:anywhere}
+time{font-size:12px;color:var(--muted)}
+strong{color:var(--blue);font-weight:500;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace}
+#links{display:flex;align-items:center;justify-content:center;min-height:114px;padding:14px;gap:10px;background:var(--tint);border-radius:7px;flex-wrap:wrap;font-size:12px}
+#links b{border:1px solid var(--line);background:white;padding:7px;border-radius:4px}
+#links strong{font-weight:600}
+#links{max-height:200px;overflow:auto}
+#links div{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;max-width:70%}
+#links button{position:relative;background:white;border:1px solid #d5dce9;padding:7px;cursor:pointer;font-size:12px;border-radius:4px;overflow-wrap:anywhere}
+#links button:hover,#links button.active{border-color:var(--blue);color:var(--blue)}
+#links.tree{flex-direction:column;flex-wrap:nowrap;gap:26px}
+#links.tree div{display:flex;position:relative;max-width:100%;gap:0;align-items:stretch}
+#links.tree div:before{content:"";position:absolute;top:-14px;left:10%;width:80%;height:1px;background:#a4b7e0}
+#links.tree strong:after,#links.tree button:before{content:"";position:absolute;width:1px;background:#a4b7e0;height:14px;left:50%;bottom:100%}
+#links.tree strong{position:relative}
+#links.tree strong:after{top:100%}
+#links.tree button{width:20%;margin:0 3px}
+#links.tree button small{display:block;color:var(--blue);margin-top:4px}
+
+#posts summary{grid-template-columns:38px 26% 1fr 16px}
+p{font-size:13px;line-height:1.55;padding:0 8px 12px 46px;overflow-wrap:anywhere}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:1fr 1fr}h2{font-size:14px}}
+</style><body>
+<main><header><h2>Хронология <small id="count"></small></h2><select aria-label="Участник" id="actor"></select><select id="group" aria-label="Тип"></select></header><section id="log"></section></main>
+<aside><header><h2>Взаимодействия</h2><small id="legend"></small></header><div id="links"></div>
+<header><h2 id="board"></h2><small>Порядок записи</small></header><section id="posts"></section></aside>
+<script>
+const groups=@GROUPS, events=@EVENTS, $=id=>document.getElementById(id)
+function add(parent,type,text){const el=document.createElement(type);el.textContent=text;parent.append(el);return el}
+function entry(parent,e,post){
+ const d=add(parent,'details',''),s=add(d,'summary','')
+ add(s,'time',post?'#'+e.seq:e.at.slice(11,19))
+ add(s,'strong',e.actor)
+ const titles={board_publication:'Публикация',board_answer:'Ответ пользователя',board_contrast:'Сравнение',board_activation:'Активация',verification_receipt:'Проверка версии',verification_report:'Отчёт проверки',delegation:'Поручение',schedule:'Расписание',tool_attempt:'Запрос',tool_call:'Вызов',tool_result:'Результат'}
+ add(s,'b',[titles[e.kind]||e.kind,e.name||e.specialist||e.stage||e.status].filter(Boolean).join(' · '))
+ if(post&&e.note)add(d,'p',e.note)
+ add(d,'pre',e.kind+' · #'+e.seq+' · '+e.at+'\n'+e.info+(e.info.length===2500?'… Полная запись ниже':''))
+}
+const actors=$('actor'),group=$('group')
+for(const v of ['Все роли',...new Set(events.map(e=>e.actor))])add(actors,'option',v)
+for(const v of Object.keys(groups))add(group,'option',v)
+function refresh(){
+ const kinds=groups[group.value],log=$('log')
+ log.replaceChildren()
+ const rows=events.filter(e=>(!actors.selectedIndex||actors.value===e.actor)&&(!kinds.length||kinds.includes(e.kind)||(!group.selectedIndex&&['delegate','ask_user','return_proposal'].includes(e.name))))
+ $('count').textContent=rows.length+' / '+events.length
+ rows.forEach(e=>entry(log,e,false))
+ if(!rows.length)add(log,'p','Нет событий по фильтру')
+}
+actors.onchange=group.onchange=refresh
+const links=$('links'),has=k=>events.some(e=>e.kind===k)
+const bb=has('board_activation')||has('board_publication'),mas=has('delegation'),fixed=has('stage')
+const kind=bb?'board_activation':mas?'delegation':fixed?'stage':'tool_call'
+const counts=new Map()
+for(const e of events.filter(e=>e.kind===kind)){
+ const key=(bb||mas?e.specialist:fixed?e.stage:e.name)||e.actor
+ counts.set(key,(counts.get(key)||0)+1)
+}
+$('legend').textContent=bb?'Активации':mas?'Поручения':fixed?'Этапы':'Вызовы'
+add(links,'strong',bb?'Blackboard →':mas?'Координатор →':fixed?'Workflow →':'Агент →')
+const nodes=add(links,'div','')
+if((bb||mas)&&counts.size===5){
+ links.className='tree'
+ links.firstChild.textContent=bb?'Blackboard':'Координатор'
+ nodes.style.width='100%'
+}
+for(const [name,n] of counts){
+ const btn=add(nodes,'button',name)
+ add(btn,'small',' × '+n)
+ btn.onclick=()=>{
+  group.value='Все события'
+  actors.value=Array.from(actors.options).some(o=>o.value===name)?name:'Все роли'
+  refresh()
+  if(!actors.selectedIndex)for(const d of log.children) d.hidden=!d.textContent.includes(name)
+  $('count').textContent=log.querySelectorAll('details:not([hidden])').length+' / '+events.length
+ }
+}
+$('board').textContent=bb?'Blackboard · изменения':'Решения и проверка'
+const actions=events.filter(e=>['delegation','board_publication','board_conflict','board_answer','board_contrast','verification_receipt','proposal','handoff','specialist_result','verification_report','submission','state_publication','candidate_publication','stage','agent_stop'].includes(e.kind)||e.kind==='schedule'&&e.note)
+for(const e of actions)entry($('posts'),e,true)
+if(!actions.length)add($('posts'),'p','Нет записей о публикациях')
+if(!events.some(e=>groups[group.value].includes(e.kind)))group.value='Все события'
+refresh()
+</script></body>

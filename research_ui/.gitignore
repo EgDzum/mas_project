@@ -1,0 +1,5 @@
+.deps/
+.sessions/
+__pycache__/
+*.log
+.assets/

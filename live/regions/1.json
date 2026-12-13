@@ -1,0 +1,1 @@
+{"endpoint": "http://127.0.0.1:8101", "manifest": "../.local/graphs/Paris.json", "indexes": ["../.local/graphs/Paris.jsonl", "../.local/graphs/London.jsonl"]}
