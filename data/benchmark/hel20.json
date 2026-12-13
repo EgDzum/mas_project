@@ -1,0 +1,674 @@
+{
+  "hel_test_01": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_01",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 53000,
+    "preferences": {
+      "pace": "relaxed",
+      "interests": [
+        "painting"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_001"
+      ],
+      "max_walking_minutes_per_day": 80,
+      "min_departure_buffer_minutes": 25,
+      "min_rest_minutes_per_night": 450,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Любим живопись, хотелось бы спокойно рассматривать картины и делать паузы. До 530 € на двоих, сон от 450 мин, запас перед отправлением 25 мин. Обязательно Ateneum Art Museum. Пешком не больше 80 мин в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_02": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_02",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 48000,
+    "preferences": {
+      "pace": "relaxed",
+      "interests": [
+        "contemporary art"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 30,
+      "min_rest_minutes_per_night": 480,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Едем за современным искусством. Без спешки, а вот с билетами готовы сравнить варианты. До 480 € на двоих, сон от 480 мин, запас перед отправлением 30 мин. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_03": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_03",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 34000,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "history"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_006"
+      ],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 35,
+      "min_rest_minutes_per_night": 420,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [
+        "lunch"
+      ],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Интересует история города. Лучше ехать автобусом, хотим уложиться в скромную сумму. До 340 € на двоих, сон от 420 мин, запас перед отправлением 35 мин. Обязательно Helsinki City Museum. Обед обязателен оба дня. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_04": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_04",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 62000,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "food culture",
+        "finnish"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_016"
+      ],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 20,
+      "min_rest_minutes_per_night": 450,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Устроим выходные вокруг еды и городских рынков. Хотелось бы финскую кухню. До 620 € на двоих, сон от 450 мин, запас перед отправлением 20 мин. Обязательно Old Market Hall. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_05": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_05",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 51000,
+    "preferences": {
+      "pace": "relaxed",
+      "interests": []
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_014"
+      ],
+      "max_walking_minutes_per_day": 65,
+      "min_departure_buffer_minutes": 25,
+      "min_rest_minutes_per_night": 480,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Хотим попасть в Oodi. Ценим спокойный ритм и отель с завтраком. До 510 € на двоих, сон от 480 мин, запас перед отправлением 25 мин. Обязательно Oodi Central Library. Пешком не больше 65 мин в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_06": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_06",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 58000,
+    "preferences": {
+      "pace": "active",
+      "interests": [
+        "science"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_010"
+      ],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 30,
+      "min_rest_minutes_per_night": 420,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [
+        "lunch"
+      ],
+      "min_visit_minutes_per_day": 120
+    },
+    "notes": "На этот раз в приоритете естественные науки. Любим поезд и насыщенные экскурсии. До 580 € на двоих, сон от 420 мин, запас перед отправлением 30 мин. Обязательно Natural History Museum (LUOMUS). Обед обязателен оба дня. На посещения минимум два часа в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_07": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_07",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 49000,
+    "preferences": {
+      "pace": "normal",
+      "interests": [
+        "plants"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": 90,
+      "min_departure_buffer_minutes": 35,
+      "min_rest_minutes_per_night": 450,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Нравятся растения и зелёные уголки даже зимой. Хотим ездить по городу на общественном транспорте. До 490 € на двоих, сон от 450 мин, запас перед отправлением 35 мин. Пешком не больше 90 мин в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_08": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_08",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 51000,
+    "preferences": {
+      "pace": "relaxed",
+      "interests": [
+        "seaside",
+        "cafe"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 20,
+      "min_rest_minutes_per_night": 480,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Хочется прогулок у моря. Предпочитаем кафе и не хотим торопиться. До 510 € на двоих, сон от 480 мин, запас перед отправлением 20 мин. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_09": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_09",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 39000,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "christmas"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_033"
+      ],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 25,
+      "min_rest_minutes_per_night": 420,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [
+        "lunch"
+      ],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Хотим рождественскую атмосферу и рынки. Автобус удобнее, на еду не нужен большой бюджет. До 390 € на двоих, сон от 420 мин, запас перед отправлением 25 мин. Обязательно Helsinki Christmas Market 2026 — Tuomaan Markkinat. Обед обязателен оба дня. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_10": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_10",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 56000,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "design"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_019"
+      ],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 30,
+      "min_rest_minutes_per_night": 450,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Приезжаем ради дизайна. Важна возможность отменить отель бесплатно, город изучаем пешком. До 560 € на двоих, сон от 450 мин, запас перед отправлением 30 мин. Обязательно Architecture & Design Museum — Korkeavuorenkatu. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_11": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_11",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 55000,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "historic house"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_009"
+      ],
+      "max_walking_minutes_per_day": 85,
+      "min_departure_buffer_minutes": 35,
+      "min_rest_minutes_per_night": 480,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Любим старые дома и атмосферные интерьеры. Дорогу лучше провести в поезде. До 550 € на двоих, сон от 480 мин, запас перед отправлением 35 мин. Обязательно Burgher’s House Museum. Пешком не больше 85 мин в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_12": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_12",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 54500,
+    "preferences": {
+      "pace": "active",
+      "interests": [
+        "art"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 20,
+      "min_rest_minutes_per_night": 420,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 120
+    },
+    "notes": "Хочется смены впечатлений. В прошлый раз понравилось искусство, Атенеум уже видели. Готовы много ходить. До 545 € на двоих, сон от 420 мин, запас перед отправлением 20 мин. На посещения минимум два часа в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_13": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_13",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 49000,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "transport",
+        "cafe"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_008"
+      ],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 25,
+      "min_rest_minutes_per_night": 450,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Хотим больше узнать о городском транспорте и обязательно увидеть музей трамваев. Предпочитаем кафе. До 490 € на двоих, сон от 450 мин, запас перед отправлением 25 мин. Обязательно Tram Museum. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_14": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_14",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 51500,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "pedestrian",
+        "restaurant"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 30,
+      "min_rest_minutes_per_night": 480,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [
+        "lunch"
+      ],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Давно хотели провести выходные в Хельсинки вдвоём. Главное — прогулки и обед в ресторане. До 515 € на двоих, сон от 480 мин, запас перед отправлением 30 мин. Обед обязателен оба дня. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_15": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_15",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 66000,
+    "preferences": {
+      "pace": "active",
+      "interests": [
+        "photography"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [
+        "hel_place_011"
+      ],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 35,
+      "min_rest_minutes_per_night": 420,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Интересуют фотографии и выставки. Лучше остановиться с завтраком и посетить несколько экспозиций. До 660 € на двоих, сон от 420 мин, запас перед отправлением 35 мин. Обязательно Finnish Museum of Photography — Cable Factory. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_16": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_16",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 51000,
+    "preferences": {
+      "pace": "relaxed",
+      "interests": [
+        "library",
+        "cafe"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": 60,
+      "min_departure_buffer_minutes": 20,
+      "min_rest_minutes_per_night": 450,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Любим библиотеки и культуру. Планируйте с минимумом ходьбы, оставьте время на посиделки в кафе. До 510 € на двоих, сон от 450 мин, запас перед отправлением 20 мин. Пешком не больше 60 мин в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_17": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_17",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 59000,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "theatre"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 25,
+      "min_rest_minutes_per_night": 480,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Хотим необычную программу без повторения городского музея. Из прошлых поездок запомнились театры. До 590 € на двоих, сон от 480 мин, запас перед отправлением 25 мин. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_18": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_18",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 57000,
+    "preferences": {
+      "pace": "unspecified",
+      "interests": [
+        "nature"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 30,
+      "min_rest_minutes_per_night": 420,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Отдохнём среди природы. Желательно ехать поездом и иметь завтрак в отеле. До 570 € на двоих, сон от 420 мин, запас перед отправлением 30 мин. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_19": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_19",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 64000,
+    "preferences": {
+      "pace": "active",
+      "interests": [
+        "museum",
+        "italian"
+      ]
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": null,
+      "min_departure_buffer_minutes": 35,
+      "min_rest_minutes_per_night": 450,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [
+        "lunch"
+      ],
+      "min_visit_minutes_per_day": 120
+    },
+    "notes": "Хотим провести два дня в центре, интересны разные музеи. Обедать любим в итальянских заведениях. До 640 € на двоих, сон от 450 мин, запас перед отправлением 35 мин. Обед обязателен оба дня. На посещения минимум два часа в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  },
+  "hel_test_20": {
+    "schema_version": "0.2.0",
+    "id": "hel_test_20",
+    "snapshot_id": "helsinki_2026_12_19",
+    "is_template": false,
+    "origin_city": "Tampere",
+    "destination_city": "Helsinki",
+    "timezone": "Europe/Helsinki",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "adults": 2,
+    "nights": 1,
+    "currency": "EUR",
+    "budget_minor": 42500,
+    "preferences": {
+      "pace": "relaxed",
+      "interests": []
+    },
+    "constraints": {
+      "required_place_ids": [],
+      "max_walking_minutes_per_day": 75,
+      "min_departure_buffer_minutes": 20,
+      "min_rest_minutes_per_night": 480,
+      "activities_on_both_dates": true,
+      "meals_on_both_dates": true,
+      "required_meals": [],
+      "min_visit_minutes_per_day": 0
+    },
+    "notes": "Нам нужны тихие выходные с короткими визитами и гибкой бронью. Помогите решить, что посмотреть. До 425 € на двоих, сон от 480 мин, запас перед отправлением 20 мин. Пешком не больше 75 мин в день. Two adults sharing one room. Meals and visits both days. Offer 5–10 distinct suitable trips if available."
+  }
+}

@@ -1,0 +1,2092 @@
+{
+  "hel_test_01": {
+    "public": {
+      "themes": [
+        "painting"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 46000,
+      "walking": [
+        110,
+        175
+      ],
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "painting"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 46000,
+      "walking": [
+        110,
+        175
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_02": {
+    "public": {
+      "themes": [
+        "contemporary art"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 39000,
+      "walking": null,
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "contemporary art"
+      ],
+      "cuisines": [
+        "italian"
+      ],
+      "formats": [],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 39000,
+      "walking": [
+        145,
+        210
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "cuisine",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_03": {
+    "public": {
+      "themes": [
+        "history"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [],
+      "comfortable_minor": 28000,
+      "walking": [
+        150,
+        215
+      ],
+      "city_modes": [],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "history"
+      ],
+      "cuisines": [
+        "finnish"
+      ],
+      "formats": [],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 28000,
+      "walking": [
+        150,
+        215
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "cuisine",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_04": {
+    "public": {
+      "themes": [
+        "food culture"
+      ],
+      "cuisines": [
+        "finnish"
+      ],
+      "formats": [],
+      "lodging": [],
+      "pace": [],
+      "comfortable_minor": 52000,
+      "walking": null,
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "food culture"
+      ],
+      "cuisines": [
+        "finnish"
+      ],
+      "formats": [],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 52000,
+      "walking": [
+        165,
+        230
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "cuisine",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_05": {
+    "public": {
+      "themes": [],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 41000,
+      "walking": [
+        85,
+        150
+      ],
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "architecture"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 41000,
+      "walking": [
+        85,
+        150
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_06": {
+    "public": {
+      "themes": [
+        "science"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [
+        [
+          135,
+          210
+        ],
+        [
+          135,
+          210
+        ]
+      ],
+      "comfortable_minor": 49000,
+      "walking": null,
+      "city_modes": [],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "science"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          135,
+          210
+        ],
+        [
+          135,
+          210
+        ]
+      ],
+      "comfortable_minor": 49000,
+      "walking": [
+        140,
+        205
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_07": {
+    "public": {
+      "themes": [
+        "plants"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": null,
+      "walking": [
+        90,
+        155
+      ],
+      "city_modes": [
+        "multimodal"
+      ],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "plants"
+      ],
+      "cuisines": [],
+      "formats": [
+        "restaurant"
+      ],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 38000,
+      "walking": [
+        90,
+        155
+      ],
+      "city_modes": [
+        "multimodal"
+      ],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_08": {
+    "public": {
+      "themes": [
+        "seaside"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 40000,
+      "walking": null,
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "seaside"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 40000,
+      "walking": [
+        190,
+        255
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_09": {
+    "public": {
+      "themes": [
+        "christmas"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [],
+      "comfortable_minor": 32000,
+      "walking": [
+        125,
+        190
+      ],
+      "city_modes": [],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "christmas"
+      ],
+      "cuisines": [],
+      "formats": [
+        "street food"
+      ],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 32000,
+      "walking": [
+        125,
+        190
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_10": {
+    "public": {
+      "themes": [
+        "design"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [],
+      "comfortable_minor": 47000,
+      "walking": [
+        170,
+        235
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "design"
+      ],
+      "cuisines": [
+        "italian"
+      ],
+      "formats": [],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 47000,
+      "walking": [
+        170,
+        235
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "cuisine",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_11": {
+    "public": {
+      "themes": [
+        "historic house"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [],
+      "comfortable_minor": null,
+      "walking": [
+        100,
+        165
+      ],
+      "city_modes": [],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "historic house"
+      ],
+      "cuisines": [
+        "finnish"
+      ],
+      "formats": [],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 44000,
+      "walking": [
+        100,
+        165
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "cuisine",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_12": {
+    "public": {
+      "themes": [
+        "art"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [
+        [
+          135,
+          210
+        ],
+        [
+          135,
+          210
+        ]
+      ],
+      "comfortable_minor": 46500,
+      "walking": [
+        180,
+        245
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [],
+      "history": {
+        "consent": true,
+        "scope": [
+          "topics",
+          "visits"
+        ],
+        "visited": [
+          "hel_place_001"
+        ],
+        "liked": [
+          "art"
+        ],
+        "avoid_repeat": [
+          "hel_place_001"
+        ]
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "art"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          135,
+          210
+        ],
+        [
+          135,
+          210
+        ]
+      ],
+      "comfortable_minor": 46500,
+      "walking": [
+        180,
+        245
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": true,
+        "scope": [
+          "topics",
+          "visits"
+        ],
+        "visited": [
+          "hel_place_001"
+        ],
+        "liked": [
+          "art"
+        ],
+        "avoid_repeat": [
+          "hel_place_001"
+        ]
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_13": {
+    "public": {
+      "themes": [
+        "transport"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [],
+      "pace": [],
+      "comfortable_minor": 41000,
+      "walking": [
+        145,
+        210
+      ],
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "transport"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 41000,
+      "walking": [
+        145,
+        210
+      ],
+      "city_modes": [
+        "multimodal"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_14": {
+    "public": {
+      "themes": [
+        "pedestrian"
+      ],
+      "cuisines": [],
+      "formats": [
+        "restaurant"
+      ],
+      "lodging": [],
+      "pace": [],
+      "comfortable_minor": null,
+      "walking": [
+        205,
+        270
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "pedestrian"
+      ],
+      "cuisines": [],
+      "formats": [
+        "restaurant"
+      ],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 43500,
+      "walking": [
+        205,
+        270
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_15": {
+    "public": {
+      "themes": [
+        "photography"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          135,
+          210
+        ],
+        [
+          135,
+          210
+        ]
+      ],
+      "comfortable_minor": 55000,
+      "walking": null,
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "photography"
+      ],
+      "cuisines": [
+        "middle eastern"
+      ],
+      "formats": [],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          135,
+          210
+        ],
+        [
+          135,
+          210
+        ]
+      ],
+      "comfortable_minor": 55000,
+      "walking": [
+        175,
+        240
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "cuisine",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_16": {
+    "public": {
+      "themes": [
+        "library"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 39500,
+      "walking": [
+        65,
+        130
+      ],
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "library"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 39500,
+      "walking": [
+        65,
+        130
+      ],
+      "city_modes": [
+        "multimodal"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_17": {
+    "public": {
+      "themes": [
+        "theatre"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [],
+      "pace": [],
+      "comfortable_minor": 46000,
+      "walking": [
+        150,
+        215
+      ],
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": true,
+        "scope": [
+          "topics",
+          "visits"
+        ],
+        "visited": [
+          "hel_place_006"
+        ],
+        "liked": [
+          "theatre"
+        ],
+        "avoid_repeat": [
+          "hel_place_006"
+        ]
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "theatre"
+      ],
+      "cuisines": [],
+      "formats": [
+        "restaurant"
+      ],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 46000,
+      "walking": [
+        150,
+        215
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": true,
+        "scope": [
+          "topics",
+          "visits"
+        ],
+        "visited": [
+          "hel_place_006"
+        ],
+        "liked": [
+          "theatre"
+        ],
+        "avoid_repeat": [
+          "hel_place_006"
+        ]
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_18": {
+    "public": {
+      "themes": [
+        "nature"
+      ],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [],
+      "comfortable_minor": 47000,
+      "walking": null,
+      "city_modes": [],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "nature"
+      ],
+      "cuisines": [
+        "finnish"
+      ],
+      "formats": [],
+      "lodging": [
+        "breakfast included"
+      ],
+      "pace": [
+        [
+          75,
+          140
+        ],
+        [
+          75,
+          140
+        ]
+      ],
+      "comfortable_minor": 47000,
+      "walking": [
+        145,
+        210
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "cuisine",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_19": {
+    "public": {
+      "themes": [
+        "museum"
+      ],
+      "cuisines": [
+        "italian"
+      ],
+      "formats": [],
+      "lodging": [],
+      "pace": [
+        [
+          135,
+          210
+        ],
+        [
+          135,
+          210
+        ]
+      ],
+      "comfortable_minor": 52000,
+      "walking": null,
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "museum"
+      ],
+      "cuisines": [
+        "italian"
+      ],
+      "formats": [],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          135,
+          210
+        ],
+        [
+          135,
+          210
+        ]
+      ],
+      "comfortable_minor": 52000,
+      "walking": [
+        140,
+        205
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "train"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "cuisine",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  },
+  "hel_test_20": {
+    "public": {
+      "themes": [],
+      "cuisines": [],
+      "formats": [],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 35000,
+      "walking": [
+        95,
+        160
+      ],
+      "city_modes": [],
+      "intercity": [],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "target": {
+      "themes": [
+        "quiet"
+      ],
+      "cuisines": [],
+      "formats": [
+        "cafe"
+      ],
+      "lodging": [
+        "free cancellation"
+      ],
+      "pace": [
+        [
+          45,
+          95
+        ],
+        [
+          45,
+          95
+        ]
+      ],
+      "comfortable_minor": 35000,
+      "walking": [
+        95,
+        160
+      ],
+      "city_modes": [
+        "pedestrian"
+      ],
+      "intercity": [
+        "bus"
+      ],
+      "history": {
+        "consent": false,
+        "scope": [],
+        "visited": [],
+        "liked": [],
+        "avoid_repeat": []
+      },
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "version": "helsinki-v2.0"
+    },
+    "allowed": [
+      "format",
+      "theme",
+      "breakfast",
+      "cancellation",
+      "city_mode",
+      "intercity",
+      "pace",
+      "walking",
+      "comfortable_minor"
+    ],
+    "version": "helsinki-v2.0"
+  }
+}

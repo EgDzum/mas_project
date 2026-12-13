@@ -1,0 +1,465 @@
+{
+  "split": "hel20_v1",
+  "code": "32f7b6b81fa4545dd91b25a76915be41196ec2c7ea18ba37b5bfaec761b1e7a3",
+  "freeze": {
+    "code_hash": "c7415e58ad991124a42bbf261426c85c18547b1fa138c18a36ae21a62d037613",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "reasoning": false,
+    "board_questions": "board_questions_v2",
+    "limits": {
+      "llm_attempts": 40,
+      "input_tokens": 400000,
+      "output_tokens": 40000,
+      "tools": 70,
+      "seconds": 900,
+      "cost_usd": 1.2,
+      "max_output_tokens": 9000,
+      "questions": 3,
+      "valhalla_http_attempts": 450,
+      "search_page_size": 6
+    },
+    "configs": {
+      "workflow": {
+        "file": "configs/helsinki.openrouter-workflow-flash.toml",
+        "sha256": "6febb37632363d7c5a1457f577e18d7c56835debcf99dc612066532af2683a64",
+        "implementation": "sequential_pool_v2"
+      },
+      "single_agent": {
+        "file": "configs/helsinki.openrouter-single_agent-flash.toml",
+        "sha256": "c9590463c688ee8a09772bf41a0d362d16757aae3f562a47ba60259653dd6c0f",
+        "implementation": "single_agent_v4"
+      },
+      "mas": {
+        "file": "configs/helsinki.openrouter-mas-flash.toml",
+        "sha256": "8df25fad5e041cf3e1c57ada783a8320b8075012e821faf9193771403d6a2d9e",
+        "implementation": "simple_mas_v2"
+      },
+      "blackboard": {
+        "file": "configs/helsinki.openrouter-blackboard-flash.toml",
+        "sha256": "980b87c692fb1f607f6572e17ffffe0eaad180b30c9519b7b7a6afabf20600bb",
+        "implementation": "blackboard_v1"
+      }
+    },
+    "snapshot_hash": "3e258f7ecb064987bb7f20c7ad21b14f2367a41126999517fb5d94b8124bf5f3",
+    "snapshot_manifest_hash": "dd50a4c4e9483ac5a006b64148ce094eb0f3330c87c574110bca67b5b72ecacf",
+    "scoring_version": "helsinki-outcomes-2.2",
+    "pareto_version": "pareto_trips_v1",
+    "quality_version": "Q2_natural_day",
+    "graph": {
+      "valhalla_version": "3.9.3",
+      "tileset_last_modified": 1796991847,
+      "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+      "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+      "gtfs_url": "https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip",
+      "gtfs_imported_from": "2026-12-10",
+      "gtfs_imported_until": "2026-12-23"
+    }
+  },
+  "pins": {
+    "hel_test_01": [
+      "e16c52eaf1ddf0c84ba4053e079081463fb7fa491570581670b984ab92f1d589",
+      "9fd09a0594c3ec9813dcd3ece0e67920e7c0e49f70ad873bf30c43ebb05e39eb"
+    ],
+    "hel_test_02": [
+      "303d36aa5c36474c60d46ea1f38e8ca0e53bdf5da6a988d6cf77d6b98f22d8b6",
+      "8dac0f4ff4b22762fe24d08768f10580e315b935d1734b3feba754e84aeded4d"
+    ],
+    "hel_test_03": [
+      "5c7016d3fa96a0e0c2c14e1ef8a456f365a4a29656d886ce589389c423f037d4",
+      "90b84051153f366ec93a084b0f91780a377cc115a0548521a443bd403a57996e"
+    ],
+    "hel_test_04": [
+      "331a2ebf81f7cdcf36b32927a712306ea293046aa1c4c956e8dad46ce1a2c76f",
+      "a3afb5993e2fcf65e75dec3faeee3501f60d05fc76ad5cc4023cb99f6802986e"
+    ],
+    "hel_test_05": [
+      "f77a4e01bffc068059f99582e48e759ef378d38f9f476ce6483b370a028d9f2e",
+      "77dee4ea7d376b3f13afa7e3da304a8684223e045db7843402b5e6e9c7611b2c"
+    ],
+    "hel_test_06": [
+      "1f60d0358bd6374bf116825c29abf945b88f7281c3aa7a545f27457051b6f7ba",
+      "e9002991239e94ef4fbf7e4071cbb0c8603c048b1afce29424c3bb97fad527ce"
+    ],
+    "hel_test_07": [
+      "5cdc915d5f7ee9bbe944ffec66c06d49cb38c6c1d5478b19ef280716aa432887",
+      "1e0f8b0ed60a7524528f6d1b7bf4b6d256a1cd17dfab55bdbccc39a07ad40858"
+    ],
+    "hel_test_08": [
+      "70c8f4b4aa7b98a724f1680388816e83b33de728dc103b050d8cf2f7c5a1b6cd",
+      "09dc7177ee9f89411fe8b74a6193b296304974224f2bc37c4c5b09908ee24d8e"
+    ],
+    "hel_test_09": [
+      "71065399be8ae5e5cd2fd435c337615237026cbccf06ea64037804fb1a9d2f18",
+      "bece03ccb57e9895127fe9e71e4b8049098daf3e906b6763b83bf06f50f11923"
+    ],
+    "hel_test_10": [
+      "bb2979416abc5ec98089d4268df88015b355e7cee4a525da19c762a43cb58a70",
+      "5e18ee1f848cecdb26331a374d7685eee4daa47e848bff5f398fd60355ed6503"
+    ],
+    "hel_test_11": [
+      "c88327a47ff34637f3d2c5558765a0256685550a7af6b2a454899914e865169d",
+      "88267429f070c810d50638e9a474fe1aaa0b704a7ea599c31fb4f39b7ae808a6"
+    ],
+    "hel_test_12": [
+      "386effd78839b3f903855ca8ef8b15cd89399ad1186fa1a691dcd81d8a124811",
+      "69f02feefc05c141c7f196f134035fd6e124f7815114cb08421f3a275f5d8713"
+    ],
+    "hel_test_13": [
+      "1190e815b3d5c8a160f2e9ffe1c41e47762c98deab2964fbd8aba1f5c9eb1da4",
+      "c0c00b95840858ffb41fbeb980a297b4dee34735a70e23c6ed68d652d6e97cb8"
+    ],
+    "hel_test_14": [
+      "0324411c92db295667c9d157d96b9561dc24087d30aa4dfd67ae1c842e1f823f",
+      "c17eea004681e6aa7a98762f4261aeb93b01cdfed31b7e93a2e571eaca955a3d"
+    ],
+    "hel_test_15": [
+      "17edb5b7d9f33d52f7e80c3e2c2e18b4be0b6f58a143323ce1432b46868a3eb6",
+      "78f70b8a239faf6eae2072a9e1397658f6129aa6c1891b317a7331e0f5feee07"
+    ],
+    "hel_test_16": [
+      "fe8924f2b6d4b0b38d781c7a1ede3b56c1f6b37a85e26527165f11024acf78e6",
+      "4f0adfd07f02bcbf99566c5dfe74ae325c04f4cfb58e85c6436e301c6fd9966f"
+    ],
+    "hel_test_17": [
+      "4e7bb42b3f9349261a20cb0f1eede8f07e8ccec86a4d9cae368242bebf2e1b9f",
+      "29b469e94e4ee030a00b5136e153e90543bbe18a6392a12d2934e809ad240351"
+    ],
+    "hel_test_18": [
+      "fffca06f37c5b073e968ce2bf40ca5d8bf8b0fb4abd6bee020853ef544da8207",
+      "0a84e69f60545ebd2dd72052e0c194ab79d27475bdb6e2391efead345a757dcf"
+    ],
+    "hel_test_19": [
+      "b20631bad0cb26a85a83a03c692d59f67f662f1a509dde707b7bd275c83a4114",
+      "efa6862ef5f0b32b8fcb4ab67f73535ef6ecacb5c6808516b12f70451ba06f38"
+    ],
+    "hel_test_20": [
+      "f4c260f16112fa9b82262e5e5bd6c121868c6ebf94a658be2110213a52dd4083",
+      "e52eee7a4bca0f57e5cb4f15b2df044e1304b4c0e41e21f0579f7f4096cb8e8c"
+    ]
+  },
+  "jobs": [
+    [
+      "hel_test_13",
+      "workflow"
+    ],
+    [
+      "hel_test_13",
+      "single_agent"
+    ],
+    [
+      "hel_test_13",
+      "mas"
+    ],
+    [
+      "hel_test_13",
+      "blackboard"
+    ],
+    [
+      "hel_test_05",
+      "single_agent"
+    ],
+    [
+      "hel_test_05",
+      "mas"
+    ],
+    [
+      "hel_test_05",
+      "blackboard"
+    ],
+    [
+      "hel_test_05",
+      "workflow"
+    ],
+    [
+      "hel_test_07",
+      "mas"
+    ],
+    [
+      "hel_test_07",
+      "blackboard"
+    ],
+    [
+      "hel_test_07",
+      "workflow"
+    ],
+    [
+      "hel_test_07",
+      "single_agent"
+    ],
+    [
+      "hel_test_01",
+      "blackboard"
+    ],
+    [
+      "hel_test_01",
+      "workflow"
+    ],
+    [
+      "hel_test_01",
+      "single_agent"
+    ],
+    [
+      "hel_test_01",
+      "mas"
+    ],
+    [
+      "hel_test_15",
+      "workflow"
+    ],
+    [
+      "hel_test_15",
+      "single_agent"
+    ],
+    [
+      "hel_test_15",
+      "mas"
+    ],
+    [
+      "hel_test_15",
+      "blackboard"
+    ],
+    [
+      "hel_test_20",
+      "single_agent"
+    ],
+    [
+      "hel_test_20",
+      "mas"
+    ],
+    [
+      "hel_test_20",
+      "blackboard"
+    ],
+    [
+      "hel_test_20",
+      "workflow"
+    ],
+    [
+      "hel_test_02",
+      "mas"
+    ],
+    [
+      "hel_test_02",
+      "blackboard"
+    ],
+    [
+      "hel_test_02",
+      "workflow"
+    ],
+    [
+      "hel_test_02",
+      "single_agent"
+    ],
+    [
+      "hel_test_08",
+      "blackboard"
+    ],
+    [
+      "hel_test_08",
+      "workflow"
+    ],
+    [
+      "hel_test_08",
+      "single_agent"
+    ],
+    [
+      "hel_test_08",
+      "mas"
+    ],
+    [
+      "hel_test_06",
+      "workflow"
+    ],
+    [
+      "hel_test_06",
+      "single_agent"
+    ],
+    [
+      "hel_test_06",
+      "mas"
+    ],
+    [
+      "hel_test_06",
+      "blackboard"
+    ],
+    [
+      "hel_test_04",
+      "single_agent"
+    ],
+    [
+      "hel_test_04",
+      "mas"
+    ],
+    [
+      "hel_test_04",
+      "blackboard"
+    ],
+    [
+      "hel_test_04",
+      "workflow"
+    ],
+    [
+      "hel_test_14",
+      "mas"
+    ],
+    [
+      "hel_test_14",
+      "blackboard"
+    ],
+    [
+      "hel_test_14",
+      "workflow"
+    ],
+    [
+      "hel_test_14",
+      "single_agent"
+    ],
+    [
+      "hel_test_10",
+      "blackboard"
+    ],
+    [
+      "hel_test_10",
+      "workflow"
+    ],
+    [
+      "hel_test_10",
+      "single_agent"
+    ],
+    [
+      "hel_test_10",
+      "mas"
+    ],
+    [
+      "hel_test_16",
+      "workflow"
+    ],
+    [
+      "hel_test_16",
+      "single_agent"
+    ],
+    [
+      "hel_test_16",
+      "mas"
+    ],
+    [
+      "hel_test_16",
+      "blackboard"
+    ],
+    [
+      "hel_test_03",
+      "single_agent"
+    ],
+    [
+      "hel_test_03",
+      "mas"
+    ],
+    [
+      "hel_test_03",
+      "blackboard"
+    ],
+    [
+      "hel_test_03",
+      "workflow"
+    ],
+    [
+      "hel_test_09",
+      "mas"
+    ],
+    [
+      "hel_test_09",
+      "blackboard"
+    ],
+    [
+      "hel_test_09",
+      "workflow"
+    ],
+    [
+      "hel_test_09",
+      "single_agent"
+    ],
+    [
+      "hel_test_11",
+      "blackboard"
+    ],
+    [
+      "hel_test_11",
+      "workflow"
+    ],
+    [
+      "hel_test_11",
+      "single_agent"
+    ],
+    [
+      "hel_test_11",
+      "mas"
+    ],
+    [
+      "hel_test_18",
+      "workflow"
+    ],
+    [
+      "hel_test_18",
+      "single_agent"
+    ],
+    [
+      "hel_test_18",
+      "mas"
+    ],
+    [
+      "hel_test_18",
+      "blackboard"
+    ],
+    [
+      "hel_test_17",
+      "single_agent"
+    ],
+    [
+      "hel_test_17",
+      "mas"
+    ],
+    [
+      "hel_test_17",
+      "blackboard"
+    ],
+    [
+      "hel_test_17",
+      "workflow"
+    ],
+    [
+      "hel_test_12",
+      "mas"
+    ],
+    [
+      "hel_test_12",
+      "blackboard"
+    ],
+    [
+      "hel_test_12",
+      "workflow"
+    ],
+    [
+      "hel_test_12",
+      "single_agent"
+    ],
+    [
+      "hel_test_19",
+      "blackboard"
+    ],
+    [
+      "hel_test_19",
+      "workflow"
+    ],
+    [
+      "hel_test_19",
+      "single_agent"
+    ],
+    [
+      "hel_test_19",
+      "mas"
+    ]
+  ],
+  "runner": "5699e0dfb3d8fb335800ea3c9b573ecbf6bade008e6a767d493522b9d68b0e4b",
+  "share_usd": "0.05",
+  "cap_usd": "4.00"
+}

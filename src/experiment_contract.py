@@ -115,6 +115,19 @@ def low_profile(config):
     return config
 
 
+HEL20 = "hel20_v1"
+
+
+def hel20_config(base, scenario):
+    """Only the registered test split can replace the development input."""
+    pins = read_json(ROOT / "data/benchmark/hel20_pins.json")
+    if (digest(pins) != "355be2f7a468754a77ad05e0a0c8cc86d7839a507d3525702565be8127cc2d13"
+            or scenario not in pins or base["llm"]["model"] != FLASH):
+        raise ValueError("Unregistered HEL20 input")
+    return dict(base, experiment_contract=HEL20, scenario=scenario, cases="data/benchmark/hel20.json",
+                diagnostic_profile=HEL20, runs_dir="runs/hel20")
+
+
 def settings(config, architecture):
     expected = expected_profile(architecture, config.get("implementation_version"), config["llm"]["model"],
                                 output_tokens=config["limits"]["output_tokens"])
@@ -123,6 +136,8 @@ def settings(config, architecture):
     if config["llm"]["model"] == FLASH and (config.get("execution") == "flash_common_v1" or
             (architecture == "single_agent" and config.get("execution") == "flash_single_v1")):
         expected.update(limits=COMMON_LIMITS.copy(), execution=config["execution"], snapshot_feasibility_policy="helsinki_snapshot_v1")
+    if config.get("experiment_contract") == HEL20:
+        expected = hel20_config(expected, config["scenario"])
     if config != expected:
         raise ValueError("Development contract, implementation or configuration mismatch")
     extra = {"execution": config["execution"]} if config.get("execution") else {}
@@ -136,7 +151,7 @@ def settings(config, architecture):
     if config["implementation_version"] in {"simple_mas_v2", "blackboard_v1"}:
         from .architectures.mas_budget import LIMITS
         extra["assignment_limits"] = jsonable(LIMITS)
-    return dict(experiment_contract=VERSION, implementation_version=config["implementation_version"], **extra,
+    return dict(experiment_contract=config["experiment_contract"], implementation_version=config["implementation_version"], **extra,
                 configuration_hash=digest(config), reporting_version="counts_v1", shift_checkout=True,
                 route_cache="cold_per_run", selection_limit=config["alternative_limit"])
 
@@ -151,13 +166,20 @@ def check_run(architecture, version, workflow_contract, runtime, client, limit, 
         low_profile(config)
     baseline = read_json(BASELINE)
     reference = baseline["reference_manifest"]
-    if (digest(request) != reference["request_hash"] or digest(catalogs) != reference["snapshot_hash"]
-            or digest(evidence.manifest) != reference["snapshot_manifest_hash"]
-            or digest(profile.public) != baseline["public_profile_hash"]
-            or (client.mode == "real" and digest(profile) != reference["profile_hash"])):
+    if version == HEL20:
+        config = hel20_config(config, request.id)
+        pins = read_json(ROOT / "data/benchmark/hel20_pins.json")
+        if pins[request.id] != [digest(request), digest(profile)]:
+            raise ValueError("Different HEL20 request or profile")
+    elif (version != VERSION or digest(request) != reference["request_hash"]
+          or digest(profile.public) != baseline["public_profile_hash"]
+          or (client.mode == "real" and digest(profile) != reference["profile_hash"])):
+        raise ValueError("Frozen pilot inputs differ")
+    if (digest(catalogs) != reference["snapshot_hash"]
+            or digest(evidence.manifest) != reference["snapshot_manifest_hash"]):
         raise ValueError("Frozen pilot inputs differ")
     limits_type = BranchLimits if architecture == "workflow" else PlanningLimits
-    if (version != VERSION or workflow_contract != config["workflow_contract"] or
+    if (workflow_contract != config["workflow_contract"] or
             runtime.limits != Limits(**config["limits"]) or limit != config["alternative_limit"] or
             runtime.branch_limits != limits_type(**config["branching"]) or
             runtime.schedule_quality != ScheduleQuality(**config["schedule_quality"]) or
