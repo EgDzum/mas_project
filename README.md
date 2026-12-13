@@ -6,6 +6,8 @@
 
 **[Скачать Helsinki Studio с Яндекс Диска (ZIP, 644,71 МБ)](https://disk.yandex.ru/d/C6FzxukulTSMiw)**
 
+**Без интерфейса:** [проверить один сохранённый маршрут](#cli-replay) · [пересчитать 150 запусков](#cli-all) · [запустить новый эксперимент из терминала](#cli-new).
+
 В комплект входят проект с результатами HEL20/HEL5, готовый граф Valhalla и установщик. В каталоге с `compose.yaml` команды `powershell -NoProfile -ExecutionPolicy Bypass -File .\launch.ps1 check` (Windows) и `bash launch.sh check` (Linux) выполняют бесплатную проверку и запускают интерфейс. Для ввода своего ключа замените `check` на `start`.
 
 ![Архивная поездка HEL01, программа и карта Хельсинки](research_ui/preview/Travel1440.jpg)
@@ -78,6 +80,29 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install tzdata==2026.6
 $env:PYTHONUTF8 = "1"
 ```
+
+<a id="cli-replay"></a>
+
+### Быстрая проверка одного запуска без интерфейса
+
+После шагов 1 и 2 выполните в PowerShell из папки `hel-check`. Для этого примера не нужны Streamlit, API-ключ или работающая Valhalla. Первая команда проверяет протокол без генерации, вторая запрещает сеть, повторно оценивает сохранённый запуск HEL01 и сверяет оценку с архивом.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m benchmark.hel20 plan
+.\.venv\Scripts\python.exe -B -c "from src.offline import deny_network; deny_network(); from benchmark.hel20 import LIVE, inspect; e=inspect(LIVE,'hel_test_01','blackboard',True); print(e['status'],len(e['rows']),e['metrics']['SnapshotSuccess@10'])"
+```
+
+Ожидаемая последняя строка — `resource_limit 3 True`. Blackboard MAS остановила поиск по лимиту, успев сохранить три проверенных варианта. Хотя бы один достиг порога персонализации. Параметр `True` у `inspect` проверяет, что исходный запуск был реальным. Он не разрешает новые запросы.
+
+Для других запусков HEL20 замените `hel_test_01` на идентификатор от `hel_test_01` до `hel_test_20`, а `blackboard` на `workflow`, `single_agent` или `mas`. План, оценки и журнал находятся в `runs/hel20/final-v1/<сценарий>-<архитектура>/full/` в файлах `result.json`, `evaluation.json` и `events.jsonl`. [Примеры в читаемом виде](docs/hel20_analysis/trips.md).
+
+Для Linux или Windows с уже подготовленным томом Docker из варианта 2 можно проверить тот же запуск без сети и без запуска интерфейса. Команда использует локальный образ и существующий том только для чтения.
+
+```sh
+docker run --rm --network none -v helsinki-review_study:/study:ro helsinki-studio:1.0.0 python -B -c "from src.offline import deny_network; deny_network(); from benchmark.hel20 import LIVE, inspect; e=inspect(LIVE,'hel_test_01','blackboard',True); print(e['status'],len(e['rows']),e['metrics']['SnapshotSuccess@10'])"
+```
+
+<a id="cli-all"></a>
 
 ### 3. Пересчитать обе серии без сети
 
@@ -172,6 +197,50 @@ SHA-256 архива графа — `8c0c8d465fcac76692917a61d22061ea58d82328c5b
 - В архиве графа ([хеши файлов](delivery/graph.sha256)) находятся готовые тайлы дорог и транспорта, admin.sqlite, timezones.sqlite, valhalla.json, ready, manifest.json и исходный downloads/hsl.zip. Промежуточные файлы сборки и исходный PBF для работы сервиса не требуются. Источники — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) через Geofabrik и [HSL](https://www.hsl.fi/en/hsl/open-data). Версия расписания 11.12.2026, в граф импортированы даты 10–23 декабря 2026 года.
 - У всех 150 запусков совпали метаданные графа, включая SHA-256 обоих источников и `tileset_last_modified=1796991847`. SHA-256 файла tiles.tar при экспорте — `ad56da9e2c2bf90ac498239fb5aee4cab5a94956d68906bcca262638b987d765`. Этот хеш снят при подготовке поставки. Сохранённые маршруты служат первичным доказательством исторических расчётов. Неподтверждённое расписание остаётся помеченным.
 - Автоматический повтор исследовательской выборки — отдельная процедура [HEL20](docs/hel20_protocol.md) и [HEL5](docs/hel5_protocol.md) в специально подготовленной копии. Интерактивный режим предназначен для самостоятельных запусков и не запускает массовую серию.
+
+<a id="cli-new"></a>
+
+## Новый эксперимент из терминала без Streamlit
+
+Это дополнительный путь для **Windows и PowerShell**. Для проверки опубликованных результатов достаточно [бесплатных команд](#cli-replay). Для собственного запроса с диалогом и перепланированием используйте [вариант 2](#interactive). Пакетный планировщик работает с зарегистрированными сценариями и ответами симулятора.
+
+Используйте копию `hel-check` из шагов 1–2. Контрольная сумма кода включает байты файлов и разделители путей Windows. На Linux проверка протокола `plan` может завершиться ошибкой `Frozen experiment code differs` даже при совпадении всех 341 контрольных сумм. В Git также возможна замена окончаний строк, а в ветке main из `trips.md` удалены четыре пустые строки после выпуска архива. Не заменяйте эталонные хеши.
+
+1. **Маршрутизация.** В папке распакованного внешнего комплекта рядом с `compose.yaml` выполните команды ниже. Порт 8002 должен быть свободен. Контейнер доступен только на этом компьютере.
+
+```powershell
+$env:HEL_SESSION_KEY = 'offline'
+docker compose run --rm -T prepare
+if ($LASTEXITCODE -ne 0) { throw 'Проверьте оба ZIP и их контрольные суммы' }
+docker compose run --rm -d --name hel-cli-router -p 127.0.0.1:8002:8002 valhalla
+```
+
+2. **Проверка окружения без генерации.** В той же консоли после старта Valhalla перейдите в `hel-check`. Пример предполагает, что она находится рядом с `compose.yaml`. Из архива графа извлекаются только сведения о графе и исходное расписание. [Дополнительный журнал проверки отключённого reasoning](docs/flash-no-thinking-01.jsonl) требуется для пакетного допуска и отсутствует во внутреннем ZIP.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8002/status
+Set-Location .\hel-check
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe -m pip install openai==2.54.0 tiktoken==0.12.0 regex==2026.12.10
+.\.venv\Scripts\python.exe -B -c "import zipfile; zipfile.ZipFile('../valhalla-hel-3.9.3.zip').extractall('infrastructure/valhalla/.local', ['manifest.json','downloads/hsl.zip'])"
+$probe = 'runs/helsinki-openrouter/flash-no-thinking-01'
+New-Item -ItemType Directory -Force -Path $probe | Out-Null
+Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/kamawwanai/mas_project/main/docs/flash-no-thinking-01.jsonl' -OutFile "$probe/events.jsonl"
+if ((Get-FileHash "$probe/events.jsonl").Hash -ne 'e17a5f8d7545607951312d0d65a59222ba2e0d2eff6db857aa5dec219143a8c2') { throw 'Журнал не прошёл проверку' }
+.\.venv\Scripts\python.exe -B -m benchmark.hel20 preflight
+if ($LASTEXITCODE -ne 0) { throw 'Допуск не получен. Не переходите к генерации' }
+```
+
+`preflight` запрашивает публичные метаданные провайдера без вызова модели. Замороженная проверка допускает цены от 13.12.2026 в течение семи дней после проверки включительно. После 20.12.2026 команда остановится с `Pricing is stale`. Для новых исследований понадобится отдельно проверенная и заново зафиксированная конфигурация. Исторический replay от срока действия цен не зависит.
+
+3. **Только при намерении оплатить один запуск.** Следующая команда использует штатный `run_job` с долей бюджета 0,05 USD, проверяет допуск и сохраняет новый HEL01 в отдельной папке `runs/manual-…`. Команда не обновляет таблицы HEL20/HEL5. Ключ вводится в скрытом поле.
+
+```powershell
+$env:OPENROUTER_API_KEY = (Get-Credential -UserName OpenRouter -Message 'OpenRouter API key').GetNetworkCredential().Password
+try { .\.venv\Scripts\python.exe -B -c "from benchmark import hel20 as b; assert b.protocol()==b.read_json(b.ROOT/'data/benchmark/hel20_protocol.json'); b.preflight(require_key=True); out=b.ROOT/'runs'/('manual-'+b.uuid4().hex); out.mkdir(); print(out,flush=True); print(b.run_job(out,'hel_test_01','blackboard',True))" } finally { Remove-Item Env:OPENROUTER_API_KEY -ErrorAction SilentlyContinue }
+```
+
+Остановите запущенный для CLI маршрутизатор командой `docker stop hel-cli-router`. Для массовых запусков применяются отдельные [протокол HEL20](docs/hel20_protocol.md) и [протокол HEL5](docs/hel5_protocol.md). В поставке каталоги результатов уже заняты. Не удаляйте их и не используйте `--resume` для новой серии.
 
 ## Структура
 

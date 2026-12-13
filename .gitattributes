@@ -11,3 +11,4 @@ infrastructure/valhalla/*.sh text eol=lf
 data/reference_plans/*.json text eol=lf
 # Preserve archived pre-change bytes, including their original line endings.
 data/history/** -text
+docs/flash-no-thinking-01.jsonl -text
