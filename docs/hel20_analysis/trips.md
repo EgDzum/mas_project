@@ -8,7 +8,6 @@
 
 | Декабрь | Интервал | Событие | ID или путь | Сумма, € |
 |---|---|---|---|---:|
-
 | 19 | 07:04:00–08:59:00 | [InterCity 164](https://www.vr.fi/en) | hel_transport_009 | 43.80 |
 | 19 | 08:59:00–09:27:39 | Пешком · 28.7 мин ходьбы | route_08617e646d5f |  |
 | 19 | 09:28:00–09:58:00 | [Cafe Regatta](https://www.caferegatta.fi/) | hel_food_001 | 13.30 |
@@ -37,7 +36,6 @@
 
 | Декабрь | Интервал | Событие | ID или путь | Сумма, € |
 |---|---|---|---|---:|
-
 | 19 | 09:30:00–11:45:00 | [OB3](https://www.onnibus.com/) | hel_transport_099 | 27.00 |
 | 19 | 11:45:00–12:08:40 | Пешком · 23.7 мин ходьбы | route_835c7f277724 |  |
 | 19 | 12:14:00–13:29:00 | [Theatre Museum (Teatterimuseo)](https://teatterimuseo.fi/en/info/opening-hours/) | hel_place_022 | 32.00 |
@@ -69,7 +67,6 @@
 
 | Декабрь | Интервал | Событие | ID или путь | Сумма, € |
 |---|---|---|---|---:|
-
 | 19 | 07:00:00–09:40:00 | [V130](https://www.onnibus.com/) | hel_transport_097 | 21.80 |
 | 19 | 09:40:00–09:50:12 | Пешком · 10.2 мин ходьбы | route_771668744762 |  |
 | 19 | 10:00:00–10:45:00 | [Oodi Food & Co — first floor](https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/food--co/kaupungit/helsinki/oodi/) | hel_food_005 | 26.00 |
@@ -101,7 +98,6 @@
 
 | Декабрь | Интервал | Событие | ID или путь | Сумма, € |
 |---|---|---|---|---:|
-
 | 19 | 08:30:00–11:15:00 | [V130](https://www.onnibus.com/) | hel_transport_098 | 23.80 |
 | 19 | 11:15:00–11:30:52 | Пешком · 15.9 мин ходьбы | route_14739962735b |  |
 | 19 | 11:36:00–12:21:00 | [Market Square — Kauppatori](https://helsingintorit.fi/en/market-squares/) | hel_place_032 | 0.00 |
