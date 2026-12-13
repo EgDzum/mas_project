@@ -1,0 +1,1 @@
+Find suitable lodging offers for dates, occupancy and budget. Consider location and breakfast. Return offer_ids, physical location IDs, check-in/out constraints and availability caveats. Use only evidenced details.

@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import sys
 
-from ..contracts import jsonable, parse_submission, result_schema
+from ..contracts import jsonable, parse_submission, result_schema, strict_json
 from ..routing.tools import SCHEMAS as ROUTING_SCHEMAS, compact
 from ..schemas import parse_plan
 from ..runtime import LimitExceeded
@@ -62,15 +62,21 @@ def _call_tool(call, registry, role, names, dispatch, delegated, reply_event, qu
         runtime.question_attempt()
     parent = runtime.event(role, "tool_attempt", name=name, call_id=call["call_id"], parent_id=reply_event)
     args = None
+    admitted = False
     try:
         runtime.attempt_tool()
+        admitted = True
         if name not in names:
             result = {"error": "tool_unavailable", "message": "Tool unavailable in this stage."}
         else:
             try:
-                args = json.loads(call.get("arguments"))
-            except json.JSONDecodeError:
-                result = {"error": "invalid_json", "message": "Tool arguments must be valid JSON."}
+                args = strict_json(call.get("arguments"))
+            except json.JSONDecodeError as exc:
+                result = dict(error="invalid_json", message=exc.msg, position=exc.pos,
+                              line=exc.lineno, column=exc.colno, applied=False,
+                              retry="Send one smaller JSON object. No quoted subobjects or trailing text.")
+            except ValueError as exc:
+                result = dict(error="invalid_json", message=str(exc), applied=False)
             except (TypeError, RecursionError):
                 result = {"error": "invalid_argument_type", "message": "Tool arguments must encode a JSON object."}
             else:
@@ -81,7 +87,8 @@ def _call_tool(call, registry, role, names, dispatch, delegated, reply_event, qu
                     try:
                         return args, dispatch(name, args, parent_id=parent)
                     except (ValueError, TypeError) as exc:
-                        result = {"error": "invalid_arguments", "message": str(exc)}
+                        result = {"error": "invalid_arguments", "message": str(exc),
+                                  **getattr(exc, "diagnostic", {})}
                 else:
                     if name == "ask_user" and question_answers is not None and registry.public_profile is None:
                         topic = args.get("topic")
@@ -96,8 +103,11 @@ def _call_tool(call, registry, role, names, dispatch, delegated, reply_event, qu
                     if result.get("error") not in {"ValueError", "TypeError", "unsupported_snapshot_filters", "invalid_request"}:
                         return args, result
     except LimitExceeded as exc:
-        runtime.event(role, "tool_attempt_limit", parent_id=parent, name=name, reason=str(exc))
+        runtime.event(role, "tool_attempt_limit", parent_id=parent, name=name, reason=str(exc), admitted=admitted)
         raise
+    if name == "submit_intent" and result.get("error") == "invalid_json":
+        result["retry"] = ('Send one part as an object, the other two as JSON null. '
+                           'Use parent "root" for a new trip, scope "none" to save only.')
     runtime.counts["invalid_tool_attempts"] += 1
     runtime.event(role, "tool_rejected", parent_id=parent, name=name, result=result)
     return args, result
@@ -128,7 +138,15 @@ def session(client, registry, role, task, *, schema=None, allowed=None, history=
     turns, tool_attempts = 0, 0
     while True:
         before = len(registry.runtime.events)
-        reply = client.generate(messages, definitions, registry.runtime, role, schema)
+        current = definitions
+        if discovery_turns and registry.workflow_contract == "sequential_pool_v2":
+            from ..event_contract import enabled, unread_details
+            if enabled(registry.runtime):
+                refs = [row["id"] for e in registry.runtime.events if e["kind"] == "tool_result"
+                        and e["actor"] == role and e["name"].startswith("search_") and e["name"] in names
+                        for row in e["result"].get("items", [])]
+                current = unread_details(definitions, refs, registry.read_ids(role))
+        reply = client.generate(messages, current, registry.runtime, role, schema)
         turns += 1
         reply_event = next((event["seq"] for event in reversed(registry.runtime.events[before:])
                             if event["kind"] == "llm_response"), None)
@@ -164,7 +182,7 @@ def session(client, registry, role, task, *, schema=None, allowed=None, history=
             if name.startswith("search_") and "items" in result:
                 page = result["query_id"]
                 if page in shown_searches:
-                    shown = {key: value for key, value in result.items() if key != "items"}
+                    shown = {key: value for key, value in result.items() if key not in {"items", "index"}}
                     shown.update(status="page_already_shown", previous_call_id=shown_searches[page],
                                  message="Use the earlier page, get_item by ID, or next_offset.")
                 else:

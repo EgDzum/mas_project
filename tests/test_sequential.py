@@ -82,7 +82,7 @@ class SequentialTests(unittest.TestCase):
         self.assertEqual(3, len(task(5)["estimates"][0]["cells"][0]))
         self.assertGreater(task(2)["searches"][0]["total"], 3)
         self.assertEqual(3, task(2)["searches"][0]["next_offset"])
-        self.assertEqual(30, task(8)["optimistic_meal_reserves_excluding_travel"]["2026-12-20/any"]["minutes"])
+        self.assertEqual(1, task(8)["optimistic_meal_reserves_excluding_travel"]["2026-12-20/any"]["minutes"])
         food = task(-1)["state"]
         self.assertEqual(["daily_meal_missing"] * 2, [item[0] for item in food["obligations"]])
         self.assertTrue(food["potential_gaps"])

@@ -130,7 +130,7 @@ class JointWorkflowTests(unittest.TestCase):
                                        snapshot_policy=self.config["snapshot_feasibility_policy"], workflow_contract=contract)
         return result, details, runtime, client
 
-    def test_a_and_c_schedule_conflict_uses_catalog_minima_without_estimated_routes(self):
+    def test_a_and_c_schedule_conflict_uses_submitted_durations_without_estimated_routes(self):
         for returned, code in (("hel_transport_050", "activity_window_too_short"),
                                ("hel_transport_061", "joint_day_too_short")):
             with self.subTest(returned=returned):

@@ -119,9 +119,8 @@ def validate_city_fragment(catalogs, request, evidence, start_location_id, items
         if place is None or place.city != request.destination_city or location != place.id:
             fail("LOCATION_DISCONTINUITY", "Visit must refer to a place at the current location")
             continue
-        if event.quantity != request.adults or place.recommended_duration_minutes is None or (
-                event.end_at - event.start_at).total_seconds() < 60 * place.recommended_duration_minutes:
-            fail("VISIT_REQUIREMENTS", "Visit quantity or duration differs from catalog requirements")
+        if event.quantity != request.adults:
+            fail("VISIT_REQUIREMENTS", "Visit quantity differs from group size")
         hours = next((h for h in place.opening_hours if h.date == start.date()), None)
         if hours is None or hours.status == "unknown":
             unknown.append(Problem("UNKNOWN_OPENING_HOURS", "Visit hours unknown", object_id=event.id))
@@ -141,6 +140,8 @@ def validate_city_fragment(catalogs, request, evidence, start_location_id, items
     fare = calculate_fares(tuple(routes.values()), evidence.fares, request.adults) if not errors else None
     if fare is not None and fare["total_minor"] is None:
         unknown.append(Problem("UNKNOWN_HSL_FARE", fare["diagnostic"]))
+    elif fare is not None and fare["status"] == "estimated":
+        unknown.append(Problem("ESTIMATED_HSL_FARE", "HSL cost estimated with ABCDE coverage"))
     if request.currency != "EUR":
         errors.append(Problem("INVALID_PRICE_UNIT", "HSL city fragment requires EUR"))
     total = None if errors or unknown else visits_minor + fare["total_minor"]

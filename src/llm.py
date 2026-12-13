@@ -1,7 +1,8 @@
 """Lazy OpenAI adapter. Constructing a client never performs a request."""
 from __future__ import annotations
 from dataclasses import dataclass, field
-from .runtime import LimitExceeded
+from .runtime import AssignmentReserve, LimitExceeded
+from .openrouter_402 import MAX_RETRIES, payment_details, retry_decision
 import json
 import math
 import os
@@ -48,7 +49,7 @@ def validate_strict_schema(schema):
     visit(schema, "$", root=True)
 
 
-def _reasoning_projection(message, events):
+def _reasoning_projection(message, events, *, require_accounting=False):
     """Estimate only. Keep the actual assistant message and ciphertext intact."""
     details = message.get("reasoning_details")
     if message.get("role") != "assistant" or not isinstance(details, list):
@@ -58,20 +59,31 @@ def _reasoning_projection(message, events):
                  else d for d in details]
     if projected == details:
         return message, 0
+    accounted = set()
     for event in reversed(events):
+        if event["kind"] == "llm_usage_accounted" and event.get("parent_id") is not None:
+            accounted.add((event.get("run_id"), event.get("actor"), event["parent_id"]))
         if (event["kind"] != "llm_response" or event.get("provider_upstream") != "OpenAI"
                 or event.get("model") not in {"openai/gpt-5.4", "openai/gpt-5.4-2026-03-05"}):
             continue
         usage = event.get("usage") or {}
         tokens, total = usage.get("reasoning_tokens"), usage.get("output_tokens")
         choices = (event.get("raw") or {}).get("choices") or []
+        if require_accounting:
+            cost = usage.get("provider_cost_usd")
+            if ((event.get("run_id"), event.get("actor"), event.get("parent_id")) not in accounted
+                    or type(cost) not in (int, float) or not math.isfinite(cost) or cost < 0
+                    or type(tokens) is not int or tokens <= 0):
+                continue
         if (type(tokens) is int and type(total) is int and 0 <= tokens <= total
-                and len(choices) == 1 and choices[0]["message"].get("reasoning_details") == details):
+                and isinstance(choices, list) and len(choices) == 1 and isinstance(choices[0], dict)
+                and isinstance(choices[0].get("message"), dict)
+                and choices[0]["message"].get("reasoning_details") == details):
             return dict(message, reasoning_details=projected), tokens
     return message, 0
 
 
-def input_reservations(payload, encoder=None, *, events=()):
+def input_reservations(payload, encoder=None, *, events=(), verified_cost=False):
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     conservative = len(serialized.encode("utf-8")) + 1024
     estimated = math.ceil(len(encoder.encode_ordinary(serialized)) * 1.25) + 1024 if encoder else conservative
@@ -81,13 +93,18 @@ def input_reservations(payload, encoder=None, *, events=()):
         # assistant blocks, charging their originating reasoning usage instead.
         messages, charge = [], 0
         for original in payload.get("messages", []):
-            message, tokens = _reasoning_projection(original, events)
+            message, tokens = _reasoning_projection(original, events, require_accounting=verified_cost)
             charge += tokens
             messages.append(message)
         if messages != payload.get("messages", []):
             projected = json.dumps(dict(payload, messages=messages), ensure_ascii=False, separators=(",", ":"),
                                    allow_nan=False)
             estimated = min(estimated, math.ceil((len(encoder.encode_ordinary(projected)) + charge) * 1.25) + 1024)
+            if verified_cost:
+                # Bound every remaining byte as before, plus 125% of the original
+                # reasoning tokens on every occurrence, even if already billed.
+                bound = len(projected.encode("utf-8")) + 1024 + math.ceil(charge * 1.25)
+                monetary = max(estimated, min(monetary, bound))
     return estimated, monetary
 
 
@@ -246,6 +263,12 @@ class OpenAIClient:
                 validate_strict_schema(tool["parameters"])
         generation = dict(generation)
         extra = {"provider": self.config["provider_routing"]}
+        if self.config["model"] == "deepseek/deepseek-v4-pro":
+            # Enforce the promotional rate on every request, even after preflight.
+            extra["provider"] = dict(extra["provider"], max_price={
+                "prompt": 0.20787, "completion": 0.41574, "request": 0})
+        if self.config["model"] == "deepseek/deepseek-v4.1-flash-1017":
+            extra["provider"] = dict(extra["provider"], max_price={"prompt": .02, "completion": .50, "request": 0})
         if "reasoning" in generation:
             extra["reasoning"] = generation.pop("reasoning")
         args = {"model": self.config["model"], "messages": self._chat_messages(messages),
@@ -292,19 +315,24 @@ class OpenAIClient:
     def generate(self, messages, tools, runtime, actor, schema=None):
         payload = self.payload(messages, tools, schema, runtime.limits.max_output_tokens)
         wire = {**{k: v for k, v in payload.items() if k != "extra_body"}, **payload.get("extra_body", {})}
-        estimated, monetary = input_reservations(wire, self.encoder, events=runtime.events)
+        verified = getattr(runtime, "reservation_policy", None) == "verified_reasoning_v1"
+        estimated, monetary = input_reservations(wire, self.encoder, events=runtime.events, verified_cost=verified)
+        context_bound = monetary
+        if verified:
+            # Keep the original full-wire context check independent of pricing.
+            context_bound = input_reservations(wire, self.encoder)[1]
         output_key = "max_tokens" if self.transport == "chat_completions" else "max_output_tokens"
         context = self.config.get("context_window")
         ceiling = min(runtime.limits.max_output_tokens, self.config.get("max_completion_tokens", runtime.limits.max_output_tokens))
         if context is not None:
-            ceiling = min(ceiling, context - monetary)
+            ceiling = min(ceiling, context - context_bound)
             if ceiling <= 0:
                 runtime.event(actor, "llm_reservation_rejected", budget="context", reason="context_reservation",
                               context_limit=context, estimated_input_tokens=estimated, monetary_input_tokens=monetary)
                 raise LimitExceeded("context_reservation")
         send = self.client.responses.create if self.transport == "responses" else self.client.chat.completions.create
         attempts = self.config.get("max_attempts", 3)
-        for attempt in range(attempts):
+        for attempt in range(max(attempts, MAX_RETRIES+1)):
             maximum = runtime.reserve_llm(estimated, actor=actor, monetary_input_tokens=monetary, output_ceiling=ceiling)
             payload[output_key] = wire[output_key] = maximum
             if attempt == 0:
@@ -313,9 +341,11 @@ class OpenAIClient:
             stage = next((event["stage"] for event in reversed(runtime.events)
                           if event["actor"] == actor and event["kind"] == "stage"), None)
             parent = runtime.event(actor, "llm_request", attempt=attempt+1, provider=self.provider,
+                                   logical_call=runtime.counts["llm_calls"], physical_attempt=runtime.counts["llm_attempts"],
                                    transport=self.transport, model=self.config["model"], input=messages, tools=tools, stage=stage,
                                    schema=schema, payload=wire, estimated_global_input_tokens=estimated,
                                    monetary_input_tokens=monetary, reserved_output_tokens=maximum,
+                                   context_input_bound=context_bound,
                                    context_limit=context, tokenizer=self.config.get("tokenizer") if self.encoder else None,
                                    remaining_input_tokens=runtime.limits.input_tokens-runtime.counts["input_tokens"],
                                    remaining_output_tokens=runtime.limits.output_tokens-runtime.counts["output_tokens"],
@@ -367,12 +397,25 @@ class OpenAIClient:
                     if value.get("model") not in {self.config["model"], self.config.get("upstream_model", self.config["model"])}:
                         raise APIUnavailable("Unexpected OpenRouter model")
                     upstream = value.get("provider")
-                    if not isinstance(upstream, str) or upstream.casefold() not in self.config["provider_routing"]["only"]:
+                    allowed = self.config["provider_routing"]["only"]
+                    if self.config["model"] == "deepseek/deepseek-v4-pro" and allowed == ["baidu/fp8"]:
+                        allowed = ["baidu"]  # Response reports provider name, routing uses endpoint tag.
+                    if self.config["model"] == "deepseek/deepseek-v4.1-flash-1017" and allowed == ["relace/prime"]:
+                        allowed = ["relace"]
+                    if not isinstance(upstream, str) or upstream.casefold() not in allowed:
                         raise APIUnavailable("Unexpected or unreported OpenRouter upstream")
                 if response_id is None:
                     if self.config.get("diagnostic_wire_checks"):
                         raise APIUnavailable("OpenRouter response has no generation ID")
                     raise AttributeError("Provider response has no ID")
+                if finish == "length":
+                    runtime.event(actor, "generation_stop", parent_id=parent, reason="finish_reason:length")
+                    raise LimitExceeded("finish_reason:length")
+                if self.config.get("generation", {}).get("reasoning", {}).get("enabled") is False:
+                    message = choices[0].get("message") or {}
+                    if (not usage or usage.get("reasoning_tokens") != 0
+                            or message.get("reasoning") or message.get("reasoning_details")):
+                        raise APIUnavailable("Reasoning disabled but zero usage not confirmed")
                 if decode_error is not None:
                     raise decode_error
                 return decoded
@@ -384,12 +427,33 @@ class OpenAIClient:
                 # Only explicit rate rejection / client HTTP rejection establishes
                 # no generation. Transport, server and decoding failures may bill.
                 status = getattr(exc, "status_code", 0) or 0
+                if status == 402 and self.provider == "openrouter":
+                    info = payment_details(exc)
+                    decision = retry_decision(info, attempt, runtime) if not accounted else "already_accounted"
+                    wait = max(1, info["retry_after_seconds"] or 0)
+                    if decision == "retry" and time.monotonic()-runtime.started+wait >= runtime.limits.seconds:
+                        decision = "wall_time"
+                    runtime.event(actor, "llm_http_outcome", parent_id=parent, http_status=402,
+                                  error_type=type(exc).__name__, attempt=attempt+1, payment=info,
+                                  known_usage=accounted or info["confirmed_in_flight"],
+                                  retry_decision=decision, wait_seconds=wait if decision == "retry" else 0)
+                    if decision == "retry":
+                        time.sleep(wait)
+                        # The next iteration rechecks all ceilings and consumes a real attempt.
+                        continue
+                    if not accounted and not info["confirmed_in_flight"]:
+                        runtime.mark_unknown_usage()
+                    if decision in {"wall_time", "attempt_limit"}:
+                        raise LimitExceeded("wall_time" if decision == "wall_time" else "llm_attempts") from None
+                    if decision == "assignment_reserve":
+                        raise AssignmentReserve(decision) from None
+                    raise APIUnavailable("OpenRouter HTTP 402: " + decision) from None
                 runtime.event(actor, "llm_http_outcome", parent_id=parent, http_status=status or None,
                               known_usage=accounted, error_type=type(exc).__name__)
                 rejected = isinstance(exc, self.sdk.RateLimitError) or status in {400, 401, 403, 404, 413, 422, 429}
                 if not accounted and not rejected:
                     runtime.mark_unknown_usage()
                 retryable = isinstance(exc, self.sdk.RateLimitError) and not accounted
-                if not retryable or attempt == attempts-1:
+                if not retryable or attempt >= attempts-1:
                     raise
                 time.sleep(self.config.get("retry_backoff_seconds", 1)*(attempt+1))

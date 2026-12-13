@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "request_hash": "e1bb2700f9534c64d86e4e22d6f1ed134c61cb1af22e258f93e39d69ee322902",
+    "profile_hash": "45d6d32f4ae60fafdfabc2bd05fb8dc3b6456370560166d0e614eb7e635450a1",
+    "snapshot_hash": "3e258f7ecb064987bb7f20c7ad21b14f2367a41126999517fb5d94b8124bf5f3",
+    "snapshot_manifest_hash": "dd50a4c4e9483ac5a006b64148ce094eb0f3330c87c574110bca67b5b72ecacf",
+    "graph_hash": "1da13cc1273aeaaa015d4196fc1105dd4b3f60fc1373cfdf0c1bda4d0b2026b1",
+    "routing_access_hash": "8909faa08e5098af2484c56323b92258ae4c060623a4b34e44bfdb93d321af0c"
+  },
+  "interfaces": {
+    "single_agent_v4": {
+      "tools_hash": "cda748257657560ae2cbe1c7457a66ebfe56edb4b336e0c93986a533c9b01b96",
+      "prompt_hash": "11c446230e36ffc5053da9ac6e19203381f5499e0b324a7657471c0b1108ed5e"
+    },
+    "simple_mas_v2": {
+      "tools_hash": "75f9ff0dde3cf05a96e8eafbe7d998a9941d46e567960c5dc7e6302a34f23883",
+      "prompt_hash": "434f7dc697e8cfc694bb556e93caf9dd58553bc9c9855dbf53963c3c1cb554ab"
+    },
+    "blackboard_v1": {
+      "tools_hash": "55c7f0a8f18e2a131422cf0639e4013cfe6f2ac4f5d2c61b01dafae055c832a4",
+      "prompt_hash": "cdf3888aba076c294f771ac79e5af7947e86a4f372819667f4845ec60808c780"
+    },
+    "sequential_pool_v2": {
+      "tools_hash": "df75f4c3fb6a9a790e5b848f2f181cb9aec837447249bf617cb10d0e5c02c663",
+      "goals_hash": "1bac66b9b577e2708a7e77303f6a747d7286d1421741a0ad1aded674e7f5aa3e",
+      "stage_schemas_hash": "cb1c1001ee6faeff6559722a52177f901559f1d2e791a18b3491bab5edef26f2"
+    }
+  }
+}

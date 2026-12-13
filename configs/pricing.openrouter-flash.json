@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "upstream": "relace/prime",
+  "currency": "USD",
+  "unit": "tokens_per_million",
+  "verified_at": "2026-12-13",
+  "verified_timestamp": "2026-12-13T02:13:31+03:00",
+  "source_url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints",
+  "input_per_million": 0.02,
+  "cached_input_per_million": 0.015,
+  "output_per_million": 0.5
+}

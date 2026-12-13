@@ -1,5 +1,6 @@
 """Public views over observed evidence only. No ranking or automatic tool calls."""
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
+from zoneinfo import ZoneInfo
 
 from .contracts import digest
 
@@ -28,6 +29,8 @@ def fact_table(offers, days):
         if not cards:
             continue
         fields = FIELDS[kind].split()
+        if any("terminal_km_direct" in c for c in cards.values()):
+            fields.append("terminal_km_direct")
         columns = ["seq", "name", "price", "kind", "fees_included", *fields]
         if kind in {"places", "food"}:
             columns.append("location_id")
@@ -69,6 +72,41 @@ def fact_table(offers, days):
                     columns.pop(idx)
         tables[kind] = dict(columns=columns, rows=rows, shared=shared)
     return tables
+
+
+def shared_rows(rows):
+    """Return one copy of identical fields. Never conflate absent, null and false."""
+    if len(rows) < 2 or any(not isinstance(row, dict) for row in rows):
+        return {}, rows
+    shared = {key: value for key, value in rows[0].items()
+              if key not in {"id", "offer_id", "version", "key"} and
+              all(key in row and digest(row[key]) == digest(value) for row in rows[1:])}
+    return shared, [{k: v for k, v in row.items() if k not in shared} for row in rows]
+
+
+def stage_view(task):
+    """Preserve parent handles and instance-specific anchors for Food."""
+    view = dict(task)
+    parents = task.get("parents", {})
+    shared, rows = shared_rows(list(parents.values()))
+    if shared:
+        view.update(shared_parent_fields=shared, parents=dict(zip(parents, rows, strict=True)))
+    shared, rows = shared_rows(task.get("offers", []))
+    if shared:
+        view.update(shared_offer_fields=shared, offers=rows)
+    return view
+
+
+def compact_history(memory):
+    """Point to the ordered facts only if the page can be reconstructed exactly."""
+    pages = {}
+    for kind, table in memory["facts"].items():
+        i = table["columns"].index("seq")
+        for ref, row in table["rows"].items():
+            pages.setdefault(("search_"+kind, row[i]), []).append(ref)
+    for row in memory["searches"]["rows"]:
+        if row[6] and row[6] == pages.get((row[1], row[0])):
+            row[6] = {"fact_seq": row[0]}
 
 
 def search_history(events):
@@ -113,7 +151,43 @@ def search_history(events):
     return dict(columns="seq tool filters offset limit total ids new next_offset flags".split(), rows=rows)
 
 
-def coverage(request, offers, history):
+def window_risk(cards, day, cutoff):
+    """Individual opening windows only. No inference about transfers or the whole day."""
+    starts, blocked, shorter, unknown = [], [], [], []
+    for ref, card in cards.items():
+        slots = card["opening_hours"].get(day)
+        minutes = card.get("duration_minutes")
+        if slots == "closed" or slots == []:
+            blocked.append(ref)
+        elif not isinstance(slots, list):
+            unknown.append(ref)
+        else:
+            windows = [(datetime.fromisoformat(a), datetime.fromisoformat(b)) for a, b in slots]
+            starts.extend(a for a, _ in windows)
+            if not any(a + timedelta(minutes=1) <= min(b, cutoff) for a, b in windows):
+                blocked.append(ref)
+            elif minutes and not any(a + timedelta(minutes=minutes) <= min(b, cutoff) for a, b in windows):
+                shorter.append(ref)
+    return dict(earliest_seen_open=min(starts).strftime("%H:%M") if starts else None,
+                possible_conflict=True if blocked else None if unknown or not cards else False,
+                no_open_time=blocked, shorter_possible=shorter, unknown=unknown)
+
+
+def checkout_risk(request, offers, stay):
+    card = offers["stays"].get(stay.offer_id) if stay else None
+    if not card or not card.get("check_out_until"):
+        return None
+    day = request.end_date.isoformat()
+    deadline = datetime.combine(request.end_date, time.fromisoformat(card["check_out_until"]),
+                                ZoneInfo(request.timezone))
+    return dict(stay=stay.offer_id, checkout_must_finish_by=deadline.isoformat(),
+                guidance="Allow extra travel and checkout time. Consider the listed stops AFTER checkout.",
+                blocked_even_without_travel_or_checkout_minutes={
+                    kind: window_risk(offers[kind], day, deadline)["no_open_time"]
+                    for kind in ("places", "food")})
+
+
+def coverage(request, offers, history, selected_return=None):
     day = request.end_date.isoformat()
     rules = request.constraints
     result = dict(last_day=day, visit=rules.activities_on_both_dates or rules.min_visit_minutes_per_day > 0,
@@ -133,15 +207,19 @@ def coverage(request, offers, history):
     if returns:
         cutoff = max(returns) - timedelta(minutes=rules.min_departure_buffer_minutes)
         result["latest_cutoff"] = cutoff.strftime("%H:%M") if cutoff.date() == request.end_date else cutoff.isoformat()
+        if selected_return:
+            ticket = offers["transport"].get(selected_return)
+            if ticket and ticket.get("departure_at") and ticket["service_date"] == day:
+                cutoff = datetime.fromisoformat(ticket["departure_at"]) - timedelta(
+                    minutes=rules.min_departure_buffer_minutes)
+                result.update(selected_return=selected_return, selected_cutoff=cutoff.isoformat())
+        result["window_check"] = ("Selected return if shown, otherwise latest seen. Each card alone, "
+                                  "before travel. If blocked consider later departures via search_transport.")
         risk = {}
         for kind, required in (("places", result["visit"]), ("food", result["meal"])):
             if not required:
                 continue
-            windows = [c["opening_hours"].get(day) for c in offers[kind].values()]
-            starts = [datetime.fromisoformat(a) for slots in windows if isinstance(slots, list)
-                      for a, _ in slots]
-            risk[kind] = dict(earliest_seen_open=min(starts).strftime("%H:%M") if starts else None,
-                              possible_conflict=min(starts) >= cutoff if starts else None)
+            risk[kind] = window_risk(offers[kind], day, cutoff)
         result["observed_only"] = risk
     return result
 

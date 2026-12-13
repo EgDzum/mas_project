@@ -34,8 +34,9 @@ class Progress:
         versions = data.pop("versions_parent_change_status_issue")
         roots = version_view(session, days, request.constraints, versions)
         history = search_history(session.runtime.events)
+        ticket = session.versions[next(reversed(session.versions))].transport if session.flat else None
         return dict(**data, days=days, facts=fact_table(session.facts.offers, days), searches=history,
-                    coverage=coverage(request, session.facts.offers, history),
+                    coverage=coverage(request, session.facts.offers, history, ticket.return_id if ticket else None),
                     versions=versions, independent_root_children_not_merged=roots)
 
     @staticmethod
@@ -43,7 +44,7 @@ class Progress:
         if name.startswith("search_") and "items" in result:
             # The next memory includes all rows and flags, keyed by result seq.
             return dict(search_seq=rt.events[-1]["seq"], **{k: result[k] for k in
-                        ("diagnostic", "filter_guidance") if k in result})
+                        ("diagnostic", "filter_guidance", "index", "arrival_gaps") if k in result})
         if name == "get_item" and "id" in result:
             return dict(detail=result)
         if name == "read_state" and result.get("schedule"):

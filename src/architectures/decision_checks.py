@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from .decisions import (ActivitiesDecision, ActivityChoice, DecisionIssue, ItineraryDecision,
-                        ItineraryEvent, StayDecision, TransportDecision)
+                        ItineraryEvent, StayDecision, TransportDecision, unhandled_luggage)
 from ..routing.evidence import MODES
 from ..routing.exceptions import RoutingError
 from ..routing.models import RouteStatus
@@ -137,8 +137,8 @@ class DecisionChecks:
 
     def _activity_window(self, item, day, travel):
         hours = self._hours(item, day)
-        minimum = item.recommended_duration_minutes
-        if hours is None or hours.status != "open" or minimum is None:
+        minimum = 1  # Positive whole-minute event. The author chooses the actual duration.
+        if hours is None or hours.status != "open":
             return None
         rows = self.catalogs["transport"]
         arrival = rows[travel.outbound_id].arrival_at.astimezone(self.zone) if travel else None
@@ -247,8 +247,6 @@ class DecisionChecks:
                 issue("opening_hours_unknown", path, "unknown", "Known opening window", item.id)
             elif hours.status == "closed":
                 issue("activity_closed", path, choice.date, "Date with an open window", item.id)
-            elif item.recommended_duration_minutes is None:
-                issue("duration_unknown", path, None, "Known minimum duration", item.id)
             else:
                 window = self._activity_window(item, day, travel)
                 if not window["fits"]:
@@ -389,9 +387,6 @@ class DecisionChecks:
         if start.date().isoformat() != choice.date or not hours or not any(
                 start >= slot.start_at and end <= slot.end_at for slot in hours.intervals or ()):
             issue("activity_window", (*path, "start_at"), start, f"Within confirmed opening hours on {choice.date}", item.id)
-        if (end - start).total_seconds() < item.recommended_duration_minutes * 60:
-            issue("activity_duration", (*path, "duration_minutes"), (end - start).total_seconds() / 60,
-                  f"At least {item.recommended_duration_minutes} minutes", item.id)
         if choice.booking_id:
             booking = next(b for b in item.booking_confirmations if b.id == choice.booking_id)
             if not booking.start_at <= start <= end <= booking.end_at:
@@ -441,8 +436,9 @@ class DecisionChecks:
                 issue("night_rest_missing", ("events",), rest[day], f"Required rest on {day}")
         if r.constraints.luggage_required:
             kinds = [e.kind for e in events]
-            if "luggage_drop" not in kinds or "luggage_pickup" not in kinds or kinds.index("luggage_drop") >= kinds.index("luggage_pickup"):
-                issue("luggage_sequence", ("events",), None, "Luggage drop and later pickup")
+            storage = [kind for kind in kinds if kind in {"luggage_drop", "luggage_pickup"}]
+            if unhandled_luggage(kinds) or storage not in ([], ["luggage_drop", "luggage_pickup"]):
+                issue("luggage_sequence", ("events",), None, "Cover visits and meals outside the occupied stay with storage")
         if events and events[-1].kind == "return" and r.constraints.min_departure_buffer_minutes:
             i = len(events) - 2
             minimum = r.constraints.min_departure_buffer_minutes

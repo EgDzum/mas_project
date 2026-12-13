@@ -13,6 +13,7 @@ from .routing.exceptions import RoutingError
 from .routing.tools import SCHEMAS as ROUTING_SCHEMAS, routing_tool
 from .selection import conditional_issues
 from .checks.snapshot_feasibility import assess_snapshot
+from .checks.snapshot_feasibility import PILOT, POLICIES
 
 
 PILOT_SEARCH_FIELDS = {
@@ -32,7 +33,7 @@ PILOT_SEARCH_HELP = {
               "Use min_capacity for at least that many adults per room. Room inventory is unverified."),
     "places": ('Use category for the exact full saved value, for example "museum; art; painting". '
                'Use tag for one component, for example "museum".'),
-    "food": "Price basis is a free-text quote note and can be missing. Reservation requirements are unknown in the source.",
+    "food": "Browse with {}. Compare food_type and cuisine in results. No format filter. Reservation requirements unknown.",
     "transfers": "Use get_route for city transfers in this snapshot.",
 }
 
@@ -57,6 +58,8 @@ class ToolRegistry:
         self.workflow_contract = workflow_contract
         self.planning = None
         self._pages = {}
+        self._detail_reads = {}
+        self._shown_indexes = set()
         self.request_version = 1
         self.context = context
         self.snapshot_policy = snapshot_policy
@@ -185,6 +188,9 @@ class ToolRegistry:
             if expected is list and not all(isinstance(v, str) for v in value):
                 raise ValueError("Options must be strings")
 
+    def read_ids(self, actor):
+        return self._detail_reads.get((actor, self.request_version), {})
+
     def execute(self, name, arguments, actor="planner", *, parent_id=None, model_page=False):
         if self.planning is not None:
             if parent_id is None:
@@ -215,13 +221,25 @@ class ToolRegistry:
                 self.runtime.event(actor, "tool_execution", parent_id=parent, name=name)
                 cache = self.workflow_contract in {"sequential_pool", "sequential_pool_v2", "planning_v1"} and name.startswith("search_")
                 key = digest([self.request_version, name, arguments, model_page]) if cache else None
-                if key in self._pages:
+                from .event_contract import enabled
+                compact = model_page and self.workflow_contract in {"planning_v1", "sequential_pool_v2"} and enabled(self.runtime)
+                previous = self.read_ids(actor).get(arguments["id"]) if compact and name == "get_item" else None
+                if previous is not None:
+                    value = dict(unchanged=True, already_read=arguments["id"], evidence_seq=previous,
+                                 guidance="Use saved facts. Submit or improve the draft.")
+                    self.runtime.counts["detail_reuses"] = self.runtime.counts.get("detail_reuses", 0) + 1
+                elif key in self._pages:
                     value = self._pages[key]
                     self.runtime.counts["page_hits"] = self.runtime.counts.get("page_hits", 0) + 1
                 else:
                     value = self._execute(name, arguments, actor, model_page=model_page)
                     if cache and "items" in value:
                         self._pages[key] = value
+                if compact and "index" in value and name.startswith("search_"):
+                    marker = (actor, self.request_version, name, digest(value["filters"]))
+                    if marker in self._shown_indexes:
+                        value = {k: v for k, v in value.items() if k != "index"}
+                    self._shown_indexes.add(marker)
         except LimitExceeded:
             self.runtime.event(actor, "tool_limit", parent_id=parent, name=name)
             raise
@@ -233,8 +251,11 @@ class ToolRegistry:
                     value[key] = getattr(exc, key)
         except (ValueError, TypeError, KeyError) as exc:
             self.runtime.counts["errors"] += 1
-            value = {"error": type(exc).__name__, "message": str(exc)}
+            value = {"error": "ValueError" if isinstance(exc, ValueError) else type(exc).__name__,
+                     "message": str(exc), **getattr(exc, "diagnostic", {})}
         seq = self.runtime.event(actor, "tool_result", parent_id=parent, name=name, result=value, duration=time.monotonic()-start)
+        if name == "get_item" and "id" in value and model_page:
+            self._detail_reads.setdefault((actor, self.request_version), {})[value["id"]] = seq
         if (name == "get_item" and "id" in value and self.planning and self.planning.handles("submit_intent")):
             from .planning_memory import record_detail
             record_detail(self.runtime, actor, self.request_version, seq, value, arguments["view"])
@@ -242,15 +263,35 @@ class ToolRegistry:
 
     def search_view(self, name, page):
         kind = name.removeprefix("search_")
-        return {**page, "items": [
+        cards = [
             search_card(kind, row, self.request, pilot=kind in self.pilot_filters,
-                        walk_in=self.snapshot_policy == "helsinki_snapshot_v1") for row in page["items"]
-        ]}
+                        walk_in=self.snapshot_policy in POLICIES) for row in page["items"]
+        ]
+        if kind == "stays" and self.snapshot_policy == PILOT and getattr(self.route_evidence, "locations", None):
+            from math import cos, radians, hypot
+            from .routing.exceptions import UnknownLocation
+            locations = self.route_evidence.locations
+            terminals = {t.to_station.id for t in self.catalogs["transport"].items if t.direction == "outbound"}
+            for card in cards:
+                # Local map scale only. Never used as a route, walk time or ranking.
+                distances = {}
+                for terminal in sorted(terminals):
+                    try:
+                        a = locations.resolve(card["location_id"]).coordinates
+                        b = locations.resolve(terminal).coordinates
+                    except UnknownLocation:
+                        continue
+                    distances[terminal] = round(111.2 * hypot(a.latitude-b.latitude,
+                        (a.longitude-b.longitude)*cos(radians((a.latitude+b.latitude)/2))), 1)
+                if distances:
+                    card["terminal_km_direct"] = distances
+        return {**page, "items": cards}
 
     def _execute(self, name, args, actor="planner", *, model_page=False):
         if name.startswith("search_"):
             kind = name.removeprefix("search_")
-            filters = json.loads(args["filters_json"])
+            from .contracts import strict_json
+            filters = strict_json(args["filters_json"])
             if not isinstance(filters, dict):
                 raise ValueError("filters_json must be an object")
             normalized = dict(sorted(filters.items()))
@@ -262,6 +303,7 @@ class ToolRegistry:
                 if unsupported:
                     self.runtime.counts["errors"] += 1
                     return {"error": "unsupported_snapshot_filters", "unsupported_filters": unsupported,
+                            "path": ["filters_json", next(iter(unsupported))], "applied": False,
                             "supported_filters": list(supported), "snapshot_id": self.request.snapshot_id,
                             "message": "This snapshot cannot verify the rejected filters. If a filter came from a "
                                        "hard user requirement, report it as unverified. Otherwise retry without that filter."}
@@ -296,12 +338,30 @@ class ToolRegistry:
                 raise ValueError(f"Unknown filter fields {unknown}; allowed fields: {sorted(fields)}")
             matches = sorted((r for r in rows if all(r.get(k) == v for k, v in filters.items())), key=lambda r: r["id"])
             offset, limit = args["offset"], args["limit"]
+            overview = False
             if model_page:
                 limit = min(limit, self.runtime.limits.search_page_size)
+                if (kind in self.pilot_filters and kind in {"transport", "stays", "places", "food"}
+                        and self.workflow_contract in {"planning_v1", "sequential_pool_v2"}):
+                    from .event_contract import enabled
+                    from .search_cards import distinct_stays_first, search_index, spread_departures
+                    overview = enabled(self.runtime)
+                    if overview and kind == "stays":
+                        matches = distinct_stays_first(matches)
+                    if overview and kind == "transport" and len(matches) > self.runtime.limits.search_page_size:
+                        if len({r["direction"] for r in matches}) == 1:
+                            matches = spread_departures(matches, self.runtime.limits.search_page_size)
             items = matches[offset:offset+limit]
             query_id = digest({"catalog": self.catalogs[kind], "filters": normalized, "offset": offset, "limit": limit})
             result = {"total": len(matches), "offset": offset, "next_offset": offset + limit if offset + limit < len(matches) else None,
                       "filters": normalized, "query_id": query_id, "items": items}
+            if overview and offset == 0 and len(matches) > limit:
+                result["index"] = search_index(kind, matches, self.request)
+            if kind == "transport" and model_page and self.snapshot_policy == PILOT:
+                from .transport_coverage import arrival_gaps
+                gaps = arrival_gaps(self, items)
+                if gaps:
+                    result["arrival_gaps"] = gaps
             if not items:
                 result["diagnostic"] = ("Offset is beyond the last result." if matches else
                                         "No exact matches. Review optional filters and keep hard requirements unverified.")

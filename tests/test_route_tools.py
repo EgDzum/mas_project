@@ -180,3 +180,24 @@ class RouteToolTests(unittest.TestCase):
         segment = routes[0].transit_segments[0]
         unknown = replace(routes[0], transit_segments=(replace(segment, stop_ids=(segment.stop_ids[0], "unknown")),))
         self.assertIsNone(calculate_fares([unknown], fares, 2)["total_minor"])
+
+    def test_estimate_only_for_confirmed_hsl_schedule(self):
+        fares = self.pilot.fares
+        def trip(at, number):
+            route = self.ferry(stamp(19, at), number)
+            segment = replace(route.transit_segments[0], operator_id="hsl_HSL",
+                              line_id="hsl_test", transport_type="bus")
+            return replace(route, transit_segments=(segment,), has_ferry=False)
+        first, second = trip("08:00", 1), trip("09:00", 2)
+        quote = calculate_fares([first, second], fares, 2)
+        self.assertEqual(("estimated", 1220), (quote["status"], quote["total_minor"]))
+        self.assertEqual([x["fare_id"] for x in quote["tickets"]], ["hsl_abcde_single"])
+        self.assertEqual(quote["estimated_route_ids"], [first.route_id, second.route_id])
+        segment, = first.transit_segments
+        for invalid in (replace(segment, operator_id="other"),
+                        replace(segment, boarding=replace(segment.boarding, assumed_schedule=True)),
+                        replace(segment, alighting=replace(segment.alighting, arrival_at=None))):
+            bad = replace(first, transit_segments=(invalid,))
+            self.assertIsNone(calculate_fares([bad], fares, 2)["total_minor"])
+        self.assertIsNone(calculate_fares([replace(first, status=RouteStatus.SCHEDULE_UNVERIFIED)],
+                                         fares, 2)["total_minor"])

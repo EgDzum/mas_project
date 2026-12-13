@@ -1,0 +1,2 @@
+Find attractions AND food. Check saved local opening intervals for the requested days, visit durations and preferences. Include cultural activity and meal options for each day. Return selected offer_ids and suggest dates, durations and combinations.
+Select places and food only, even before tickets or lodging exist. Logistics calculates travel. Do not estimate unmeasured distances.

@@ -6,13 +6,14 @@ from statistics import mean
 
 from .checks import validate_trip
 from .checks.dynamic_routes import resolve_routes
-from .checks.snapshot_feasibility import assess_snapshot, POLICY
+from .checks.snapshot_feasibility import assess_snapshot, POLICY, PILOT
 from .contracts import digest, jsonable
 from .profiles_v2 import AXES, VERSION, DICTIONARY, PublicProfile, PrivateProfile, normalize
 from .schemas import parse_plan
 from .selection import conditional_issues
-from .utility_v2 import Parameters, measure, score, quality
+from .utility_v2 import Parameters, measure, score, quality, QUALITY_VERSION
 
+PARETO = "pareto_trips_v1"
 THRESHOLD = .70
 KS = (1, 5, 10)
 
@@ -51,7 +52,7 @@ def signature(plan, facts, index):
 
 
 def groups(sig):
-    tickets, hotel, visits, meals, legs = sig
+    tickets, hotel, visits, meals, legs = sig[:5]
     adjacency = {(a, b) for a, b in zip(visits, visits[1:]) if a[0] == b[0]}
     return set(tickets), {hotel}, set(visits) | adjacency, set(meals), {leg[:3] for leg in legs}
 
@@ -84,6 +85,9 @@ def objectives(public, values, walking):
 def duplicate(a, b, budget, params):
     if a["signature"] == b["signature"]:
         return True
+    if len(a["signature"]) == len(b["signature"]) == 6 and any(
+            abs(x-y) >= 60 for x, y in zip(a["signature"][5], b["signature"][5])):
+        return False
     if distance(a["signature"], b["signature"]) >= params.near:
         return False
     x, y = a["objectives"], b["objectives"]
@@ -101,7 +105,12 @@ def check_limit(limit):
 
 
 class EvaluatorV2:
-    def __init__(self, catalogs, request, evidence, parameters=Parameters()):
+    def __init__(self, catalogs, request, evidence, parameters=Parameters(), *, policy=POLICY,
+                 quality_version=QUALITY_VERSION, legacy_sources=False, pareto_version=PARETO):
+        self.pareto_version = pareto_version if policy == PILOT else None
+        self.legacy_sources = legacy_sources
+        self.policy = policy
+        self.quality_version = quality_version if policy == PILOT else None
         self.catalogs, self.request, self.evidence = catalogs, request, evidence
         self.params = parameters
         self.index = {i.id: i for doc in catalogs.values() for i in doc.items}
@@ -114,8 +123,9 @@ class EvaluatorV2:
             return dict(strict=False, snapshot=False, status="invalid", error="Expected plan object")
         try:
             plan = parse_plan(raw)
-            strict = validate_trip(self.catalogs, self.request, plan, route_evidence=self.evidence).to_dict()
-            frozen = assess_snapshot(self.catalogs, self.request, raw, strict, POLICY)
+            strict = validate_trip(self.catalogs, self.request, plan, route_evidence=self.evidence,
+                                   legacy_sources=self.legacy_sources).to_dict()
+            frozen = assess_snapshot(self.catalogs, self.request, raw, strict, self.policy)
         except (ValueError, KeyError, TypeError) as exc:
             return dict(strict=False, snapshot=False, status="invalid", error=str(exc))
         valid, passed = strict["exit_code"] == 0, frozen["status"] == "passed"
@@ -135,8 +145,26 @@ class EvaluatorV2:
         u, rank = self.public_score(facts, price, public)
         row.update(facts=facts, signature=signature(plan, facts, self.index), cost=price, walking=facts["walking"],
                    objectives=objectives(public, u, facts["walking"]), public_rank=rank,
-                   housing=u["components"]["H"], quality=quality(plan, self.request, routes, self.params, self.index))
+                   housing=u["components"]["H"], quality=quality(plan, self.request, routes, self.params, self.index,
+                                                               version=self.quality_version))
+        if self.pareto_version == PARETO:
+            row["signature"] += (tuple(facts["visit_minutes"]),)
+            row.update(self.public_view(row, public, u, rank))
+        elif self.policy == PILOT:
+            # The hard ceiling is enforced by snapshot validation. Only disclosed
+            # comfort thresholds can distinguish the utility of in-budget prices.
+            row["objectives"].pop("cost")
         return row
+
+    def public_view(self, row, public, u=None, rank=None):
+        if u is None:
+            u, rank = self.public_score(row["facts"], row["cost"], public)
+        axes = {k: u["components"][k] for k in "CFHPM" if u["weights"][k]}
+        price = -max(0, row["cost"] - (public.comfortable_minor or 0))
+        walk, q = row["walking"], row["quality"]["Q"]
+        axes.update(expense=(price, price), walk=(-walk, -walk) if walk is not None else (None, 0),
+                    quality=(q, q) if q is not None else (None, 1))
+        return dict(objectives=axes, public_rank=rank, housing=u["components"]["H"])
 
     def public_score(self, facts, price, public):
         if type(public) is not PublicProfile:
@@ -156,6 +184,10 @@ class EvaluatorV2:
     def select(self, pool, public, limit=10):
         check_limit(limit)
         rows = [self.review(p, public) for p in pool]
+        return self.select_reviews(pool, rows, public, limit)
+
+    def select_reviews(self, pool, rows, public, limit=10):
+        check_limit(limit)
         eligible = [i for i, row in enumerate(rows) if row["snapshot"]]
         frontier, rejected = [], []
         for i, row in enumerate(rows):
@@ -170,7 +202,8 @@ class EvaluatorV2:
         def order(i):
             row = rows[i]
             q = row["quality"]["Q"]
-            return -row["public_rank"], -(q if q is not None else -1), row["cost"], digest(row["signature"])
+            tie = 0 if self.policy == PILOT else row["cost"]
+            return -row["public_rank"], -(q if q is not None else -1), tie, digest(row["signature"])
 
         # Public ordering selects a deterministic representative for non-transitive proximity.
         unique = []
@@ -183,6 +216,7 @@ class EvaluatorV2:
         for i in unique[limit:]:
             rejected.append(dict(index=i, reason="limit"))
         return dict(version=VERSION, public=public, pool=pool, checks=rows, frontier=frontier,
+                    **({"pareto_version": PARETO} if self.pareto_version else {}),
                     rejected=rejected, selected=unique[:limit], final=[pool[i] for i in unique[:limit]],
                     valid_fraction=len(eligible)/len(pool) if pool else 0.)
 

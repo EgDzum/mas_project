@@ -1,0 +1,22 @@
+api_enabled = true
+provider = "openrouter"
+transport = "chat_completions"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+model = "deepseek/deepseek-v4.1-flash-1017"
+upstream_model = "deepseek/deepseek-v4.1-flash-20261017"
+diagnostic_wire_checks = true
+tokenizer = "o200k_base"
+context_window = 1048576
+max_completion_tokens = 943718
+timeout_seconds = 75
+max_attempts = 1
+
+[generation]
+reasoning = { enabled = false }
+
+[provider_routing]
+order = ["relace/prime"]
+only = ["relace/prime"]
+require_parameters = true
+allow_fallbacks = false

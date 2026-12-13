@@ -56,10 +56,19 @@ def validate_pricing(config, pricing, *, max_age_days=7, today=None):
     return pricing
 
 
-def matrix(scenario_ids, repeats=2, seed=42):
+def matrix(scenario_ids, repeats=2, seed=42, *, experiment_contract=None):
+    """Keep the original three legacy planners separate from the Helsinki block."""
+    from .experiment_contract import COMMON_IMPLEMENTATIONS, VERSION
+    if experiment_contract not in (None, VERSION):
+        raise ValueError("Unknown experiment contract")
+    architectures = COMMON_IMPLEMENTATIONS if experiment_contract else PLANNERS
+    scenario_ids = tuple(scenario_ids)
+    if len(set(scenario_ids)) != len(scenario_ids) or type(repeats) is not int or repeats < 1:
+        raise ValueError("Duplicate scenarios or invalid repeat count")
     jobs = []
     for repeat in range(1, repeats+1):
-        block = [{"scenario_id": case, "architecture": architecture, "repeat": repeat} for case in scenario_ids for architecture in PLANNERS]
+        block = [{"scenario_id": case, "architecture": architecture, "repeat": repeat}
+                 for case in scenario_ids for architecture in architectures]
         random.Random(seed+repeat).shuffle(block)
         jobs.extend(block)
     return jobs
@@ -110,8 +119,9 @@ def run_one(architecture, request, catalogs, client, runtime, profile, *, change
         check_run(architecture, experiment_contract, workflow_contract, runtime, client, alternative_limit,
                   request, catalogs, profile, route_evidence)
     if v2:
-        from .evaluator_v2 import EvaluatorV2, POLICY
-        if snapshot_policy != POLICY or not route_evidence or context or (changes and workflow_contract not in {"sequential_pool", "sequential_pool_v2"}):
+        from .evaluator_v2 import EvaluatorV2
+        from .checks.snapshot_feasibility import POLICIES
+        if snapshot_policy not in POLICIES or not route_evidence or context or (changes and workflow_contract not in {"sequential_pool", "sequential_pool_v2"}):
             raise ValueError("v2 requires one frozen Helsinki scenario and its route store")
         profile.public.check(request)
         profile.target.check(request)
@@ -138,12 +148,17 @@ def run_one(architecture, request, catalogs, client, runtime, profile, *, change
             registry.request_version = version
             rejected, submitted = [], []
             validation_start = len(validation_log)
-            submission = (scripted_control(client, registry) if architecture == "contract_control"
-                          else PLANNERS[architecture]().run(client, registry))
+            if architecture == "contract_control":
+                submission = scripted_control(client, registry)
+            elif architecture == "blackboard" and experiment_contract:
+                from .architectures.blackboard import Blackboard
+                submission = Blackboard(client, registry).run()
+            else:
+                submission = PLANNERS[architecture]().run(client, registry)
             submitted = submission["plans"]
             runtime.event("runner", "submission", request_version=version, submission=submission)
             if v2:
-                selection = EvaluatorV2(catalogs, request, route_evidence).select(
+                selection = EvaluatorV2(catalogs, request, route_evidence, policy=snapshot_policy).select(
                     submitted, registry.public_profile, registry.alternative_limit)
                 rejected = selection["rejected"]
                 result.explanation, result.unresolved = submission["explanation"], submission["unresolved"]

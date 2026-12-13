@@ -10,7 +10,7 @@ from .architectures.decision_checks import DecisionChecks
 from .architectures.decisions import (
     ACTIVITY_KINDS, DECISION_SCHEMAS, MODES, ActivitiesDecision, ActivityChoice, DecisionIssue,
     ItineraryDecision, ItineraryEvent, StageResult, StayDecision, TransportDecision, WorkflowState,
-    schema_issues,
+    schema_issues, unhandled_luggage,
 )
 from .architectures.plan_compiler import Compilation, PlanCompiler, check_public_request, decision_binding
 from .contracts import digest, jsonable
@@ -22,6 +22,8 @@ from .routing.service import RoutingService
 UTC = timezone.utc
 MINUTE = timedelta(minutes=1)
 HOTEL = ("check_in", "check_out", "rest", "luggage_drop", "luggage_pickup")
+MEAL_WINDOWS = {"breakfast": ("07:00", "10:30"), "lunch": ("12:00", "15:00"),
+                "dinner": ("17:30", "21:00")}
 
 
 def ceil_minute(t):
@@ -202,8 +204,23 @@ class TemporalScheduler:
         self.runtime.event("temporal", "checkout_baseline", state=original)
         trial = _Pass(self, intent, complete, quality)
         trial.checkout_floor = start + delay * MINUTE
-        shifted = trial.run()
-        if shifted.status == "resource_limit" or (shifted.diagnostic and shifted.diagnostic.code == "dataset_mismatch"):
+        try:
+            shifted = trial.run()
+            exhausted = shifted.diagnostic.observed if shifted.status == "resource_limit" else None
+        except LimitExceeded as exc:
+            # Admission of the second pass can fail before it creates a state.
+            exhausted = str(exc)
+        if exhausted is not None:
+            # Only the optional pass failed. Preserve the immutable first result
+            # through the ordinary publication, validation and receipt path.
+            # Never reset counters or recover past a global safety stop.
+            self.runtime.check()
+            if exhausted not in ("schedule_attempts", "compiler_attempts", "valhalla_http_attempts"):
+                raise LimitExceeded(exhausted)
+            self.runtime.event("temporal", "checkout_wait", **log, outcome="baseline_retained",
+                               exhausted=exhausted)
+            return original
+        if shifted.diagnostic and shifted.diagnostic.code == "dataset_mismatch":
             return shifted
         if not quality:
             shifted.quality_notes.extend(original.quality_notes)
@@ -233,6 +250,8 @@ class _Pass:
         self.quality = quality
         self.deferred = False
         self.registry = scheduler.registry
+        from .checks.snapshot_feasibility import PILOT
+        self.natural = self.registry.snapshot_policy == PILOT
         self.runtime = scheduler.runtime
         self.compiler = scheduler.compiler
         self.r = self.registry.request
@@ -414,12 +433,19 @@ class _Pass:
         luggage = [k for k in kinds if k.startswith("luggage")]
         if luggage:
             hotel = self.rows["stays"][a.stay.offer_id]
-            if hotel.luggage_storage_available is not True:
+            from .checks.snapshot_feasibility import PILOT
+            if (hotel.luggage_storage_available is None and self.registry.snapshot_policy == PILOT
+                    and not r.constraints.luggage_required):
+                s.quality_notes.append("Optional luggage storage unconfirmed. Verify availability and surcharge.")
+            elif hotel.luggage_storage_available is not True:
                 self.stop("storage", hotel.luggage_storage_available, True, "stay",
                           status="unknown" if hotel.luggage_storage_available is None else "conflict")
             if luggage != ["luggage_drop", "luggage_pickup"]:
                 self.stop("luggage_order", luggage, "Drop before pickup", "stay")
-        for kind in ("check_in", "check_out", *(("luggage_drop", "luggage_pickup") if r.constraints.luggage_required else ())):
+        needs_storage = r.constraints.luggage_required and unhandled_luggage(kinds)
+        if needs_storage and luggage:
+            self.stop("luggage_sequence", luggage, "Storage must cover activities outside the occupied stay", "stay")
+        for kind in ("check_in", "check_out", *(("luggage_drop", "luggage_pickup") if needs_storage else ())):
             if kind not in kinds:
                 s.pending.append(DecisionIssue("missing_" + kind, "stay", (), None, kind))
         for i in range(r.nights + 1):
@@ -460,9 +486,8 @@ class _Pass:
         if x.kind in ACTIVITY_KINDS:
             item = self.rows["places" if x.kind == "visit" else "food"][x.offer_id]
             self.quote("stop:" + x.key, item, self.r.adults)
-            if x.minutes < item.recommended_duration_minutes:
-                self.stop("activity_duration", x.minutes, item.recommended_duration_minutes, x.key,
-                          minutes=item.recommended_duration_minutes-x.minutes)
+            if item.recommended_duration_minutes and x.minutes < item.recommended_duration_minutes:
+                s.quality_notes.append(f"{x.key}: {x.minutes} min, suggested {item.recommended_duration_minutes}")
             if x.booking_id:
                 booking = next(b for b in item.booking_confirmations if b.id == x.booking_id)
                 lo = max(lo, booking.start_at.astimezone(UTC))
@@ -524,6 +549,30 @@ class _Pass:
         began = monotonic()
         try:
             route, issue = self.compiler._route(leg, len(s.events), origin, destination)
+            # Keep the original route if a later departure cannot be verified.
+            cutoff = None
+            if (self.natural and self.quality and not issue and fixed is None
+                    and route.walking_duration_seconds is not None):
+                if key == "return" and self.intent.stops[-1].kind in ACTIVITY_KINDS:
+                    cutoff = s.cutoff.astimezone(UTC)
+                elif origin == s.stay_location and key in s.windows and self.in_room(origin):
+                    cutoff = next((lo for lo, hi in s.windows[key] if route.arrival_at <= hi), None)
+            if cutoff:
+                spare = (cutoff - route.arrival_at.astimezone(UTC)) // MINUTE
+                delay = spare - self.quality.reserve_minutes
+                if delay >= 15 and start.astimezone(self.zone).date() == (start + delay * MINUTE).astimezone(self.zone).date():
+                    later = start + delay * MINUTE
+                    trial = replace(leg, start_at=later.astimezone(self.zone))
+                    alternative, error = self.compiler._route(trial, len(s.events), origin, destination)
+                    if error and error.code == "dataset_mismatch":
+                        self.stop(error.code, error, "Applicable graph", key, status="unknown")
+                    if (not error and route.arrival_at < alternative.arrival_at <= cutoff
+                            and alternative.actual_mode == route.actual_mode
+                            and alternative.walking_duration_seconds is not None
+                            and alternative.walking_duration_seconds <= route.walking_duration_seconds
+                            and (mode == "walk" or self.same_fare(route, alternative))):
+                        self.gap(origin, start, later, "unallocated_before_return" if key == "return" else "before_opening")
+                        leg, route = trial, alternative
         finally:
             self.routing_seconds += monotonic() - began
         if issue:
@@ -540,14 +589,24 @@ class _Pass:
                           status="unknown", minutes=s.walking_minutes[label]-limit)
         return route.arrival_at.astimezone(UTC)
 
+    def same_fare(self, original, later):
+        def total(last):
+            return calculate_fares([*self.routes, last], self.registry.route_evidence.fares,
+                                   self.r.adults)["total_minor"]
+        price = total(later)
+        return price is not None and price == total(original)
+
+    def in_room(self, place):
+        return (place == self.state.stay_location and
+                any(e.kind == "check_in" for e in self.state.events) and
+                not any(e.kind == "check_out" for e in self.state.events))
+
     def gap(self, place, now, start, kind, key=None, rounding=0, reserve=0, opens=None):
         if start <= now:
             return
         s = self.state
         s.potential_gaps.append((place, now, start))
-        room = (place == s.stay_location and
-                any(e.kind == "check_in" for e in s.events) and
-                not any(e.kind == "check_out" for e in s.events))
+        room = self.in_room(place)
         s.waits.append(dict(location_id=place, start=now.astimezone(self.zone), end=start.astimezone(self.zone),
                             kind="occupied_room" if room else kind, before_key=key,
                             access="scheduled_stay" if room else "indoor_access_unknown",
@@ -561,12 +620,25 @@ class _Pass:
         if x.kind == "rest":
             target = self.moment(x.day, quality.start).astimezone(UTC)
             end = self.moment(x.day + timedelta(days=1), quality.night_end).astimezone(UTC)
+            if self.natural:
+                # Preserve duration. Longer nights can start before the core night.
+                if quality.user_night_start is None:
+                    target = min(target, end - x.minutes * MINUTE)
+                preferred = min(latest, max(earliest, target))
+                self.deferred |= preferred > earliest
+                return preferred
             preferred = max(earliest, target)
             if preferred > latest or preferred + x.minutes * MINUTE > end:
                 self.state.quality_notes.append(f"{x.key}: night window unavailable, earliest feasible start")
                 return earliest
         elif x.kind in ACTIVITY_KINDS:
             preferred = max(earliest, ceil_minute(now) + quality.reserve_minutes * MINUTE)
+            if self.natural and x.meal_type in MEAL_WINDOWS:
+                target = self.moment(x.day, MEAL_WINDOWS[x.meal_type][0]).astimezone(UTC)
+                # Don't create a long queue outside a cafe to hit a soft window.
+                if preferred < target <= preferred + 15 * MINUTE and any(
+                        lo <= preferred <= target <= min(hi, latest) for lo, hi in self.state.windows[x.key]):
+                    preferred = target
             if not any(lo <= earliest <= preferred <= min(hi, latest) for lo, hi in self.state.windows[x.key]):
                 self.state.quality_notes.append(f"{x.key}: insufficient slack for full reserve")
                 return earliest
@@ -620,9 +692,12 @@ class _Pass:
             s.events.append(ItineraryEvent("buffer", None, s.cutoff, s.buffer_minutes, None, None))
         s.events.append(ItineraryEvent("return", None, None, None, None, None))
         fares = calculate_fares(self.routes, self.registry.route_evidence.fares, self.r.adults)
-        if fares["total_minor"] is None:
+        if fares["total_minor"] is None or (fares.get("status") == "estimated" and not self.natural):
             s.remaining_minor = None
-            self.stop("unknown_fare", fares, "Confirmed city fare", "city", status="unknown")
+            self.stop("unknown_fare", fares, "Confirmed route and applicable city fare", "city", status="unknown")
+        if fares.get("status") == "estimated":
+            s.estimated_keys.append("city")
+            s.quality_notes.append("Estimated HSL cost uses ABCDE coverage because exact zones are unknown.")
         self.charge("city", fares["total_minor"])
         if self.complete:
             self.stage("itinerary", ItineraryDecision(tuple(s.events)))

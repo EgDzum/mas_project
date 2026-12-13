@@ -1,0 +1,13 @@
+{
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-v4-pro",
+  "upstream": "baidu/fp8",
+  "currency": "USD",
+  "unit": "tokens_per_million",
+  "verified_at": "2026-12-12",
+  "verified_timestamp": "2026-12-12T21:53:00+03:00",
+  "source_url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-pro/endpoints",
+  "input_per_million": 0.20787,
+  "cached_input_per_million": 0.01722,
+  "output_per_million": 0.41574
+}

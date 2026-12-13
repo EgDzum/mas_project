@@ -29,7 +29,44 @@ def choices(*values):
     return {"type": "string", "enum": list(values)}
 
 
+def scoped_tools(tools, *, parents=None, own_ids=None, handoffs=None, versions=None, reviewable=None):
+    """Narrow wire IDs to the current view. Never modify registry schemas."""
+    result = []
+    for tool in tools:
+        props = tool["parameters"]["properties"].copy()
+        if parents and "parent" in props:
+            props["parent"] = choices(*parents)
+        if own_ids and tool["name"] in ("get_item", "get_reviews"):
+            props["id"] = choices(*own_ids)
+        if "version" in props:
+            ids = reviewable if tool["name"] == "review_candidate" else versions
+            if ids:
+                props["version"] = choices(*ids)
+        if handoffs is not None and "handoff_ids" in props:
+            props["handoff_ids"] = (array_schema(choices(*handoffs), 10) if handoffs else array_schema(ID, 0))
+        if own_ids is not None and "offer_ids" in props:
+            # A search in the same response cannot supply any known IDs yet.
+            props["offer_ids"] = (array_schema(choices(*own_ids), 16) if own_ids else array_schema(ID, 0))
+        result.append(dict(tool, parameters=dict(tool["parameters"], properties=props)))
+    return result
+
+
 ACTIVITY_KINDS = ("visit", "meal")
+
+
+def unhandled_luggage(kinds):
+    """The occupied room and explicitly booked storage both cover activities."""
+    room = stored = False
+    for kind in kinds:
+        if kind in ("check_in", "check_out"):
+            room = kind == "check_in"
+        elif kind in ("luggage_drop", "luggage_pickup"):
+            stored = kind == "luggage_drop"
+        elif kind in ACTIVITY_KINDS and not (room or stored):
+            return True
+    return False
+
+
 EVENT_KINDS = ("outbound", "return", "visit", "meal", "transfer", "rest", "buffer",
                "check_in", "check_out", "luggage_drop", "luggage_pickup")
 MEALS = ("breakfast", "lunch", "dinner", "snack")
@@ -179,6 +216,24 @@ class WorkflowState:
                 }}
 
 
+class ArgumentIssue(ValueError):
+    """A rejected edit has no side effects on the submitted plan or its parent."""
+
+    def __init__(self, message, path, *, code="invalid_arguments", **detail):
+        super().__init__(message)
+        self.diagnostic = dict(code=code, path=list(path), applied=False, **detail)
+
+
+def require_shape(name, value, schema):
+    issues = schema_issues(name, value, schema)
+    if issues:
+        issue = issues[0]
+        raise ArgumentIssue(f"schema_error: {issue.field}: {issue.expected}", issue.field,
+                            code="schema_error", expected=issue.expected,
+                            retry="Use JSON objects for supplied parts and literal null for inherited parts."
+                            if name == "submit_intent" else "Correct this field and resubmit.")
+
+
 def schema_issues(stage, value, schema, path=()):
     """Validate the small JSON Schema subset used by the decision contracts."""
     if "anyOf" in schema:
@@ -192,6 +247,10 @@ def schema_issues(stage, value, schema, path=()):
         return [DecisionIssue("invalid_event_variant", stage, path, value,
                               "An event matching one of the specified kinds")]
     kind = schema["type"]
+    if isinstance(kind, list):
+        if value is None and "null" in kind and None in schema.get("enum", [None]):
+            return []
+        kind, = (t for t in kind if t != "null")
     expected_type = {"object": dict, "array": list, "string": str, "integer": int}[kind]
     valid = type(value) is expected_type
     if valid and kind == "object":
@@ -206,12 +265,12 @@ def schema_issues(stage, value, schema, path=()):
                 failures.append(DecisionIssue("missing_field", stage, field_path, None, "Required field"))
         return failures
     if valid and kind == "array":
-        if len(value) <= schema["maxItems"]:
+        if schema.get("minItems", 0) <= len(value) <= schema.get("maxItems", float("inf")):
             return [issue for i, item in enumerate(value)
                     for issue in schema_issues(stage, item, schema["items"], (*path, i))]
         valid = False
     if valid and kind == "string":
-        valid = bool(value.strip()) and len(value) <= schema.get("maxLength", float("inf"))
+        valid = bool(value.strip()) and schema.get("minLength", 0) <= len(value) <= schema.get("maxLength", float("inf"))
         valid = valid and ("enum" not in schema or value in schema["enum"])
     if valid and kind == "integer":
         valid = schema["minimum"] <= value <= schema.get("maximum", float("inf"))

@@ -1,0 +1,1 @@
+Find compatible tickets in both directions. Check the arrival and departure windows against requested activities, transfers and the departure buffer. Search later departures explicitly. Return selected ticket offer_ids and explain pairings, limitations and times.

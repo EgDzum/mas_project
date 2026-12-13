@@ -5,7 +5,75 @@ import csv
 import json
 from statistics import mean
 
-from .contracts import read_json, write_json
+from .contracts import digest, read_json, write_json
+
+
+def verified_report(directory, config, profile):
+    """Load a single sealed run and bind the independently recomputed evaluation."""
+    from .helsinki_runs import replay_helsinki_run
+    directory = Path(directory)
+    result = replay_helsinki_run(directory, config, profile)
+    if digest(result) != digest(read_json(directory / "evaluation.json")):
+        raise ValueError("Stored evaluation differs from replay")
+    manifest = read_json(directory / "manifest.json")
+    if any(result.get(key) != manifest[key] for key in ("run_id", "scenario_id", "architecture", "mode")):
+        raise ValueError("Evaluation identity differs from manifest")
+    # One architecture per series. The public/private request pair is locked
+    # within each scenario, not across unrelated scenarios.
+    different = {"run_id", "scenario_id", "request_hash", "profile_hash"}
+    series = digest({k: v for k, v in manifest.items() if k not in different})
+    # settings() checks the allowed implementation-specific settings on replay.
+    # Keep common branch limits, even when Fixed also specifies width/recovery.
+    specific = {"run_id", "architecture", "implementation_version", "workflow_contract",
+                "configuration_hash", "assignment_limits", "recovery"}
+    block = {k: v for k, v in manifest.items() if k not in specific}
+    block["branching"] = {k: v for k, v in block.get("branching", {}).items()
+                          if k not in {"width", "proposals", "extra_rounds"}}
+    evidence = dict(series=series, inputs=digest([manifest["request_hash"], manifest["profile_hash"]]),
+                    seal=digest(read_json(directory / "complete.json")), block=digest(block),
+                    implementation=manifest.get("implementation_version"))
+    evidence["evaluation"] = digest([result, evidence])
+    return dict(result, evidence=evidence)
+
+
+def verify_block(reports):
+    """Audit one paired scenario/repeat, without inferring the study design from successes."""
+    from .experiment_contract import COMMON_IMPLEMENTATIONS
+    if set(reports) != set(COMMON_IMPLEMENTATIONS):
+        raise ValueError("A paired block needs four architectures")
+    runs, seals, blocks = set(), set(), set()
+    for role, result in reports.items():
+        if result.get("architecture") != role or result.get("mode") != "real":
+            raise ValueError("Block role or mode mismatch")
+        _check_runs({(result["scenario_id"], 1): result})
+        proof = result["evidence"]
+        if proof["implementation"] != COMMON_IMPLEMENTATIONS[role]:
+            raise ValueError("Block implementation mismatch")
+        runs.add(result["run_id"])
+        seals.add(proof["seal"])
+        blocks.add(proof["block"])
+    if len(runs) != 4 or len(seals) != 4 or len(blocks) != 1:
+        raise ValueError("Duplicate run or incompatible paired block")
+    return digest({role: reports[role]["evidence"] for role in reports})
+
+
+def _check_runs(reports):
+    ids, seals, series, inputs = set(), set(), set(), {}
+    for (sid, _), row in reports.items():
+        if row.get("mode") != "real" and "evidence" not in row:
+            continue  # unlabelled metric fixtures have no run journal
+        proof = row.get("evidence", {})
+        run = row.get("run_id")
+        if (not run or run in ids or not proof.get("seal") or proof["seal"] in seals
+                or not proof.get("series") or not proof.get("inputs")
+                or proof.get("evaluation") != digest([{k: v for k, v in row.items() if k != "evidence"},
+                                                      {k: v for k, v in proof.items() if k != "evaluation"}])):
+            raise ValueError("Duplicate or unverified run. Load each archive through verified_report")
+        ids.add(run)
+        seals.add(proof["seal"])
+        series.add(proof["series"])
+        if len(series) != 1 or inputs.setdefault(sid, proof["inputs"]) != proof["inputs"]:
+            raise ValueError("Mixed experiment conditions or scenario inputs")
 
 
 def aggregate_v2(strata, reports, repeats=3, *, verified_refusals=()):
@@ -16,6 +84,9 @@ def aggregate_v2(strata, reports, repeats=3, *, verified_refusals=()):
     expected = {(sid, i) for sid in strata for i in range(1, repeats+1)}
     if set(reports)-expected or set(verified_refusals)-set(reports):
         raise ValueError("Undeclared run or missing certificate source")
+    _check_runs(reports)
+    if verified_refusals and any(r.get("mode") == "real" for r in reports.values()):
+        raise ValueError("A set of run keys cannot certify real-world infeasibility")
     if len({(r.get("architecture"), r.get("mode")) for r in reports.values()}) > 1:
         raise ValueError("Mixed architectures or execution modes")
     from .outcome_metrics import SCORING, PREVIOUS_SCORING, EXCLUDED

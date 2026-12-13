@@ -86,14 +86,14 @@ def verify_conflict(catalogs, request, proof, *, context=None):
 
 class Evaluator:
     def evaluate(self, catalogs, request, result, profile, expected="feasible", proof=None, *, context=None,
-                 route_evidence=None, alternative_limit=None):
+                 route_evidence=None, alternative_limit=None, legacy_sources=False):
         rows, distinct_valid = [], []
         plans = result.get("plans", [])
         limit = alternative_limit or (10 if route_evidence else 5)
         plans = plans[:limit]
         for plan in plans:
             try:
-                f = features(catalogs, request, plan, context=context, route_evidence=route_evidence)
+                f = features(catalogs, request, plan, context=context, route_evidence=route_evidence, legacy_sources=legacy_sources)
                 score = utility(f["utility"], profile["weights"]) if f["valid"] else 0.0
                 is_distinct = all(distinct(plan, f, p, pf) for p, pf in distinct_valid)
                 if f["valid"] and is_distinct:
@@ -124,7 +124,7 @@ class Evaluator:
             for entry in result.get("conditional_plans", [])[:limit]:
                 try:
                     plan = entry["plan"]
-                    checked = features(catalogs, request, plan, context=context, route_evidence=route_evidence)["report"]
+                    checked = features(catalogs, request, plan, context=context, route_evidence=route_evidence, legacy_sources=legacy_sources)["report"]
                     conditions = conditional_issues(plan, checked)
                     conditional.append({"conditional": bool(conditions), "conditions": conditions, "report": checked})
                 except (ValueError, KeyError, TypeError) as exc:

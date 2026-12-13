@@ -1,0 +1,50 @@
+execution = "flash_common_v2"
+run_kind = "helsinki_pilot"
+architecture = "single_agent"
+experiment_contract = "planning_v1"
+implementation_version = "single_agent_v4"
+scenario = "helsinki_smoke_01"
+diagnostic_profile = "development_v2"
+dataset_config = "configs/helsinki.toml"
+llm_config = "configs/llm.openrouter-flash.toml"
+graph_manifest = "infrastructure/valhalla/.local/manifest.json"
+routing_access = "data/helsinki/routing_access.json"
+cases = "data/helsinki/pool_cases.json"
+runs_dir = "runs/helsinki-openrouter"
+pricing = "configs/pricing.openrouter-flash.json"
+snapshot_feasibility_policy = "helsinki_snapshot_v2"
+alternative_limit = 10
+workflow_contract = "planning_v1"
+
+[schedule_quality]
+night_start = "23:00"
+night_end = "07:00"
+reserve_minutes = 5
+
+[limits]
+llm_attempts = 40
+input_tokens = 400000
+output_tokens = 40000
+max_output_tokens = 9000
+tools = 70
+questions = 3
+seconds = 900
+cost_usd = 1.20
+valhalla_http_attempts = 450
+search_page_size = 6
+
+[branching]
+internal_candidates = 32
+schedule_attempts = 72
+compiler_attempts = 24
+
+[probe_limits]
+llm_attempts = 4
+input_tokens = 24000
+output_tokens = 5600
+max_output_tokens = 1400
+tools = 4
+questions = 0
+seconds = 225
+cost_usd = 0.01
+valhalla_http_attempts = 0

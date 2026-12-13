@@ -140,7 +140,7 @@ class Task13WorkflowTests(unittest.TestCase):
         details = jsonable(issue.details)
         self.assertEqual("2026-12-20T10:10:00+02:00", details["departure_at"])
         self.assertEqual("2026-12-20T11:00:00+02:00", details["following_boundary"]["start_at"])
-        self.assertEqual(45, details["next_event"]["minimum_minutes"])
+        self.assertEqual(45, details["next_event"]["scheduled_minutes"])
         self.assertEqual("2026-12-20T10:00:00+02:00", details["next_event"]["opening_hours"][0][0])
         self.assertEqual(6832.814, details["fixed_window_deficit_seconds"])
         self.assertEqual(20, details["required_departure_buffer_minutes"])

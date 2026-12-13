@@ -244,11 +244,10 @@ class PlanCompiler:
         minimum_buffer = request.constraints.min_departure_buffer_minutes
         return_cutoff = self._add(sources[-1].start, -timedelta(minutes=minimum_buffer), zone)
         duration = following.end - following.start if following.end else None
-        windows, minimum = [], duration.total_seconds() / 60 if duration is not None else None
+        windows, scheduled = [], duration.total_seconds() / 60 if duration is not None else None
         if following.activity is not None:
             doc = self.registry.catalogs["places" if following.kind == "visit" else "food"]
             offer = next(item for item in doc.items if item.id == following.reference)
-            minimum = offer.recommended_duration_minutes
             hours = DecisionChecks._hours(offer, following.start.astimezone(zone).date())
             windows = [(slot.start_at, slot.end_at) for slot in hours.intervals] if hours else []
         deadline = sources[-1].start if following.kind == "buffer" else return_cutoff
@@ -266,7 +265,7 @@ class PlanCompiler:
         return {"transfer_index": index, "origin_id": previous.location, "destination_id": following.location,
                 "departure_at": transfer.start, "arrival_at": arrival, "duration_seconds": route.duration_seconds,
                 "next_event": {"index": index + 1, "kind": following.kind, "offer_id": following.reference,
-                               "start_at": following.start, "end_at": following.end, "minimum_minutes": minimum,
+                               "start_at": following.start, "end_at": following.end, "scheduled_minutes": scheduled,
                                "opening_hours": windows},
                 "previous_boundary": {"index": index - 1, "kind": previous.kind, "end_at": previous.end},
                 "following_boundary": {"index": index + 2, "kind": successor.kind, "start_at": successor.start}

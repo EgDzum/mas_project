@@ -1,6 +1,7 @@
 """Model-facing catalog cards. Authoritative rows stay in the tool journal."""
 
 from datetime import timedelta
+from itertools import zip_longest
 
 
 def _money(amount, currency):
@@ -28,6 +29,73 @@ def price_display(price, adults):
 
 def category_tags(category):
     return [tag.strip() for tag in category.split(";") if tag.strip()] if category else []
+
+
+def spread_departures(rows, width):
+    """Interleave equal-sized chronological bands independently of requested page length."""
+    ordered = sorted(rows, key=lambda r: (r.get("departure_at") or "", r["id"]))
+    bands = [ordered[i*len(rows)//width:(i+1)*len(rows)//width] for i in range(width)]
+    return [r for batch in zip_longest(*bands) for r in batch if r is not None]
+
+
+def distinct_stays_first(rows):
+    seen = set()
+    first, other = [], []
+    for row in rows:
+        point = row["original_fields"].get("location_id") or row["id"]
+        (other if point in seen else first).append(row)
+        seen.add(point)
+    return first + other
+
+
+def search_index(kind, rows, request):
+    """Transient navigation only. Offsets refer to exactly this filtered ordering."""
+    guide = ("Use the same search with the indicated offset to load a page before choosing. "
+             "IDs already in cards need no get_item. Index alone is not evidence.")
+    index = dict(guide=guide, rows=[])
+    if kind == "stays":
+        groups = {}
+        for i, row in enumerate(rows):
+            point = row["original_fields"].get("location_id") or row["id"]
+            groups.setdefault(point, []).append((i, row))
+        index["columns"] = ["name", "rates", "first_offset", "min_known_price", "min_price_offset"]
+        for group in groups.values():
+            first, row = group[0]
+            quotes = [(r["price"]["amount_minor"], i, r) for i, r in group
+                      if r.get("price") and r["price"].get("amount_minor") is not None]
+            _, offset, best = min(quotes, default=(None, None, None))
+            label = price_display(best["price"], request.adults)["amount"] if best else None
+            index["rows"].append([row["name"], len(group), first, label, offset])
+        return index
+    if kind == "transport":
+        index["columns"] = ["offset", "id", "direction", "mode", "date", "dep", "arr", "price_minor", "currency", "unit"]
+        index["guide"] += " Allow last-day visits, meals, travel and departure buffer before return."
+
+        def local(value, day):
+            return value[11:16] if value and value[:10] == day and value[16:19] == ":00" else value
+
+        for i, row in enumerate(rows):
+            day = row["service_date"]
+            label = row.get("price") or {}
+            index["rows"].append([i, row["id"], row["direction"], row["mode"], day,
+                                  local(row["departure_at"], day), local(row["arrival_at"], day),
+                                  label.get("amount_minor"), label.get("currency"), label.get("price_unit")])
+        index["shared"] = {}
+        for pos in (9, 8, 4, 3, 2):
+            if len({r[pos] for r in index["rows"]}) == 1:
+                index["shared"][index["columns"].pop(pos)] = index["rows"][0][pos]
+                for r in index["rows"]:
+                    r.pop(pos)
+        return index
+    from .planning_memory import hours
+    days = [(request.start_date+timedelta(days=i)).isoformat()
+            for i in range((request.end_date-request.start_date).days+1)]
+    index["columns"] = ["offset", "id", "name", "type", "price", "minutes", *days]
+    for i, row in enumerate(rows):
+        card = search_card(kind, row, request, pilot=True)
+        index["rows"].append([i, row["id"], row["name"], card.get("category") or card.get("food_type"),
+                              (card["price"] or {}).get("amount"), card["duration_minutes"], *hours(card, days)])
+    return index
 
 
 def _pick(row, *fields):

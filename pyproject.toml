@@ -20,3 +20,5 @@ include = ["src*"]
 
 [tool.setuptools.data-files]
 prompts = ["prompts/*.txt"]
+"prompts/blackboard_v1" = ["prompts/blackboard_v1/*.txt"]
+"prompts/simple_mas_v1" = ["prompts/simple_mas_v1/*.txt"]

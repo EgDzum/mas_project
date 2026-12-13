@@ -128,16 +128,30 @@ class PoolTests(unittest.TestCase):
         self.assertEqual(1, len(selection["final"]))
         self.assertEqual(selection["final"], result["snapshot_plans"])
         report = replay_helsinki_run(self.home/"case", self.config, self.profile)
-        self.assertFalse(report["metrics"]["SnapshotSuccess@10"])
+        self.assertFalse(report["legacy_metrics"]["SnapshotSuccess@10"])
+        self.assertTrue(report["process"]["resource_limit"])
+        self.assertFalse(report["process"]["completed"])
+        self.assertTrue(report["metrics"]["SnapshotFeasible@10"])
+        self.assertTrue(report["metrics"]["SnapshotSuccess@10"])
 
     def test_limits_and_parent_checks(self):
         with self.assertRaises(ValueError):
             BranchLimits(width=11)
         for key in ("schedule_attempts", "compiler_attempts"):
             self.config["branching"] = {key: 1}
-            result, flow, _, _ = self.simulate(script(1), key)
+            # An optional checkout shift no longer overwrites a complete base.
+            # Supply another mandatory candidate to test the hard compiler cap.
+            result, flow, selection, _ = self.simulate(script(3 if key == "compiler_attempts" else 1), key)
             self.assertEqual("resource_limit", result["status"])
             self.assertEqual(1, result["resources"][key])
+            self.assertEqual(int(key == "compiler_attempts"), len(selection["final"]))
+        result, flow, selection, _ = self.simulate(script(1), "optional")
+        self.assertEqual("snapshot_feasible", result["status"])
+        self.assertEqual(1, result["resources"]["compiler_attempts"])
+        self.assertEqual(1, len(selection["final"]))
+        entries = [json.loads(line) for line in (self.home/"optional"/"events.jsonl").read_bytes().splitlines()]
+        self.assertTrue(any(e.get("outcome") == "baseline_retained" and
+                            e.get("exhausted") == "compiler_attempts" for e in entries))
         self.config["branching"] = {}
         batch = script(1)
         batch[5] = Reply(text=batch[5].text.replace("v1.0.transport.1", "unknown"))

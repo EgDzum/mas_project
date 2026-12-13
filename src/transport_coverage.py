@@ -13,12 +13,37 @@ def clock(minutes):
     return f"{minutes//60:02}:{minutes%60:02}"
 
 
+def arrival_gaps(registry, tickets):
+    """Public first-day opening windows. No venue selection, routing or eligibility grants."""
+    day = registry.request.start_date
+    windows = []
+    for place in registry.catalogs["places"].items:
+        hours = next((h for h in place.opening_hours if h.date == day), None)
+        if hours and hours.status == "open":
+            windows.append(hours.intervals)
+    gaps = {}
+    for ticket in tickets:
+        if ticket["direction"] != "outbound" or not ticket.get("arrival_at"):
+            continue
+        arrival = datetime.fromisoformat(ticket["arrival_at"])
+        waits = []
+        for slots in windows:
+            options = [max(0, (s.start_at-arrival).total_seconds()/60) for s in slots
+                       if (s.end_at-max(s.start_at, arrival)).total_seconds() >= 60]
+            if options:
+                waits.append(min(options))
+        gaps[ticket["id"]] = [len(waits), round(median(waits), 1) if waits else None]
+    return dict(columns=["possible_first_visits", "median_gap_minutes"], rows=gaps,
+                basis="Arrival to opening, before walking or choosing a duration. "
+                      "Check the actual first stop. A large gap risks hours of waiting.") if gaps else None
+
+
 def last_day(registry, meal_bounds, return_by=None):
     request = registry.request
     day, constraints = request.end_date, request.constraints
     visits = constraints.activities_on_both_dates or constraints.min_visit_minutes_per_day > 0
     slots = [v for k, v in meal_bounds.items() if k.startswith(day.isoformat()+"/")]
-    durations, opening = [], []
+    opening = []
     unknown = 0
     if visits:
         for item in registry.catalogs["places"].items:
@@ -27,10 +52,9 @@ def last_day(registry, meal_bounds, return_by=None):
                 unknown += 1
             if hours and hours.status == "closed":
                 continue
-            durations.append(item.recommended_duration_minutes)
             if hours and hours.intervals:
                 opening.append(min(minute(t.start_at) for t in hours.intervals))
-    visit_min = max(constraints.min_visit_minutes_per_day, min(durations) if durations and all(durations) else 0)
+    visit_min = max(constraints.min_visit_minutes_per_day, int(visits))
     meal_min = sum(v["minutes"] or 0 for v in slots)
     buffer = constraints.min_departure_buffer_minutes
     floor = visit_min + meal_min + buffer
@@ -91,6 +115,6 @@ def cover(registry, evidence, bounds, return_by=None, *, revisit=False):
                 status="observed" if eligible else "insufficient_evidence",
                 target_window_seen=any(minute(datetime.fromisoformat(row["departure_at"])) >=
                                        info["suggested_departure_minute"] for row in eligible),
-                guidance="Opening times and duration minima guide exploration only. Verify each program separately.")
+                guidance="Opening times and suggested durations guide exploration only. Verify each program separately.")
     rt.event("coverage", "transport_coverage", **info)
     return info

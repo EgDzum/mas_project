@@ -7,6 +7,9 @@ SPECIALISTS = {"transport", "stay", "places", "logistics", "verification"}
 
 class MAS:
     def run(self, client, registry):
+        if getattr(registry.runtime, "implementation_version", None) in {"simple_mas_v1", "simple_mas_v2"}:
+            from .simple_mas import Team
+            return Team(client, registry).run()
         histories = {role: [] for role in SPECIALISTS}
         delegated = set()
         city = registry.route_evidence is not None

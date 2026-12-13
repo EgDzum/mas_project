@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 import hashlib
 import json
+import math
 
 
 def jsonable(value: Any) -> Any:
@@ -21,6 +22,26 @@ def jsonable(value: Any) -> Any:
     if isinstance(value, Path):
         return str(value)
     return value
+
+
+def strict_json(value):
+    """Decode model output without silently replacing duplicate object keys."""
+    def object_pairs(pairs):
+        obj = {}
+        for key, item in pairs:
+            if key in obj:
+                raise ValueError(f"Duplicate JSON field {key[:64]!r}")
+            obj[key] = item
+        return obj
+
+    def reject_constant(token):
+        raise ValueError(f"Invalid JSON number {token}")
+
+    def finite(token):
+        number = float(token)
+        return number if math.isfinite(number) else reject_constant(token)
+
+    return json.loads(value, object_pairs_hook=object_pairs, parse_constant=reject_constant, parse_float=finite)
 
 
 def digest(value: Any) -> str:

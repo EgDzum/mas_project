@@ -109,28 +109,31 @@ class Evidence:
                                     "Use a dated route shown in discovery or leave the ID null", ref)
 
 
-def _joint_limits(checks, transport, stay, activities):
-    """Necessary conditions using published minima only. No route or schedule search."""
+def _joint_limits(checks, transport, stay, activities, events):
+    """Necessary conditions using the submitted durations. No route or schedule search."""
     r, zone = checks.request, checks.zone
     catalog = checks.catalogs
     outward, returning = (catalog["transport"][ref] for ref in (transport.outbound_id, transport.return_id))
     lodging = catalog["stays"][stay.offer_id]
     units = stay.rooms * r.nights if lodging.price.price_unit == "room_night" else 1
     cost = checks._cost(outward, r.adults) + checks._cost(returning, r.adults) + checks._cost(lodging, units)
+    durations = {e["activity_index"]: e["duration_minutes"] for e in events
+                 if e["kind"] in {"visit", "meal"} and e["duration_minutes"]}
     days = {}
-    for activity in activities.activities:
+    for i, activity in enumerate(activities.activities):
         day = date.fromisoformat(activity.date)
         kind = "places" if activity.kind == "visit" else "food"
         item = catalog[kind][activity.offer_id]
         cost += checks._cost(item, r.adults)
-        days.setdefault(day, []).append(item)
-    for day, items in days.items():
+        days.setdefault(day, []).append((item, durations.get(i, 1)))
+    for day, entries in days.items():
+        items, lengths = zip(*entries)
         slots = [slot for item in items for slot in checks._hours(item, day).intervals]
         earliest = max(outward.arrival_at, min(slot.start_at for slot in slots))
         latest = min(returning.departure_at, max(slot.end_at for slot in slots))
         # If the shops close earlier, time between last closing and departure can be used as buffer.
         buffer = r.constraints.min_departure_buffer_minutes if day == returning.departure_at.astimezone(zone).date() else 0
-        minutes = sum(item.recommended_duration_minutes for item in items)
+        minutes = sum(lengths)
         available = max(0, (latest.astimezone(timezone.utc) - earliest.astimezone(timezone.utc)).total_seconds() / 60)
         until_train = (returning.departure_at.astimezone(timezone.utc) - earliest.astimezone(timezone.utc)).total_seconds() / 60
         if minutes > available or minutes + buffer > until_train:
@@ -157,7 +160,7 @@ def validate_joint(raw, state, registry, evidence, version):
         data = expand_joint_events(raw[stage]) if stage == "itinerary" else raw[stage]
         if stage == "itinerary":
             # Run the lower-bound check before reporting downstream exact-start symptoms.
-            issues.extend(_joint_limits(checks, **choices))
+            issues.extend(_joint_limits(checks, **choices, events=data["events"]))
         selected, problems = checks.validate(stage, data)
         issues.extend(problems)
         if issues:

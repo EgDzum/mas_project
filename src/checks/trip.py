@@ -102,11 +102,15 @@ def calculate_cost(catalogs, request, plan, *, context=None, route_evidence=None
         if fare_quote["total_minor"] is None:
             unknown.append(Problem("UNKNOWN_HSL_FARE", f"City fare is unconfirmed: {fare_quote['diagnostic']}"))
         else:
+            estimated = fare_quote["status"] == "estimated"
+            if estimated:
+                unknown.append(Problem("ESTIMATED_HSL_FARE", "HSL zones unconfirmed. Budget uses ABCDE coverage."))
             for number, ticket in enumerate(fare_quote["tickets"], start=1):
                 lines.append({"label": "HSL ticket", "reference_id": f"{ticket['fare_id']}:{number}",
                               "quantity": ticket["adults"], "unit_minor": ticket["unit_minor"],
                               "cost_minor": ticket["cost_minor"], "route_ids": ticket["route_ids"],
-                              "full_price_confirmed": True, "synthetic_assumption": False, "condition_price_defined": True})
+                              "full_price_confirmed": not estimated, "synthetic_assumption": False,
+                              "condition_price_defined": not estimated})
     total = None if unknown or violations else sum(x[line_cost_key] for x in lines)
     estimate = None if violations or any(p.code in {"UNKNOWN_EVENT_PRICE", "UNKNOWN_STAY_PRICE", "UNKNOWN_VEHICLE_CAPACITY", "UNKNOWN_STORAGE_PRICE", "UNKNOWN_HSL_FARE", "UNKNOWN_ROUTE_TIME"} for p in unknown) or any(
         p.code == "UNKNOWN_FULL_PRICE" and not any(line["reference_id"] == p.object_id for line in lines) for p in unknown
@@ -123,7 +127,7 @@ def calculate_cost(catalogs, request, plan, *, context=None, route_evidence=None
             "violations": [p.to_dict() for p in violations], "incomplete_data": [p.to_dict() for p in unknown]}
 
 
-def validate_trip(catalogs, request, plan, *, context=None, route_evidence=None):
+def validate_trip(catalogs, request, plan, *, context=None, route_evidence=None, legacy_sources=False):
     if context:
         context.verify(catalogs)
         if request.snapshot_id != context.snapshot_id:
@@ -306,11 +310,6 @@ def validate_trip(catalogs, request, plan, *, context=None, route_evidence=None)
             if location != target:
                 fail("LOCATION_DISCONTINUITY", "Event is not at current location", event)
             if event.type in {"visit", "meal"}:
-                duration = item.recommended_duration_minutes
-                if duration is None:
-                    missing("UNKNOWN_VISIT_DURATION", "Duration missing", event)
-                elif minutes < duration:
-                    fail("VISIT_TOO_SHORT", "Insufficient visit/meal time", event)
                 hours = [h for h in item.opening_hours if h.date == day]
                 if not hours or any(h.status == "unknown" for h in hours):
                     missing("UNKNOWN_OPENING_HOURS", "Opening hours missing", event)
@@ -442,7 +441,9 @@ def validate_trip(catalogs, request, plan, *, context=None, route_evidence=None)
         elif item.id in index.unique("stays"):
             required |= {"policies", "capacity", "availability"}
         elif item.id in index.unique("places") or item.id in index.unique("food"):
-            required |= {"opening_hours", "duration", "booking"}
+            required |= {"opening_hours", "booking"}
+            if legacy_sources:  # Reproduce archived source diagnostics only.
+                required.add("duration")
         else:
             required |= {"duration", "walking"}
             if item.mode == "public_transport":

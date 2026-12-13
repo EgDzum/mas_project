@@ -22,9 +22,9 @@ def conditional_issues(plan, report):
     return issues
 
 
-def features(catalogs, request, raw, *, context=None, route_evidence=None):
+def features(catalogs, request, raw, *, context=None, route_evidence=None, legacy_sources=False):
     plan = parse_plan(raw) if isinstance(raw, dict) else raw
-    report = validate_trip(catalogs, request, plan, context=context, route_evidence=route_evidence)
+    report = validate_trip(catalogs, request, plan, context=context, route_evidence=route_evidence, legacy_sources=legacy_sources)
     routes, _ = resolve_routes(catalogs, request, plan, route_evidence)
     by_id = {i.id: i for d in catalogs.values() for i in d.items}
     chosen = [by_id[e.reference_id] for e in plan.items if e.type in {"visit", "meal"} and e.reference_id in by_id]

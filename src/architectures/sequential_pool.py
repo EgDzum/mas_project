@@ -1,14 +1,17 @@
 """Bounded, model-authored branches over the existing sequential stages."""
-from dataclasses import dataclass
-from datetime import time
+from dataclasses import dataclass, replace
+from datetime import time, timedelta
 import json
 
-from .decisions import ID, STRING, WorkflowState, array_schema, object_schema
+from .decisions import ID, STRING, WorkflowState, array_schema, choices as enum, object_schema, require_shape
 from .joint_workflow import Evidence
 from .plan_compiler import check_public_request
 from .sequential import (CATALOG, DECISIONS, STAGES, InvalidDecision, apply_choice, compact_state,
                          decide, meal_bounds, reserve_issue)
-from ..contracts import digest, jsonable
+from ..contracts import digest, jsonable, strict_json
+from .. import event_contract as flat
+from ..checks.snapshot_feasibility import PILOT
+from ..planning_memory import fact_table
 from ..evaluator_v2 import EvaluatorV2
 from ..profiles_v2 import QUESTIONS, Topic, disclose, discrimination
 from ..runtime import LimitExceeded
@@ -49,10 +52,35 @@ class Recovery:
             raise ValueError("Expected public return deadline HH:MM")
 
 
-def schema(stage, limits, *, content=False):
+def schema(stage, limits, *, content=False, flat_events=False):
     decision = content_schema(DECISIONS[stage]) if content else DECISIONS[stage]
+    if flat_events:
+        decision = flat.stage_schema(stage, decision)
     branch = object_schema(id=ID, parent_id=ID, decision=decision, change=STRING, tradeoff=STRING)
     return object_schema(branches=array_schema(branch, limits.proposals), unresolved=array_schema(STRING, 5))
+
+
+def refinement_schema(parents, maximum=1):
+    edit = object_schema(parent_id=enum(*parents), change=STRING, tradeoff=STRING,
+                         transport=flat.optional(DECISIONS["transport"]),
+                         stay=flat.optional(DECISIONS["accommodation"]),
+                         program=flat.optional(flat.PROGRAM))
+    return object_schema(revisions=array_schema(edit, maximum))
+
+
+def revise_intent(prior, proposal, offers, key):
+    intent = prior
+    for field, stage in (("transport", "transport"), ("stay", "accommodation")):
+        if proposal[field]:
+            updated = apply_choice(intent, stage, proposal[field], offers[CATALOG[stage]])
+            intent = replace(intent, **{field: getattr(updated, field)})
+    if proposal["program"]:
+        program = flat.decode_stage(proposal["program"], intent.stay)
+        for row in program["stops"]:
+            if "offer_id" in row and row["offer_id"] not in offers["food" if row["kind"] == "meal" else "places"]:
+                raise ValueError("Unseen or wrong event offer")
+        intent = apply_choice(intent, "activities", bind(program, key), offers["food"] | offers["places"])
+    return intent
 
 
 def questions(public, request):
@@ -74,6 +102,29 @@ def questions(public, request):
         yield topic, answers
 
 
+def sensitive_choices(ev, rows, public, asked):
+    """Potential discomfort on a measured trip, using only the public answer grid."""
+    result = {}
+    for topic, answers in questions(public, ev.request):
+        if topic in asked or topic not in (Topic.PACE, Topic.WALKING, Topic.EXPENSE):
+            continue
+        for i, row in enumerate(rows):
+            if not row["snapshot"]:
+                continue
+            facts = row["facts"]
+            if topic == Topic.WALKING and facts["walking"] is None:
+                continue
+            scores = [ev.public_score(facts, row["cost"], disclose(public, topic, a))[1] for a in answers]
+            span = max(scores) - min(scores)
+            # If even the most permissive grid answer is exceeded, a single
+            # saturated score still hides a material constraint on the next edit.
+            if topic == Topic.WALKING and facts["walking"] > max(a[1] for a in answers):
+                span = max(span, public.weights[5] / sum(public.weights))
+            if span > max(1e-9, result.get(topic, (0,))[0]):
+                result[topic] = (span, i)
+    return result
+
+
 def contrast(ev, selection, public, asked):
     rows = selection["checks"]
     # One representative per exact signature, including tradeoffs that might
@@ -82,7 +133,7 @@ def contrast(ev, selection, public, asked):
     for i, row in enumerate(rows):
         if row["snapshot"]:
             key = digest(row["signature"])
-            if key not in pool or row["cost"] < rows[pool[key]]["cost"]:
+            if key not in pool or (ev.policy != PILOT and row["cost"] < rows[pool[key]]["cost"]):
                 pool[key] = i
     topics = {}
     for topic, answers in questions(public, ev.request):
@@ -135,7 +186,7 @@ def run_pool(client, registry):
     flow = WorkflowState(req, registry.request_version)
     scheduler = TemporalScheduler(registry, shift_checkout=True)
     evidence = Evidence(registry)
-    evaluator = EvaluatorV2(registry.catalogs, req, registry.route_evidence)
+    evaluator = EvaluatorV2(registry.catalogs, req, registry.route_evidence, policy=registry.snapshot_policy)
     bounds = meal_bounds(registry)
     nodes, layers, cache = {"root": None}, {}, {}
     pool, origins, log, questions_log = [], [], [], []
@@ -179,6 +230,21 @@ def run_pool(client, registry):
                     round_number=round_no, disclosed=registry.revealed,
                     previous_stage_choices=[x["proposal"] for x in log if x["stage"] == stage],
                     parent_reasons={x["key"]: x["proposal"]["tradeoff"] for x in log if x["key"] in parents})
+        if flat.enabled(rt):
+            task["instruction"] += " " + flat.PACE + " " + flat.COMFORT
+            if registry.snapshot_policy == PILOT:
+                task["instruction"] += " " + flat.SNAPSHOT_GUIDE
+            for key, parent in task["parents"].items():
+                if parent:
+                    parent["comfort"] = flat.comfort_view(nodes[key])
+            task["instruction"] += (" Prioritize fit to stated interests and comfortable walking. "
+                                    "Keep fewer branches when extras offer no distinct benefit.")
+        if flat.flash(rt):
+            task["instruction"] += (
+                " Explore different real ticket windows and lodging locations across branches. "
+                "Cover different visit sets and pace. Preserve room for meals and return. "
+                "At food stage aim for 5-10 distinct complete alternatives from different parents, "
+                "including meals after checkout on departure day where practical.")
         if recovery:
             task.update(arrive_home_by=recovery.return_by, remaining_slots=(
                 limits.proposals if stage == "food" else limits.width-occupied))
@@ -192,8 +258,10 @@ def run_pool(client, registry):
                                                        if row["stage"] == stage]
                     task["instruction"] += " Choose new pairs only. Reconsider the affected ticket."
         try:
-            choices, notes = decide(client, registry, stage, task, evidence, feedback,
-                                    batch=schema(stage, limits, content=bool(recovery)))
+            contract = schema(stage, limits, content=bool(recovery), flat_events=flat.enabled(rt))
+            if recovery:
+                contract["properties"]["branches"]["items"]["properties"]["parent_id"] = enum(*parents)
+            choices, notes = decide(client, registry, stage, task, evidence, feedback, batch=contract)
         except (InvalidDecision, json.JSONDecodeError) as exc:
             if not recovery:
                 raise
@@ -213,11 +281,18 @@ def run_pool(client, registry):
             if len(kept)+occupied >= limits.width and stage != "food":
                 row["outcome"] = "heuristic_width"
                 continue
+            if (flat.flash(rt) and stage == "food" and len(kept) >= 2 and recovery
+                    and rt.counts.get("recovery_rounds", 0) < recovery.rounds
+                    and rt.counts.get("internal_candidates", 0) >= limits.internal_candidates - 3):
+                row.update(outcome="reserved_for_revision")
+                break
             rt.planning_attempt("internal_candidates")
             prior = nodes[parent]
             try:
                 value = choice["decision"]
                 if recovery:
+                    if flat.enabled(rt):
+                        value = flat.decode_stage(value, prior.intent.stay if prior else None)
                     value = bind(value, key, prior.intent if prior else None)
                     row["converted"] = value
                 intent = apply_choice(prior.intent if prior else None, stage, value,
@@ -292,6 +367,8 @@ def run_pool(client, registry):
             for row in failures:
                 issue = jsonable(row.get("diagnostic"))
                 if isinstance(issue, dict):
+                    if flat.enabled(rt) and row.get("state"):
+                        issue = flat.local_conflict(issue, row["state"].intent.stops, req)
                     observed = issue.get("observed")
                     if isinstance(observed, dict) and observed.get("affected_transport_fields"):
                         inherited = True
@@ -343,6 +420,135 @@ def run_pool(client, registry):
         rt.event("workflow", "public_front", **summary(result))
         return result
 
+    def refine():
+        # A single optional repair of an already checked branch. Never restart
+        # the pool or buy an extra recovery round after clarification.
+        if (not recovery or not flat.enabled(rt)
+                or (registry.snapshot_policy != PILOT and (not registry.revealed
+                    or not any(t.get("reply", {}).get("status") == "answered" for t in questions_log)))
+                or rt.counts.get("recovery_rounds", 0) >= recovery.rounds
+                or any(rt.counts.get(k, 0) >= getattr(limits, k)
+                       for k in ("internal_candidates", "schedule_attempts", "compiler_attempts"))):
+            return False
+        parents = {origins[i][-1]["key"]: i for i in selection["selected"]}
+        if not parents:
+            return False
+        comfort = {k: flat.comfort_view(nodes[k]) for k in parents}
+        expand = flat.flash(rt) and len(parents) < min(5, registry.alternative_limit)
+        if not expand and not registry.revealed and not any(
+                (view["longest_wait_outside_room"] or {}).get("minutes", 0) > 60
+                or any(day["consider"] for day in view.get("meals", {}).values())
+                for view in comfort.values()):
+            return False
+        days = [(req.start_date+timedelta(days=i)).isoformat() for i in range(req.nights+1)]
+        context = dict(request=flow.project("clarification", registry.snapshot_policy)["request"],
+                       profile=registry.public_profile, answers=registry.revealed, days=days,
+                       offers=fact_table(evidence.offers, days),
+                       parents={k: dict(intent=compact_state(nodes[k], req.timezone),
+                                        comfort=comfort[k],
+                                        stops=flat.wire(nodes[k].intent.stops),
+                                        walking_minutes=selection["checks"][i]["walking"],
+                                        visit_minutes=selection["checks"][i]["facts"]["visit_minutes"],
+                                        cost_minor=selection["checks"][i]["cost"]) for k, i in parents.items()})
+        rt.counts["recovery_rounds"] = rt.counts.get("recovery_rounds", 0)+1
+        record = dict(stage="clarification_revision", parents=list(parents), outcome="pending")
+        history["refinement"] = record
+        history.setdefault("refinements", []).append(record)
+        rt.event("workflow", "stage", stage="clarification_revision")
+        maximum = min([limits.proposals] + [getattr(limits, k)-rt.counts.get(k, 0)
+                      for k in ("internal_candidates", "schedule_attempts", "compiler_attempts")]) if expand else 1
+        contract = refinement_schema(list(parents), maximum)
+        messages = [dict(role="system", content=(
+            (f"Explore up to {maximum} distinct siblings from checked parents. Vary actual ticket windows, "
+             "lodging, interests or pace. Keep working parts null. No duplicates. " if expand else
+             "Choose one substantive improvement of a listed trip or revisions=[] to keep all. ") +
+            "Prioritize fixing a disclosed mismatch in actual walking or daily visit minutes. "
+            "Compare disclosed comfort budget, walking, lodging and preferences. Use only shown IDs. "
+            "null inherits a whole part. A program replaces all stops including meals. " + flat.GUIDE + " " + flat.COMFORT)),
+            dict(role="user", content=json.dumps(jsonable(context), ensure_ascii=False, separators=(",", ":")))]
+        try:
+            reply = client.generate(messages, [], rt, "workflow", contract)
+            answer = strict_json(reply.text)
+            require_shape("revision", answer, contract)
+            if not answer["revisions"]:
+                record.update(outcome="declined")
+                return False
+            def evaluate_branch(proposal, number, record):
+                parent = proposal["parent_id"]
+                record.update(proposal=proposal)
+                rt.planning_attempt("internal_candidates")
+                key = parent + ".revision"
+                if flat.flash(rt):
+                    key += f"{len(history['refinements'])}-{number}"
+                intent = revise_intent(nodes[parent].intent, proposal, evidence.offers, key)
+                check_return(req, evaluator.index[intent.transport.return_id], recovery.return_by)
+                if semantic_hash("food", intent) in cache:
+                    record.update(outcome="identical_intent")
+                    return False
+                cache[semantic_hash("food", intent)] = key
+                state = scheduler.schedule(intent, complete=True)
+                rt.event("workflow", "branch_state", key=key, parent=parent, state=state)
+                if state.status == "resource_limit":
+                    raise LimitExceeded(str(state.diagnostic.observed))
+                if not state.candidate:
+                    record.update(outcome=state.status, diagnostic=state.diagnostic)
+                    return False
+                nodes[key] = state
+                plan = state.candidate.payload
+                check = evaluator.review(plan, registry.public_profile)
+                pool.append(plan)
+                origins.append([*origins[parents[parent]], dict(key=key, change=proposal["change"],
+                                                               tradeoff=proposal["tradeoff"])])
+                rt.counts["candidate_checks"] += 1
+                rt.event("workflow", "pool_validation", index=len(pool)-1, check=check)
+                record.update(outcome=check["status"])
+                return True
+
+            previous_size = len(pool)
+            outcomes = []
+            record["branches"] = outcomes
+            for number, proposal in enumerate(answer["revisions"], 1):
+                branch = dict(outcome="pending")
+                outcomes.append(branch)
+                try:
+                    evaluate_branch(proposal, number, branch)
+                except (ValueError, TypeError, RecursionError) as exc:
+                    branch.update(outcome="invalid_revision", diagnostic=str(exc))
+            record.update(outcomes[0] if len(outcomes) == 1 else dict(outcome="batch"))
+            return len(pool) > previous_size
+        except (ValueError, TypeError, RecursionError) as exc:
+            record.update(outcome="invalid_revision", diagnostic=str(exc))
+            return False
+        finally:
+            rt.event("workflow", "clarification_revision", **record)
+
+    def clarify(selection, allow_restart):
+        restart = None
+        while rt.counts["questions"] < rt.limits.questions:
+            best, trace = contrast(evaluator, selection, registry.public_profile, asked)
+            if flat.flash(rt) and allow_restart and not history.get("refinement"):
+                risks = sensitive_choices(evaluator, selection["checks"], registry.public_profile, asked)
+                if risks:
+                    best = max(risks, key=lambda key: risks[key][0])
+                    trace.update(chosen=best, sensitivity=risks)
+            trace["before"] = summary(selection)
+            questions_log.append(trace)
+            rt.event("workflow", "contrast", **trace)
+            if best is None:
+                break
+            asked.add(best)
+            rt.attempt_tool()
+            reply = registry.execute("ask_user", {"topic": best.value}, actor="workflow")
+            selection = select()
+            trace.update(reply=reply, after=summary(selection))
+            rt.event("workflow", "clarification_effect", **trace)
+            rt.check()
+            if allow_restart and history["rounds"] < limits.extra_rounds:
+                restart = revision(best, reply.get("answer"), selection)
+                if restart:
+                    break
+        return selection, restart
+
     try:
         issue = check_public_request(flow, registry)
         if issue:
@@ -362,30 +568,25 @@ def run_pool(client, registry):
             rt.check()
             if not selection["selected"]:
                 return finish("insufficient_data", "No independently confirmed snapshot candidate")
-            restart = None
-            while rt.counts["questions"] < rt.limits.questions:
-                best, trace = contrast(evaluator, selection, registry.public_profile, asked)
-                trace["before"] = summary(selection)
-                questions_log.append(trace)
-                rt.event("workflow", "contrast", **trace)
-                if best is None:
-                    break
-                asked.add(best)
-                rt.attempt_tool()
-                reply = registry.execute("ask_user", {"topic": best.value}, actor="workflow")
+            if (flat.flash(rt) and len(selection["selected"]) < 2
+                    and not sensitive_choices(evaluator, selection["checks"], registry.public_profile, asked)
+                    and refine()):
                 selection = select()
-                trace.update(reply=reply, after=summary(selection))
-                rt.event("workflow", "clarification_effect", **trace)
-                rt.check()
-                if history["rounds"] < limits.extra_rounds:
-                    restart = revision(best, reply.get("answer"), selection)
-                    if restart:
-                        break
+            selection, restart = clarify(selection, allow_restart=True)
             if not restart:
+                if (not flat.flash(rt) or "refinement" not in history or registry.revealed) and refine():
+                    selection = select()
                 return finish("completed", "Observed public frontier among materialized plans")
             history["rounds"] += 1
             start = STAGES.index(restart)
     except LimitExceeded as exc:
+        # A local generation quota does not prohibit comparing existing evidence.
+        if (flat.flash(rt) and pool and str(exc) in
+                {"internal_candidates", "schedule_attempts", "compiler_attempts"}):
+            try:
+                selection, _ = clarify(select(), allow_restart=False)
+            except LimitExceeded as global_stop:
+                return finish("resource_limit", str(global_stop))
         return finish("resource_limit", str(exc))
     except (InvalidDecision, json.JSONDecodeError) as exc:
         return finish("invalid_decision", str(exc))

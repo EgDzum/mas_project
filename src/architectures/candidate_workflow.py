@@ -187,7 +187,7 @@ def _repair(client, registry, state, issues, compiled, number, feedback=None):
         task["timing_guidance"] = (
             "Use the measured duration and both neighboring time bounds. The measured route ID is tied to its "
             "original endpoints, mode and departure. Clear it for changed requests. Move only the supplied fields "
-            "and preserve opening hours, minimum durations, rest and the mandatory return buffer. If these editable "
+            "and preserve opening hours, user time requirements, rest and the mandatory return buffer. If these editable "
             "fields cannot resolve the conflict, leave them unchanged; a wider revision would need separate evidence."
         )
         if any(issue.details and issue.details.get("fixed_window_deficit_seconds") for issue in issues):

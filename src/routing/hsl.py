@@ -35,7 +35,7 @@ def confirmed_zones(segment):
     return None
 
 
-def _boardings(route):
+def _boardings(route, estimated_routes):
     current = None
     earliest_entry = route.departure_at
     for segment in route.transit_segments:
@@ -49,7 +49,12 @@ def _boardings(route):
             return None
         zones = confirmed_zones(segment)
         if zones is None:
-            return None
+            # Only the zone requirement may be unknown. Never infer the
+            # operator or the timetable from the endpoints of the journey.
+            if segment.operator_id != "hsl_HSL":
+                return None
+            zones = frozenset("ABCDE")
+            estimated_routes.add(route.route_id)
         if segment.remain_on:
             if current is None:
                 return None
@@ -76,6 +81,7 @@ def calculate_fares(routes, fares: FareCatalog | None, adults: int):
         return {"status": "unknown", "currency": "EUR", "total_minor": None, "diagnostic": reason, "tickets": []}
 
     requirements = []
+    estimated_routes = set()
     seen = set()
     previous_arrival = None
     for route in sorted(routes, key=lambda route: (route.departure_at is None, route.departure_at, route.route_id)):
@@ -95,7 +101,7 @@ def calculate_fares(routes, fares: FareCatalog | None, adults: int):
             return unknown("unconfirmed_car_cost")
         if fares is None:
             return unknown("missing_fare_catalog")
-        boardings = _boardings(route)
+        boardings = _boardings(route, estimated_routes)
         while True:
             try:
                 requirements.append(next(boardings))
@@ -150,4 +156,8 @@ def calculate_fares(routes, fares: FareCatalog | None, adults: int):
                         "expires_at": expiry.astimezone(local).isoformat(), "adults": adults,
                         "unit_minor": unit_price, "cost_minor": unit_price * adults,
                         "route_ids": sorted({r.route_id for i, r in enumerate(requirements) if covered & (1 << i)})})
-    return {"status": "ok", "currency": "EUR", "total_minor": amount * adults, "tickets": tickets}
+    quote = {"status": "ok", "currency": "EUR", "total_minor": amount * adults, "tickets": tickets}
+    if estimated_routes:
+        quote.update(status="estimated", basis="HSL_all_zones_ABCDE_for_unknown_zones",
+                     estimated_route_ids=sorted(estimated_routes))
+    return quote

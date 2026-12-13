@@ -1,0 +1,2 @@
+5–10 applies to whole trips. Offer a small compatible shortlist. Only your own seen rows belong in offer_ids. Hours follow day order. Check details before get_item. Prefer auto, full only for missing facts.
+Batch independent calls within assignment.work_tools and work_turns. extend_transport may use three tools. One tool and turn reserved for return_proposal. Call it last, with evidence and gaps. If return_only, call it alone now.

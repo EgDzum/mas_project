@@ -13,8 +13,10 @@ from .plan_compiler import check_public_request
 from .typed_workflow import STAY_RULES, TRANSPORT_RULES
 from ..checks import validate_trip
 from ..checks.snapshot_feasibility import assess_snapshot
-from ..contracts import jsonable
+from ..contracts import jsonable, strict_json
 from ..runtime import LimitExceeded
+from ..planning_memory import stage_view
+from .. import event_contract as flat
 from ..temporal import HOTEL, PlanningIntent, Stop, TemporalScheduler
 
 STAGES = ("transport", "accommodation", "activities", "food")
@@ -44,7 +46,7 @@ GOALS = {
         "Order visits, check_in, overnight rest, check_out and required baggage operations. "
         "Use each hotel anchor once. Rest in the occupied room must reach midnight. "
         "Cover required dates and places. Leave time and money for meals on required dates. "
-        "Choose distinct meaningful keys other than 'return'. Use at least catalog minutes. mode is incoming, "
+        "Choose distinct meaningful keys other than 'return'. Catalog minutes are suggestions. mode is incoming, "
         "return_mode is the last leg to the departure terminal. Do not include meals yet."
     ),
     "food": (
@@ -55,7 +57,7 @@ GOALS = {
         "or 'return' for the trip home. Use distinct new keys. For each insertion specify "
         "incoming mode and onward_mode to the anchor. For multiple meals at one anchor list "
         "in order and match the connecting modes. Respect confirmed hours, meal_types, "
-        "duration minima, dates, potential gaps and budget. Gaps do not include new travel. "
+        "dates, potential gaps and budget. Gaps do not include new travel. "
         "Use key names different from existing keys and 'return'. Times will be recomputed."
     ),
 }
@@ -154,9 +156,8 @@ def meal_bounds(registry):
             items = [item for item in rows if kind == "any" or kind in (item.meal_types or ())]
             prices = [item.price.amount_minor for item in items if item.price.currency == r.currency
                       and item.price.amount_minor is not None]
-            lengths = [item.recommended_duration_minutes for item in items if item.recommended_duration_minutes]
             result[f"{day}/{kind}"] = {
-                "minutes": min(lengths) if items and len(lengths) == len(items) else None,
+                "minutes": 1,
                 "group_minor": min(prices)*r.adults if items and len(prices) == len(items) else None}
     return result
 
@@ -212,7 +213,13 @@ def decide(client, registry, stage, context, evidence, feedback, *, batch=None):
             prompt = (f"Use up to six tool calls in {turns} search turn(s). Request diverse pages. No summary. "
                       "Activities searches attractions only. Cafes belong to Food. A missing exact tag is inconclusive. "
                       "Use physical points and route estimates for geography, never an exact city center tag.")
-        session(client, registry, "workflow", task, allowed=allowed, discovery_turns=turns, discovery_tools=6,
+        if content and turns == 1 and not evidence.offers[kind]:
+            # At entry there is no eligible offer to inspect. A location ID
+            # from an earlier stage is not a catalog offer.
+            allowed.discard("get_item")
+            prompt += f" No {kind} offers yet. Search this catalog. Use {{}} if filters are uncertain."
+        session(client, registry, "workflow", stage_view(task) if content else task,
+                allowed=allowed, discovery_turns=turns, discovery_tools=6,
                 history=[{"role": "system", "content": prompt}])
         evidence.collect(runtime.events[before:])
     if content and stage == "transport":
@@ -224,10 +231,21 @@ def decide(client, registry, stage, context, evidence, feedback, *, batch=None):
                 estimates=[{k: v for k, v in row.items() if k != "provenance"} for row in evidence.routes.values()])
     if content:
         task["searches"] = [s for s in evidence.lookups if s["tool"] == "search_"+kind]
+        if not task["offers"]:
+            code = ("not_searched" if not task["searches"] else "search_rejected" if all(
+                "error" in search for search in task["searches"]) else "no_matches")
+            runtime.event("workflow", "no_stage_evidence", stage=stage, code=code)
+            return [], [f"{code}: no {kind} IDs for submission. Search again using supported filters."]
         if stage == "transport":
+            from ..checks.snapshot_feasibility import PILOT
+            if registry.snapshot_policy == PILOT:
+                from ..transport_coverage import arrival_gaps
+                task["arrival_gaps"] = arrival_gaps(registry, task["offers"])
             task["offers"] = [{k: v for k, v in card.items() if v is not None} for card in task["offers"]]
             task["coverage"].pop("searches")
             task["coverage"].pop("observed_departures")
+    if content:
+        task = stage_view(task)
     runtime.event("workflow", "stage", stage=stage)
     messages = [{"role": "system", "content": (
         "Choose only the current stage from shown offers. Never generate transfers, exact times or route IDs. "
@@ -240,11 +258,20 @@ def decide(client, registry, stage, context, evidence, feedback, *, batch=None):
             "Choose ranked diverse branches for this stage only, using only shown offers and parent IDs. "
             "One parent may have several children. Preserve meaningful tradeoffs and vary content. "
             "No route IDs or exact computed times. Respect pending obligations and unknowns. "
-            "Use short unique child IDs. Explain each change and tradeoff briefly. Return [] if impossible.")
+            "Apply shared_parent_fields and shared_offer_fields to each row. "
+            "Use short unique child IDs. Explain changes briefly. If impossible set branches=[] and explain in unresolved.")
+        if flat.enabled(runtime) and stage in ("activities", "food"):
+            messages[0]["content"] += " " + flat.GUIDE
+        if content and stage == "activities":
+            messages[0]["content"] += (" Include visits. One check_in, rest during stay and one check_out. "
+                                       "Pending meals belong to Food, never add or reject for them here.")
     reply = client.generate(messages, [], runtime, "workflow", schema)
     if any(item.get("type") == "function_call" for item in reply.output):
         raise InvalidDecision("Unexpected tool call in decision")
-    answer = json.loads(reply.text)
+    try:
+        answer = strict_json(reply.text)
+    except (ValueError, RecursionError, TypeError) as exc:
+        raise InvalidDecision(f"Invalid decision JSON: {exc}") from exc
     issues = schema_issues(stage, answer, schema)
     if issues:
         raise InvalidDecision(f"{issues[0].field}: {issues[0].expected}")

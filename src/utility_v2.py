@@ -196,8 +196,13 @@ class Parameters:
             raise ValueError("Invalid v2 diagnostic parameters")
 
 
-def quality(plan, request, routes, params, index):
+QUALITY_VERSION = "Q2_natural_day"
+
+
+def quality(plan, request, routes, params, index, *, version=None):
     """No label, reported reserve, or scheduler state contributes to Q."""
+    if version not in (None, QUALITY_VERSION):
+        raise ValueError("Unknown quality version")
     zone = ZoneInfo(request.timezone)
     hotel = index[plan.selected_stay.reference_id].location_id
     utc = timezone.utc
@@ -205,6 +210,10 @@ def quality(plan, request, routes, params, index):
     room = False
     place = None
     gaps, reserves, nights = [], [], {}
+    leisure = []
+    pending = longest_wait = 0
+    terminals = {station.id for e in plan.items if e.type == "transport"
+                 for station in (index[e.reference_id].from_station, index[e.reference_id].to_station)} if version else set()
     previous = None
     for event in substantive_events(plan):
         if event.type == "buffer":
@@ -216,13 +225,39 @@ def quality(plan, request, routes, params, index):
                 seconds -= request.constraints.min_departure_buffer_minutes*60
             if seconds > 0:
                 gaps.append(dict(location=place, seconds=seconds, access="occupied_under_policy" if room and place == hotel else "unknown"))
+                if version:
+                    gap = gaps[-1]
+                    if gap["access"] == "occupied_under_policy":
+                        gap["kind"] = "room_time"
+                    else:
+                        gap["kind"] = ("terminal_wait" if place in terminals else
+                                       "before_activity" if event.type in ("visit", "meal") else "unallocated")
+                        # Moving an unexplained pause across a transfer cannot improve Q.
+                        pending += seconds
+                        longest_wait = max(longest_wait, pending)
             if event.type in ("visit", "meal") and previous != (event.type, event.reference_id):
                 reserves.append((start-ceil_minute(cursor)).total_seconds() >= params.reserve_minutes*60)
+        if version and event.type != "transfer":
+            pending = 0
+        if version and event.type == "visit":
+            # Only independently validated, timed visits. A longer self-directed
+            # visit is a choice of pace, never credit for an adjacent empty gap.
+            site = index[event.reference_id]
+            extra = ((end-start).total_seconds() - 60 * site.recommended_duration_minutes
+                     if site.recommended_duration_minutes else 0)
+            if extra > 0 and any(slot.start_at <= start and end <= slot.end_at
+                                 for day in site.opening_hours for slot in (day.intervals or ())):
+                leisure.append(dict(event=event.id, location=site.id, extra_visit_seconds=extra))
         if event.type == "rest":
             local = start.astimezone(zone).date()
             lo = datetime.combine(local, time.fromisoformat(params.night_start), zone)
             hi = datetime.combine(local+timedelta(days=1), time.fromisoformat(params.night_end), zone)
-            nights[local] = nights.get(local, True) and lo <= start and end <= hi
+            if version:
+                # Count the longest uninterrupted overlap, not a sum of naps.
+                overlap = max(timedelta(), min(end, hi.astimezone(utc))-max(start, lo.astimezone(utc)))
+                nights[local] = max(nights.get(local, 0.), overlap / (hi.astimezone(utc)-lo.astimezone(utc)))
+            else:
+                nights[local] = nights.get(local, True) and lo <= start and end <= hi
         if event.type == "check_in":
             room = True
         elif event.type == "check_out":
@@ -237,8 +272,13 @@ def quality(plan, request, routes, params, index):
             place = hotel if event.reference_id == plan.selected_stay.reference_id else event.reference_id
         cursor, previous = end, (event.type, event.reference_id)
     longest = max((x["seconds"] for x in gaps if x["access"] == "unknown"), default=0)/60
+    if version:
+        longest = longest_wait / 60
     r = sum(reserves)/len(reserves) if reserves else None
     n = (sum(nights.get(request.start_date+timedelta(days=i), False) for i in range(request.nights))
          / request.nights if nights and request.nights else None)
     q = None if None in (r, n) else (r+n+point(1-longest/params.wait_scale)[0])/3
-    return dict(Q=q, R=r, N=n, L=longest, gaps=gaps, parameters=jsonable(params))
+    result = dict(Q=q, R=r, N=n, L=longest, gaps=gaps, parameters=jsonable(params))
+    if version:
+        result.update(version=version, planned_leisure=leisure)
+    return result

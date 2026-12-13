@@ -11,6 +11,10 @@ import time
 from .contracts import jsonable
 
 
+class AssignmentReserve(RuntimeError):
+    """A retry would consume physical attempts protected for later roles."""
+
+
 class LimitExceeded(RuntimeError):
     pass
 
@@ -49,6 +53,7 @@ class Runtime:
         self.run_id = run_id
         self.path = Path(path) if path else None
         self.limits = limits or Limits()
+        self.protected_attempts = 0
         self.pricing = pricing or {}
         self.schedule_quality = None
         self.branch_limits = None
@@ -94,7 +99,8 @@ class Runtime:
                 raise LimitExceeded(key)
         if self.limits.cost_usd is not None and not self.counts["usage_complete"]:
             raise LimitExceeded("unknown_billable_usage")
-        if self.limits.cost_usd is not None and self.counts["cost_usd"] >= self.limits.cost_usd:
+        if self.limits.cost_usd is not None and self.counts["cost_usd"] >= min(
+                self.limits.cost_usd, getattr(self, "batch_share", self.limits.cost_usd)):
             raise LimitExceeded("cost_usd")
 
     def consume(self, resource, amount=1):
@@ -155,7 +161,8 @@ class Runtime:
             input_rate = max(self.pricing["input_per_million"], self.pricing["cached_input_per_million"])
             billed_input = input_tokens if monetary_input_tokens is None else monetary_input_tokens
             reserve = (billed_input * input_rate + output * self.pricing["output_per_million"]) / 1e6
-            if self.counts["cost_usd"] + reserve > self.limits.cost_usd:
+            ceiling = min(self.limits.cost_usd, getattr(self, "batch_share", self.limits.cost_usd))
+            if self.counts["cost_usd"] + reserve > ceiling:
                 raise LimitExceeded("cost_reservation")
         self.consume("llm_attempts")
         return output

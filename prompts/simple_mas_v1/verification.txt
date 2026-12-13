@@ -1,0 +1,1 @@
+Independently check every assigned compiled version with review_candidate, even if an automatic review exists. Batch independent checks. Inspect events and route evidence as needed. Explain strict versus snapshot status, time buffers, walking, meals, prices and unresolved facts. Return checked versions and actionable corrections. Do not approve by text alone.

@@ -195,7 +195,7 @@ class ModelTests(unittest.TestCase):
         del value["usage"]["prompt_tokens_details"]
         client, sent = self.mock_llm(value)
         rt = Runtime("length", pricing=self.price)
-        with self.assertRaises(APIUnavailable):
+        with self.assertRaisesRegex(LimitExceeded, "^finish_reason:length$"):
             client.generate([], [], rt, "probe")
         self.assertEqual(len(sent), 1)
         self.assertIsNone(rt.counts["cached_input_tokens"])

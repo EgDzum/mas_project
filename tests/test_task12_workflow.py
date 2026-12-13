@@ -107,7 +107,7 @@ class Task12WorkflowTests(unittest.TestCase):
         self.assertFalse(diag["repairable"])
         details = diag["details"]
         self.assertEqual(("transport", ["return_id"]), (details["related_stage"], details["blocked_transport_fields"]))
-        self.assertEqual(("hel_place_002", 90, [], 90, 20),
+        self.assertEqual(("hel_place_002", 1, [], 1, 20),
                          (details["offer_id"], details["minimum_minutes"], details["available_intersections"],
                           details["missing_minutes"], details["departure_buffer_minutes"]))
         self.assertEqual("2026-12-19T06:09:00+02:00", details["outbound_arrival"])

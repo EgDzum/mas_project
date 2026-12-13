@@ -24,12 +24,14 @@ class PlanningLimits:
 def development_config(architecture, implementation_version=None):
     """Derive versioned entries from the same frozen development profile."""
     from .experiments import load_config
-    if architecture not in IMPLEMENTATIONS:
+    mas = ((architecture == "mas" and implementation_version in {"simple_mas_v1", "simple_mas_v2"})
+           or (architecture == "blackboard" and implementation_version == "blackboard_v1"))
+    if architecture not in IMPLEMENTATIONS and not mas:
         raise ValueError("No versioned planning implementation for this architecture")
     config = load_config(ROOT / "configs/helsinki.openrouter-pool-v2.toml")
     if digest(config) != read_json(BASELINE)["configuration_hash"]:
         raise ValueError("Frozen development configuration changed")
-    implementation = IMPLEMENTATIONS[architecture]
+    implementation = implementation_version if mas else IMPLEMENTATIONS[architecture]
     if architecture == "single_agent" and implementation_version in {"single_agent_v3", "single_agent_v4"}:
         implementation = implementation_version
     elif implementation_version is not None and implementation_version != implementation:
@@ -43,14 +45,52 @@ def development_config(architecture, implementation_version=None):
     return config
 
 
+FLASH = "deepseek/deepseek-v4.1-flash-1017"
+DSV4 = "deepseek/deepseek-v4-pro"
 GPT54 = "openai/gpt-5.4"
 BASELINE_OUTPUT_TOKENS = 27000
+COMMON_LIMITS = dict(llm_attempts=40, input_tokens=250000, output_tokens=40000,
+                     tools=70, seconds=900, cost_usd=1.20, max_output_tokens=9000,
+                     questions=3, valhalla_http_attempts=450, search_page_size=6)
+FLASH_LIMITS = dict(COMMON_LIMITS, input_tokens=400000)
+COMMON_IMPLEMENTATIONS = {"workflow": "sequential_pool_v2", "single_agent": "single_agent_v4",
+                          "mas": "simple_mas_v2", "blackboard": "blackboard_v1"}
 
 
 def expected_profile(architecture, implementation, model, *, output_tokens=20000):
     expected = development_config(architecture, implementation)
+    if model == FLASH:
+        cfg = expected_profile(architecture, implementation, DSV4, output_tokens=output_tokens)
+        cfg.update(limits=FLASH_LIMITS.copy(), pricing="configs/pricing.openrouter-flash.json", execution="flash_common_v2",
+                   snapshot_feasibility_policy="helsinki_snapshot_v2",
+                   llm_config="configs/llm.openrouter-flash.toml")
+        cfg["llm"].update(model=FLASH, upstream_model="deepseek/deepseek-v4.1-flash-20261017",
+                          generation={"reasoning": {"enabled": False}}, max_completion_tokens=943718)
+        cfg["llm"]["provider_routing"].update(order=["relace/prime"], only=["relace/prime"])
+        return cfg
+    current = output_tokens == COMMON_LIMITS["output_tokens"]
+    if current and (model not in {GPT54, DSV4} or COMMON_IMPLEMENTATIONS.get(architecture) != implementation):
+        raise ValueError("Unexpected common implementation")
+    if model == DSV4:
+        if not current:
+            raise ValueError("DeepSeek requires the common 40k protocol")
+        expected.update(llm_config="configs/llm.openrouter-dsv4.toml",
+                        pricing="configs/pricing.openrouter-dsv4.json", limits=COMMON_LIMITS.copy())
+        expected["llm"].update(model=DSV4, upstream_model=DSV4+"-20260423",
+                               context_window=1048576, max_completion_tokens=393216,
+                               generation={"reasoning": {"effort": "high"}})
+        expected["llm"]["provider_routing"].update(order=["baidu/fp8"], only=["baidu/fp8"])
+        expected["probe_limits"].update(llm_attempts=4, input_tokens=24000, output_tokens=5600,
+                                        max_output_tokens=1400, tools=4, cost_usd=.01)
+        return expected
+    if architecture in {"mas", "blackboard"} and not current and (
+            model != GPT54 or output_tokens != BASELINE_OUTPUT_TOKENS):
+        raise ValueError("MAS requires a versioned GPT-5.4 protocol")
     if model == GPT54:
         if (architecture, implementation) not in {("single_agent", "single_agent_v4"),
+                                                  ("mas", "simple_mas_v1"),
+                                                  ("mas", "simple_mas_v2"),
+                                                  ("blackboard", "blackboard_v1"),
                                                   ("workflow", "sequential_pool_v2")}:
             raise ValueError("Unexpected GPT-5.4 development architecture")
         expected.update(llm_config="configs/llm.openrouter-gpt54.toml",
@@ -60,16 +100,43 @@ def expected_profile(architecture, implementation, model, *, output_tokens=20000
                                generation={"reasoning": {"effort": "medium"}})
         expected["limits"].update(cost_usd=.60)
         expected["probe_limits"].update(output_tokens=4200, max_output_tokens=1400, tools=4, cost_usd=.10)
-        if output_tokens == BASELINE_OUTPUT_TOKENS:
+        if current:
+            expected["limits"] = COMMON_LIMITS.copy()
+        elif output_tokens == BASELINE_OUTPUT_TOKENS:
             expected["limits"]["output_tokens"] = BASELINE_OUTPUT_TOKENS
     return expected
 
 
+def low_profile(config):
+    if config["llm"]["model"] != DSV4:
+        raise ValueError("Low profile requires DeepSeek")
+    config["llm"]["generation"] = {"reasoning": {"effort": "low"}}
+    config["execution"] = "parallel_low_v1"
+    return config
+
+
 def settings(config, architecture):
-    if config != expected_profile(architecture, config.get("implementation_version"), config["llm"]["model"],
-                                  output_tokens=config["limits"]["output_tokens"]):
+    expected = expected_profile(architecture, config.get("implementation_version"), config["llm"]["model"],
+                                output_tokens=config["limits"]["output_tokens"])
+    if config.get("execution") == "parallel_low_v1":
+        low_profile(expected)
+    if config["llm"]["model"] == FLASH and (config.get("execution") == "flash_common_v1" or
+            (architecture == "single_agent" and config.get("execution") == "flash_single_v1")):
+        expected.update(limits=COMMON_LIMITS.copy(), execution=config["execution"], snapshot_feasibility_policy="helsinki_snapshot_v1")
+    if config != expected:
         raise ValueError("Development contract, implementation or configuration mismatch")
-    return dict(experiment_contract=VERSION, implementation_version=config["implementation_version"],
+    extra = {"execution": config["execution"]} if config.get("execution") else {}
+    if config["limits"] in (COMMON_LIMITS, FLASH_LIMITS):
+        if config["llm"]["model"] == FLASH:
+            extra.update(resource_profile=config["execution"], reservation_policy="full_wire_v1")
+        elif config["llm"]["model"] == DSV4:
+            extra.update(resource_profile="dsv4_40k_v1", reservation_policy="full_wire_v1")
+        else:
+            extra.update(resource_profile="gpt54_40k_v1", reservation_policy="verified_reasoning_v1")
+    if config["implementation_version"] in {"simple_mas_v2", "blackboard_v1"}:
+        from .architectures.mas_budget import LIMITS
+        extra["assignment_limits"] = jsonable(LIMITS)
+    return dict(experiment_contract=VERSION, implementation_version=config["implementation_version"], **extra,
                 configuration_hash=digest(config), reporting_version="counts_v1", shift_checkout=True,
                 route_cache="cold_per_run", selection_limit=config["alternative_limit"])
 
@@ -80,6 +147,8 @@ def check_run(architecture, version, workflow_contract, runtime, client, limit, 
     from .runtime import Limits
     config = expected_profile(architecture, getattr(runtime, "implementation_version", None),
                               runtime.pricing.get("model"), output_tokens=runtime.limits.output_tokens)
+    if getattr(runtime, "parallel_domains", False):
+        low_profile(config)
     baseline = read_json(BASELINE)
     reference = baseline["reference_manifest"]
     if (digest(request) != reference["request_hash"] or digest(catalogs) != reference["snapshot_hash"]

@@ -1,0 +1,54 @@
+{
+  "code_hash": "c7415e58ad991124a42bbf261426c85c18547b1fa138c18a36ae21a62d037613",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "reasoning": false,
+  "board_questions": "board_questions_v2",
+  "limits": {
+    "llm_attempts": 40,
+    "input_tokens": 400000,
+    "output_tokens": 40000,
+    "tools": 70,
+    "seconds": 900,
+    "cost_usd": 1.2,
+    "max_output_tokens": 9000,
+    "questions": 3,
+    "valhalla_http_attempts": 450,
+    "search_page_size": 6
+  },
+  "configs": {
+    "workflow": {
+      "file": "configs/helsinki.openrouter-workflow-flash.toml",
+      "sha256": "6febb37632363d7c5a1457f577e18d7c56835debcf99dc612066532af2683a64",
+      "implementation": "sequential_pool_v2"
+    },
+    "single_agent": {
+      "file": "configs/helsinki.openrouter-single_agent-flash.toml",
+      "sha256": "c9590463c688ee8a09772bf41a0d362d16757aae3f562a47ba60259653dd6c0f",
+      "implementation": "single_agent_v4"
+    },
+    "mas": {
+      "file": "configs/helsinki.openrouter-mas-flash.toml",
+      "sha256": "8df25fad5e041cf3e1c57ada783a8320b8075012e821faf9193771403d6a2d9e",
+      "implementation": "simple_mas_v2"
+    },
+    "blackboard": {
+      "file": "configs/helsinki.openrouter-blackboard-flash.toml",
+      "sha256": "980b87c692fb1f607f6572e17ffffe0eaad180b30c9519b7b7a6afabf20600bb",
+      "implementation": "blackboard_v1"
+    }
+  },
+  "snapshot_hash": "3e258f7ecb064987bb7f20c7ad21b14f2367a41126999517fb5d94b8124bf5f3",
+  "snapshot_manifest_hash": "dd50a4c4e9483ac5a006b64148ce094eb0f3330c87c574110bca67b5b72ecacf",
+  "scoring_version": "helsinki-outcomes-2.2",
+  "pareto_version": "pareto_trips_v1",
+  "quality_version": "Q2_natural_day",
+  "graph": {
+    "valhalla_version": "3.9.3",
+    "tileset_last_modified": 1796991847,
+    "osm_sha256": "0005ff57c1b99545f6044f74f9a7d41e0772d5aa9a29ee81bfbac420dbd0da69",
+    "gtfs_sha256": "57b24f5ec5b6b3e9fb836274ed84aba7647ed3b76accec0f5f56c5e16d9c9e8c",
+    "gtfs_url": "https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip",
+    "gtfs_imported_from": "2026-12-10",
+    "gtfs_imported_until": "2026-12-23"
+  }
+}

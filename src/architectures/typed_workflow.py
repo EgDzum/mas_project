@@ -246,7 +246,7 @@ def selection_facts(state, registry, stage):
         for i, choice in enumerate(state.decision("activities").activities):
             row = activity_rows[choice.offer_id]
             facts["activities"].append({"index": i, "location_id": row["id"], "name": row["name"],
-                                       "minimum_minutes": row["recommended_duration_minutes"],
+                                       "recommended_minutes": row["recommended_duration_minutes"],
                                        "windows": next(entry["intervals"] for entry in row["opening_hours"]
                                                        if entry["date"] == choice.date)})
             if choice.booking_id:

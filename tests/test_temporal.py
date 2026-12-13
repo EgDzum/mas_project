@@ -164,7 +164,7 @@ class TemporalTests(unittest.TestCase):
     def test_hard_input_and_walking_limits(self):
         stops = self.a.stops
         for field, code in [({"offer_id": "missing"}, "unknown_id"),
-                            ({"minutes": 1}, "activity_duration"),
+                            ({"minutes": 0}, "invalid_stop"),
                             ({"booking_id": "missing"}, "booking_not_available"),
                             ({"earliest": sunday("12:00"), "latest": sunday("10:00")}, "hard_window")]:
             invalid = self.full(stops=(replace(stops[0], **field), *stops[1:]))
