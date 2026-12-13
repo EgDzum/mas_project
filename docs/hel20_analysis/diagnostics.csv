@@ -1,0 +1,744 @@
+﻿i,a,seq,code,complete,status,detail
+1,W,149,walking_limit,False,unknown,98.51238333333333
+1,W,153,walking_limit,False,unknown,98.51238333333333
+1,W,155,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+1,W,157,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-19', 'offer_id': 'hel_place_001', 'opening_hours': [['2026-12-19T10:00:00+02:00', '2026"
+1,W,185,daily_meal_missing,True,conflict,None
+1,W,187,daily_meal_missing,True,conflict,None
+1,W,189,daily_meal_missing,True,conflict,None
+1,W,191,daily_meal_missing,True,conflict,None
+1,W,193,daily_meal_missing,True,conflict,None
+1,W,195,daily_meal_missing,True,conflict,None
+1,W,197,daily_meal_missing,True,conflict,None
+1,W,199,daily_meal_missing,True,conflict,None
+1,W,201,daily_meal_missing,True,conflict,None
+1,W,208,budget,True,conflict,53250
+1,W,210,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T12:49:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+1,W,212,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:04:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+1,W,214,budget,True,conflict,54160
+1,W,216,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+1,S,70,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T14:20:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+1,S,138,walking_limit,True,unknown,83.39045
+1,S,142,walking_limit,True,unknown,83.39045
+1,S,182,walking_limit,True,unknown,87.71921666666667
+1,S,183,walking_limit,True,unknown,87.71921666666667
+1,S,271,walking_limit,False,unknown,87.71921666666667
+1,S,272,walking_limit,False,unknown,87.71921666666667
+1,S,330,walking_limit,False,unknown,87.71921666666667
+1,S,331,walking_limit,False,unknown,87.71921666666667
+1,S,375,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T14:20:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+1,S,418,walking_limit,True,unknown,94.85443333333333
+1,S,422,walking_limit,True,unknown,94.85443333333333
+1,S,454,walking_limit,True,unknown,94.85443333333333
+1,S,455,walking_limit,True,unknown,94.85443333333333
+1,S,486,walking_limit,True,unknown,89.35549999999999
+1,S,491,walking_limit,True,unknown,81.25296666666667
+1,S,500,walking_limit,False,unknown,89.35549999999999
+1,S,501,walking_limit,False,unknown,81.25296666666667
+1,M,176,budget,True,conflict,53420
+1,M,187,budget,True,conflict,53620
+1,M,206,budget,True,conflict,54150
+1,M,234,budget,True,conflict,56600
+1,M,377,budget,True,conflict,53420
+1,M,415,duplicate_activity,True,conflict,hel_place_004
+1,M,422,duplicate_activity,True,conflict,hel_place_004
+1,M,429,budget,True,conflict,53420
+1,B,176,budget,True,conflict,53840
+1,B,196,budget,True,conflict,53620
+1,B,285,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T08:39:00+00:00'}"
+1,B,292,budget,True,conflict,53840
+1,B,323,meal_type_unavailable,True,conflict,dinner
+1,B,364,budget,True,conflict,53840
+2,W,85,budget,False,conflict,50360
+2,W,87,budget,False,conflict,49760
+2,W,89,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_002', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026"
+2,W,91,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T11:59:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+2,W,105,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+2,W,114,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+2,W,128,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+2,W,165,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+2,W,171,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+2,W,175,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+2,W,185,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+2,W,189,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+2,W,191,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+2,W,216,daily_meal_missing,True,conflict,None
+2,W,218,daily_meal_missing,True,conflict,None
+2,W,220,daily_meal_missing,True,conflict,None
+2,W,222,daily_meal_missing,True,conflict,None
+2,W,224,daily_meal_missing,True,conflict,None
+2,W,226,daily_meal_missing,True,conflict,None
+2,W,285,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+2,S,63,budget,True,conflict,51400
+2,S,198,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+2,S,246,budget,True,conflict,48980
+2,S,256,duplicate_activity,True,conflict,hel_place_003
+2,S,266,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+2,S,276,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+2,M,330,meal_type_unavailable,True,conflict,dinner
+2,B,244,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_003', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+2,B,251,budget,True,conflict,50460
+2,B,258,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:30:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+2,B,269,budget,True,conflict,49700
+2,B,276,duplicate_activity,True,conflict,hel_food_037
+2,B,298,budget,True,conflict,49580
+2,B,305,budget,True,conflict,49920
+2,B,312,budget,True,conflict,48320
+2,B,323,arrival_window,True,unknown,2026-12-19T13:36:25.507000+00:00
+2,B,328,arrival_window,True,unknown,2026-12-19T13:36:25.507000+00:00
+2,B,339,arrival_window,True,unknown,2026-12-19T13:36:25.507000+00:00
+2,B,340,arrival_window,True,unknown,2026-12-19T13:36:25.507000+00:00
+3,W,84,luggage_order,False,conflict,['luggage_drop']
+3,W,86,luggage_order,False,conflict,['luggage_drop']
+3,W,118,luggage_order,False,conflict,['luggage_drop']
+3,W,120,luggage_order,False,conflict,['luggage_drop']
+3,W,122,luggage_order,False,conflict,['luggage_drop']
+3,W,192,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,W,211,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,W,231,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,W,250,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,W,252,time_lower_bound,False,conflict,"{'windows': [['2026-12-19T14:20:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T11:00:00+00:00'}"
+3,W,304,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,W,315,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,W,359,required_meal_missing,True,conflict,None
+3,W,361,meal_type_unavailable,True,conflict,dinner
+3,W,454,luggage_order,True,conflict,['luggage_drop']
+3,W,456,rest_outside_stay,True,conflict,rest
+3,W,458,budget,True,conflict,35700
+3,S,113,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,S,143,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,S,170,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+3,S,253,arrival_window,True,unknown,2026-12-19T13:35:16.749000+00:00
+3,S,257,arrival_window,True,unknown,2026-12-19T13:20:16.749000+00:00
+3,S,299,arrival_window,True,unknown,2026-12-19T13:35:16.749000+00:00
+3,S,300,arrival_window,True,unknown,2026-12-19T13:20:16.749000+00:00
+3,S,356,arrival_window,True,unknown,2026-12-19T13:35:16.749000+00:00
+3,S,357,arrival_window,True,unknown,2026-12-19T13:20:16.749000+00:00
+3,S,383,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T14:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+3,S,412,insufficient_rest,True,conflict,0
+3,M,335,arrival_window,True,unknown,2026-12-19T14:02:28.588000+00:00
+3,B,226,luggage_order,True,conflict,['luggage_drop']
+3,B,398,meal_type_unavailable,True,conflict,dinner
+3,B,544,duplicate_activity,True,conflict,hel_place_017
+4,W,176,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+4,W,213,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+4,W,217,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+4,W,232,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+4,W,253,arrival_window,True,unknown,2026-12-20T09:47:31.945000+00:00
+4,W,278,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+4,W,280,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+4,W,403,arrival_window,True,unknown,2026-12-20T09:57:07.588000+00:00
+4,W,425,arrival_window,True,unknown,2026-12-20T09:52:07.588000+00:00
+4,W,498,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+4,W,522,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+4,W,531,arrival_window,True,unknown,2026-12-20T15:21:07.298000+00:00
+4,W,544,arrival_window,True,unknown,2026-12-20T15:21:07.298000+00:00
+4,W,571,arrival_window,True,unknown,2026-12-20T09:04:47.063000+00:00
+4,W,584,arrival_window,True,unknown,2026-12-20T09:04:47.063000+00:00
+4,S,120,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T15:00:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+4,S,161,duplicate_activity,True,conflict,hel_food_002
+4,S,171,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+4,S,199,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T15:00:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+4,S,476,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T15:00:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+4,S,497,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+4,S,536,luggage_order,True,conflict,['luggage_drop']
+4,M,191,required_visit_missing,True,conflict,None
+5,W,194,walking_limit,False,unknown,69.02255
+5,W,198,walking_limit,False,unknown,69.02255
+5,W,218,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+5,W,230,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+5,W,272,daily_meal_missing,True,conflict,None
+5,W,281,walking_limit,True,unknown,68.09606666666667
+5,W,285,walking_limit,True,unknown,68.09606666666667
+5,W,344,walking_limit,True,unknown,70.78333333333333
+5,W,357,walking_limit,True,unknown,70.78333333333333
+5,W,359,budget,True,conflict,52820
+5,W,436,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+5,W,441,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+5,W,443,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_food_006', 'opening_hours': [['2026-12-20T16:00:00+02:00', '2026-"
+5,W,445,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T09:40:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+5,W,457,daily_visit_missing,True,conflict,None
+5,W,500,walking_limit,True,unknown,71.48296666666667
+5,W,507,walking_limit,True,unknown,71.48296666666667
+5,S,67,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:04:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+5,S,102,arrival_window,True,unknown,2026-12-20T08:56:49.054000+00:00
+5,S,115,arrival_window,True,unknown,2026-12-20T08:56:49.054000+00:00
+5,S,136,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T11:50:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+5,S,160,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T11:50:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+5,S,173,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T11:50:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+5,S,408,walking_limit,True,unknown,69.00125
+5,S,415,walking_limit,True,unknown,69.00125
+5,S,422,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T11:50:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+5,S,429,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T11:00:00+00:00', '2026-12-20T12:15:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+5,S,446,walking_limit,True,unknown,67.60978333333333
+5,S,450,walking_limit,True,unknown,67.60978333333333
+5,S,481,walking_limit,True,unknown,67.60978333333333
+5,S,482,walking_limit,True,unknown,67.60978333333333
+5,M,301,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T15:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+5,M,334,walking_limit,True,unknown,68.72053333333334
+5,M,350,walking_limit,True,unknown,68.72053333333334
+5,M,449,walking_limit,True,unknown,65.4735
+5,M,456,walking_limit,True,unknown,65.4735
+5,B,216,required_visit_missing,True,conflict,None
+5,B,316,required_visit_missing,True,conflict,None
+6,W,107,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+6,W,114,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+6,W,116,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-19', 'offer_id': 'hel_place_006', 'opening_hours': [['2026-12-19T11:00:00+02:00', '2026"
+6,W,352,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-19', 'offer_id': 'hel_place_001', 'opening_hours': [['2026-12-19T10:00:00+02:00', '2026"
+6,W,412,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+6,W,422,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+6,W,452,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+6,W,462,arrival_window,True,unknown,2026-12-19T14:02:22.651000+00:00
+6,W,478,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+6,W,480,meal_type_unavailable,True,conflict,lunch
+6,W,515,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T11:00:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+6,W,517,insufficient_visit,True,conflict,90
+6,S,47,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T08:59:00+00:00'}"
+6,S,166,arrival_window,True,unknown,2026-12-20T09:36:18.165000+00:00
+6,S,187,arrival_window,True,unknown,2026-12-20T09:16:18.165000+00:00
+6,S,310,insufficient_visit,True,conflict,90
+6,S,332,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T08:59:00+00:00'}"
+6,S,349,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T08:59:00+00:00'}"
+6,S,520,budget,True,conflict,59920
+6,S,544,budget,True,conflict,59920
+6,M,174,insufficient_visit,True,conflict,90
+6,M,211,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T11:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+6,M,253,arrival_window,True,unknown,2026-12-20T12:08:24.710000+00:00
+6,M,272,arrival_window,True,unknown,2026-12-20T12:03:24.710000+00:00
+6,M,290,arrival_window,True,unknown,2026-12-20T11:35:59.250000+00:00
+6,M,294,arrival_window,True,unknown,2026-12-20T11:35:59.250000+00:00
+6,M,305,duplicate_activity,True,conflict,hel_place_038
+6,B,168,insufficient_visit,True,conflict,90
+6,B,291,arrival_window,True,unknown,2026-12-20T12:22:21.901000+00:00
+6,B,307,arrival_window,True,unknown,2026-12-20T12:22:21.901000+00:00
+6,B,314,budget,True,conflict,59630
+6,B,369,arrival_window,True,unknown,2026-12-20T12:22:21.901000+00:00
+6,B,383,arrival_window,True,unknown,2026-12-20T12:22:21.901000+00:00
+6,B,403,arrival_window,True,unknown,2026-12-20T12:22:21.901000+00:00
+6,B,404,arrival_window,True,unknown,2026-12-20T12:22:21.901000+00:00
+6,B,564,arrival_window,True,unknown,2026-12-20T12:13:46.598000+00:00
+6,B,568,arrival_window,True,unknown,2026-12-20T12:13:46.598000+00:00
+7,W,79,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+7,W,89,arrival_window,False,unknown,2026-12-19T13:32:20.746000+00:00
+7,W,91,time_lower_bound,False,conflict,"{'windows': [['2026-12-19T15:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+7,W,115,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T15:00:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+7,W,117,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T15:00:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+7,W,132,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+7,W,139,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+7,W,141,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T15:00:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+7,W,149,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+7,W,152,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+7,W,154,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+7,W,174,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+7,W,193,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+7,W,220,arrival_window,True,unknown,2026-12-20T09:45:24.235000+00:00
+7,W,237,walking_limit,True,unknown,90.77056666666667
+7,W,239,meal_type_unavailable,True,conflict,breakfast
+7,W,241,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T15:50:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+7,W,243,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+7,W,245,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+7,W,274,arrival_window,True,unknown,2026-12-20T09:18:43.706000+00:00
+7,W,284,arrival_window,True,unknown,2026-12-20T09:18:43.706000+00:00
+7,W,293,walking_limit,True,unknown,90.29705
+7,W,297,walking_limit,True,unknown,90.29705
+7,S,72,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+7,S,109,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T14:45:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+7,S,186,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_food_004', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026-"
+7,S,237,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T10:10:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+7,S,307,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T10:40:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+7,S,364,arrival_window,True,unknown,2026-12-20T10:54:19.411000+00:00
+7,S,390,arrival_window,True,unknown,2026-12-20T10:49:19.411000+00:00
+7,S,433,duplicate_activity,True,conflict,hel_place_013
+7,S,472,duplicate_activity,False,conflict,hel_place_013
+7,S,486,arrival_window,True,unknown,2026-12-19T13:57:27.882000+00:00
+7,S,491,arrival_window,True,unknown,2026-12-19T13:45:46.411000+00:00
+7,S,544,arrival_window,True,unknown,2026-12-19T13:57:27.882000+00:00
+7,S,545,arrival_window,True,unknown,2026-12-19T13:45:46.411000+00:00
+7,S,567,arrival_window,True,unknown,2026-12-19T13:57:27.882000+00:00
+7,S,568,arrival_window,True,unknown,2026-12-19T13:45:46.411000+00:00
+7,M,239,meal_type_unavailable,True,conflict,dinner
+7,M,250,meal_type_unavailable,True,conflict,dinner
+7,M,396,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+7,M,407,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T12:49:00+00:00', '2026-12-19T15:00:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+7,M,418,meal_type_unavailable,True,conflict,dinner
+7,B,146,budget,True,conflict,52080
+7,B,157,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+7,B,168,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+7,B,203,walking_limit,True,unknown,100.58398333333334
+7,B,218,walking_limit,True,unknown,100.58398333333334
+7,B,237,walking_limit,True,unknown,100.58398333333334
+7,B,238,walking_limit,True,unknown,100.58398333333334
+7,B,253,duplicate_activity,True,conflict,hel_place_006
+7,B,267,duplicate_activity,True,conflict,hel_place_006
+7,B,370,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+7,B,383,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+7,B,399,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+7,B,402,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+8,W,103,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T11:25:00+00:00']], 'earliest': '2026-12-19T07:40:00+00:00'}"
+8,W,124,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T08:14:00+00:00'}"
+8,W,171,meal_type_unavailable,True,conflict,breakfast
+8,W,173,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T14:00:00+00:00', '2026-12-20T14:45:00+00:00']], 'earliest': '2026-12-19T07:40:00+00:00'}"
+8,W,175,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+8,W,177,meal_type_unavailable,True,conflict,breakfast
+8,W,184,duplicate_activity,True,conflict,hel_food_001
+8,W,186,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T07:40:00+00:00'}"
+8,W,188,duplicate_activity,True,conflict,hel_food_001
+8,W,190,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+8,S,32,meal_type_unavailable,True,conflict,breakfast
+8,S,42,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_food_003', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026-"
+8,S,72,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T07:00:00+00:00', '2026-12-20T07:00:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+8,S,123,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T07:00:00+00:00', '2026-12-20T07:00:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+8,S,177,meal_type_unavailable,True,conflict,dinner
+8,S,202,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_food_004', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026-"
+8,S,212,meal_type_unavailable,True,conflict,lunch
+8,S,222,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T14:20:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+8,S,263,arrival_window,True,unknown,2026-12-19T15:15:06.470000+00:00
+8,S,286,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+8,S,309,meal_type_unavailable,True,conflict,breakfast
+8,S,319,arrival_window,True,unknown,2026-12-19T15:15:06.470000+00:00
+8,M,204,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+8,B,156,meal_type_unavailable,True,conflict,dinner
+8,B,167,meal_type_unavailable,True,conflict,dinner
+8,B,212,meal_type_unavailable,True,conflict,dinner
+8,B,223,meal_type_unavailable,True,conflict,dinner
+8,B,333,meal_type_unavailable,True,conflict,dinner
+8,B,375,meal_type_unavailable,True,conflict,dinner
+8,B,382,meal_type_unavailable,True,conflict,dinner
+8,B,393,insufficient_rest,True,conflict,0
+8,B,438,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T14:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+8,B,453,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+8,B,476,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+8,B,483,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T12:20:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+8,B,490,meal_type_unavailable,True,conflict,dinner
+8,B,501,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T11:00:00+00:00'}"
+9,W,62,quoted_budget_exceeded,False,conflict,40060
+9,W,91,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:05:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+9,W,114,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:20:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+9,W,116,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T11:00:00+00:00'}"
+9,W,118,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+9,W,120,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T15:00:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+9,W,151,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:05:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+9,W,169,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,W,186,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,W,200,arrival_window,False,unknown,2026-12-19T15:04:43.051000+00:00
+9,W,205,arrival_window,False,unknown,2026-12-19T15:03:05.958000+00:00
+9,W,207,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T16:00:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+9,W,226,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T12:50:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+9,W,228,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T12:50:00+00:00']], 'earliest': '2026-12-19T09:15:00+00:00'}"
+9,W,230,budget,True,conflict,40900
+9,W,297,duplicate_activity,True,conflict,hel_place_033
+9,W,299,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T15:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+9,S,72,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,81,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,143,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,150,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,172,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,181,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,191,meal_type_unavailable,True,conflict,dinner
+9,S,200,meal_type_unavailable,True,conflict,dinner
+9,S,247,arrival_window,True,unknown,2026-12-19T13:46:29.936000+00:00
+9,S,273,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,417,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,437,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,466,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,469,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,S,568,duplicate_activity,True,conflict,hel_food_003
+9,M,182,arrival_window,True,unknown,2026-12-19T13:06:57.710000+00:00
+9,M,186,arrival_window,True,unknown,2026-12-19T13:01:57.710000+00:00
+9,B,161,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+9,B,203,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,B,228,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+9,B,247,daily_meal_missing,True,conflict,None
+9,B,551,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+10,W,121,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+10,W,123,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T14:35:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+10,W,137,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+10,W,152,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+10,W,155,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+10,W,161,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+10,W,165,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+10,W,192,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+10,W,258,daily_meal_missing,True,conflict,None
+10,W,260,daily_meal_missing,True,conflict,None
+10,W,291,budget,True,conflict,56920
+10,W,309,budget,True,conflict,58300
+10,W,322,budget,True,conflict,58300
+10,W,358,daily_visit_missing,True,conflict,None
+10,W,379,daily_visit_missing,True,conflict,None
+10,S,110,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+10,S,143,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+10,M,178,meal_type_unavailable,True,conflict,dinner
+10,M,189,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T12:00:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+10,M,217,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:20:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+10,M,228,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:20:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+10,M,426,meal_type_unavailable,True,conflict,dinner
+10,B,326,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+10,B,347,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+11,W,106,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+11,W,128,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+11,W,146,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+11,W,172,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+11,W,174,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+11,W,176,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+11,W,208,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+11,W,238,walking_limit,True,unknown,114.68941666666667
+11,W,248,walking_limit,True,unknown,114.68941666666667
+11,W,257,walking_limit,True,unknown,92.45025
+11,W,264,walking_limit,True,unknown,92.45025
+11,W,276,walking_limit,True,unknown,118.76695
+11,W,286,walking_limit,True,unknown,118.76695
+11,W,295,walking_limit,True,unknown,87.78858333333332
+11,W,302,walking_limit,True,unknown,87.78858333333332
+11,W,304,meal_type_unavailable,True,conflict,breakfast
+11,W,306,meal_type_unavailable,True,conflict,dinner
+11,W,313,walking_limit,True,unknown,87.78858333333332
+11,W,314,walking_limit,True,unknown,87.78858333333332
+11,W,338,walking_limit,True,unknown,87.78858333333332
+11,W,339,walking_limit,True,unknown,87.78858333333332
+11,W,341,walking_limit,True,unknown,92.45025
+11,W,342,walking_limit,True,unknown,92.45025
+11,W,379,walking_limit,True,unknown,88.41823333333333
+11,W,389,walking_limit,True,unknown,88.41823333333333
+11,W,413,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+11,W,426,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+11,W,473,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+11,W,482,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+11,S,156,budget,True,conflict,55060
+11,S,173,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+11,S,411,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+11,S,448,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+11,S,465,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T14:15:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+11,M,230,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T12:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T07:59:00+00:00'}"
+11,M,394,walking_limit,True,unknown,117.70155
+11,M,406,walking_limit,True,unknown,116.0113
+11,M,469,walking_limit,True,unknown,98.02425
+11,M,473,walking_limit,True,unknown,98.02425
+11,B,189,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T08:59:00+00:00'}"
+11,B,335,walking_limit,True,unknown,93.19886666666667
+11,B,345,walking_limit,True,unknown,93.19886666666667
+11,B,410,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T08:59:00+00:00'}"
+11,B,508,walking_limit,True,unknown,93.20376666666667
+11,B,515,walking_limit,True,unknown,93.20376666666667
+12,W,95,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-19', 'offer_id': 'hel_place_002', 'opening_hours': [['2026-12-19T10:00:00+02:00', '2026"
+12,W,97,stay_order,False,conflict,"{'key': 's-c986dd53d57debe9-5', 'kind': 'check_out', 'day': '2026-12-19', 'minutes': 30, 'mode': 'walk', 'offer_id': Non"
+12,W,99,luggage_order,False,conflict,['luggage_drop']
+12,W,101,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-19', 'offer_id': 'hel_place_002', 'opening_hours': [['2026-12-19T10:00:00+02:00', '2026"
+12,W,103,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-19', 'offer_id': 'hel_place_003', 'opening_hours': [['2026-12-19T11:00:00+02:00', '2026"
+12,W,209,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T15:39:00+00:00'}"
+12,S,121,budget,True,conflict,56640
+12,S,211,insufficient_visit,True,conflict,90
+12,S,240,budget,True,conflict,56640
+12,S,257,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T10:10:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+12,S,303,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T13:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+12,M,143,budget,True,conflict,57420
+12,M,165,budget,True,conflict,55620
+12,M,213,budget,True,conflict,55020
+12,M,270,budget,True,conflict,57460
+12,M,277,meal_type_unavailable,True,conflict,dinner
+12,M,298,budget,True,conflict,56800
+12,M,341,budget,True,conflict,57000
+12,M,360,budget,True,conflict,57200
+12,B,150,budget,True,conflict,56200
+12,B,161,budget,True,conflict,55360
+12,B,208,budget,True,conflict,57800
+12,B,307,arrival_window,True,unknown,2026-12-20T12:56:03.764000+00:00
+12,B,332,arrival_window,True,unknown,2026-12-20T12:46:03.764000+00:00
+12,B,469,budget,False,conflict,58200
+13,W,97,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:05:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+13,W,122,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:15:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+13,W,124,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T11:45:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+13,W,140,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,176,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,183,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,191,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,198,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,214,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,225,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,234,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,368,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,378,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,399,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,410,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,472,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,W,516,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,S,43,daily_visit_missing,True,conflict,None
+13,S,339,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,S,352,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+13,S,437,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+13,M,357,meal_type_unavailable,True,conflict,dinner
+13,M,368,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_008', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+13,B,187,required_visit_missing,True,conflict,None
+14,W,93,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+14,W,95,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T11:59:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+14,W,97,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+14,W,99,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_006', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+14,W,101,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_005', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026"
+14,W,119,arrival_window,False,unknown,2026-12-20T10:05:32.628000+00:00
+14,W,126,arrival_window,False,unknown,2026-12-20T10:05:32.628000+00:00
+14,W,133,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+14,W,156,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:14:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+14,W,158,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_002', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026"
+14,W,160,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_006', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+14,W,166,arrival_window,False,unknown,2026-12-19T13:23:20.724000+00:00
+14,S,52,meal_type_unavailable,True,conflict,dinner
+14,S,134,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+14,S,196,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+14,M,152,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T12:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+14,M,472,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T10:20:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+14,M,479,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T12:49:00+00:00', '2026-12-19T13:45:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+14,M,490,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T12:49:00+00:00', '2026-12-19T13:45:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+14,B,602,budget,True,conflict,53820
+15,W,97,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+15,W,99,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+15,W,101,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T14:45:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+15,W,103,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+15,W,105,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+15,W,107,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T14:45:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+15,W,138,arrival_window,False,unknown,2026-12-20T10:19:39.941000+00:00
+15,W,146,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+15,W,148,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+15,W,158,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+15,W,160,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T15:00:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+15,W,170,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+15,S,108,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_food_003', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026-"
+15,S,115,duplicate_activity,True,conflict,hel_food_001
+15,S,180,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_001', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026"
+15,S,230,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+15,M,323,arrival_window,True,unknown,2026-12-20T10:55:07.529000+00:00
+15,M,342,arrival_window,True,unknown,2026-12-20T10:55:07.529000+00:00
+15,M,427,duplicate_activity,True,conflict,hel_place_001
+15,M,512,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T10:55:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+15,M,528,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+15,M,535,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+15,B,157,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+15,B,177,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T14:25:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+15,B,197,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:15:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+15,B,208,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:15:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+15,B,219,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+15,B,340,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T12:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+15,B,351,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T13:30:00+00:00']], 'earliest': '2026-12-19T07:39:00+00:00'}"
+15,B,370,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+16,W,107,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:24:00+00:00']], 'earliest': '2026-12-19T01:09:00+00:00'}"
+16,W,109,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+16,W,123,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+16,W,136,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+16,W,138,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T09:45:00+00:00']], 'earliest': '2026-12-19T15:39:00+00:00'}"
+16,W,140,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_006', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+16,W,180,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+16,W,193,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+16,W,225,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+16,W,238,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+16,W,257,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+16,W,277,duplicate_activity,True,conflict,hel_food_001
+16,W,279,budget,True,conflict,53350
+16,W,288,walking_limit,True,unknown,87.45391666666666
+16,W,292,walking_limit,True,unknown,87.45391666666666
+16,W,306,walking_limit,True,unknown,71.40258333333334
+16,W,315,walking_limit,True,unknown,60.8912
+16,W,333,walking_limit,True,unknown,67.3429
+16,W,342,walking_limit,True,unknown,61.687949999999994
+16,W,356,walking_limit,True,unknown,60.81686666666666
+16,W,364,walking_limit,True,unknown,60.81686666666666
+16,W,371,budget,True,conflict,53570
+16,W,373,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+16,W,385,walking_limit,True,unknown,72.63036666666667
+16,W,389,walking_limit,True,unknown,72.63036666666667
+16,W,427,walking_limit,True,unknown,61.30363333333334
+16,S,80,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:09:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+16,S,230,walking_limit,True,unknown,74.12140000000001
+16,S,240,walking_limit,True,unknown,74.12140000000001
+16,S,257,luggage_order,True,conflict,['luggage_drop']
+16,S,316,walking_limit,True,unknown,75.54085
+16,S,326,walking_limit,True,unknown,75.54085
+16,S,339,walking_limit,False,unknown,75.54085
+16,S,340,walking_limit,False,unknown,75.54085
+16,S,350,meal_type_unavailable,False,conflict,dinner
+16,S,370,walking_limit,True,unknown,72.23843333333333
+16,S,377,walking_limit,True,unknown,72.23843333333333
+16,S,431,walking_limit,True,unknown,72.23843333333333
+16,S,432,walking_limit,True,unknown,72.23843333333333
+16,S,462,walking_limit,True,unknown,72.23843333333333
+16,S,463,walking_limit,True,unknown,72.23843333333333
+16,S,493,walking_limit,True,unknown,72.23843333333333
+16,S,494,walking_limit,True,unknown,72.23843333333333
+16,S,522,walking_limit,True,unknown,72.23843333333333
+16,S,523,walking_limit,True,unknown,72.23843333333333
+16,S,537,walking_limit,True,unknown,72.2938
+16,S,541,walking_limit,True,unknown,72.2938
+16,S,561,walking_limit,False,unknown,72.2938
+16,S,562,walking_limit,False,unknown,72.2938
+16,M,315,meal_type_unavailable,True,conflict,dinner
+16,M,333,duplicate_activity,True,conflict,hel_food_001
+16,B,174,budget,True,conflict,52220
+16,B,397,meal_type_unavailable,True,conflict,dinner
+17,W,83,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,97,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+17,W,106,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+17,W,108,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,110,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:19:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,112,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:04:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,119,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,121,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T14:00:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,138,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+17,W,155,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+17,W,169,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+17,W,174,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+17,W,201,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:34:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,274,arrival_window,True,unknown,2026-12-20T08:52:09.764000+00:00
+17,W,287,arrival_window,True,unknown,2026-12-20T08:52:09.764000+00:00
+17,W,311,arrival_window,True,unknown,2026-12-20T08:49:56.465000+00:00
+17,W,324,arrival_window,True,unknown,2026-12-20T08:49:56.465000+00:00
+17,W,349,arrival_window,True,unknown,2026-12-20T08:52:09.764000+00:00
+17,W,359,arrival_window,True,unknown,2026-12-20T08:52:09.764000+00:00
+17,W,361,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:04:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,375,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:04:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+17,W,377,budget,True,conflict,61780
+17,W,379,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_022', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+17,S,51,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:34:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+17,S,141,arrival_window,True,unknown,2026-12-20T08:52:09.764000+00:00
+17,S,157,arrival_window,True,unknown,2026-12-20T08:52:09.764000+00:00
+17,S,166,arrival_window,False,unknown,2026-12-20T08:52:09.764000+00:00
+17,S,167,arrival_window,False,unknown,2026-12-20T08:52:09.764000+00:00
+17,S,189,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T12:34:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+17,S,311,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:34:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+17,S,444,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+17,S,451,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+17,M,358,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-19', 'offer_id': 'hel_place_003', 'opening_hours': [['2026-12-19T11:00:00+02:00', '2026"
+17,M,462,budget,True,conflict,59900
+17,M,547,duplicate_activity,True,conflict,hel_place_022
+17,B,216,arrival_window,True,unknown,2026-12-19T13:27:52.919000+00:00
+17,B,223,arrival_window,True,unknown,2026-12-19T13:17:52.919000+00:00
+17,B,259,arrival_window,True,unknown,2026-12-19T11:27:08.353000+00:00
+17,B,263,arrival_window,True,unknown,2026-12-19T11:22:08.353000+00:00
+17,B,281,arrival_window,True,unknown,2026-12-19T13:14:10.566000+00:00
+17,B,291,arrival_window,True,unknown,2026-12-19T13:46:25.507000+00:00
+17,B,309,arrival_window,True,unknown,2026-12-19T13:12:52.919000+00:00
+17,B,319,arrival_window,True,unknown,2026-12-19T13:44:25.507000+00:00
+17,B,334,arrival_window,True,unknown,2026-12-19T13:54:25.507000+00:00
+17,B,462,arrival_window,True,unknown,2026-12-19T13:54:25.507000+00:00
+17,B,475,arrival_window,True,unknown,2026-12-19T13:54:25.507000+00:00
+17,B,495,arrival_window,True,unknown,2026-12-19T13:29:40.665000+00:00
+17,B,502,arrival_window,True,unknown,2026-12-19T14:15:33.334000+00:00
+17,B,513,arrival_window,True,unknown,2026-12-19T13:29:40.665000+00:00
+17,B,518,arrival_window,True,unknown,2026-12-19T14:15:25.782000+00:00
+18,W,154,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,W,159,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,W,161,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:45:00+00:00']], 'earliest': '2026-12-19T01:09:00+00:00'}"
+18,W,299,arrival_window,True,unknown,2026-12-20T09:47:33.665000+00:00
+18,W,328,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,W,349,arrival_window,True,unknown,2026-12-20T09:47:33.665000+00:00
+18,W,366,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,W,379,arrival_window,True,unknown,2026-12-20T09:47:33.665000+00:00
+18,W,394,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,W,442,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T12:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+18,W,444,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T11:59:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+18,W,446,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:30:00+00:00']], 'earliest': '2026-12-19T12:49:00+00:00'}"
+18,W,448,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_010', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026"
+18,W,450,budget,True,conflict,58200
+18,W,452,budget,True,conflict,57300
+18,W,454,luggage_order,True,conflict,['luggage_drop']
+18,W,456,luggage_order,True,conflict,['luggage_drop']
+18,W,458,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T14:45:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+18,S,168,budget,True,conflict,57380
+18,S,201,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T12:44:00+00:00']], 'earliest': '2026-12-19T09:39:00+00:00'}"
+18,M,193,daily_visit_missing,True,conflict,None
+18,M,290,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,M,375,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+18,M,384,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+18,M,399,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,M,408,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,M,421,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+18,M,424,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+18,M,458,arrival_window,True,unknown,2026-12-19T19:30:44.705000+00:00
+18,M,459,arrival_window,True,unknown,2026-12-19T19:20:44.705000+00:00
+18,M,477,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,M,489,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,M,502,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+18,M,505,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'unscheduled_ferry', 'required': 'Confirmed route and positive duration', 'sta"
+18,B,143,time_lower_bound,True,conflict,"{'windows': [['2026-12-19T12:00:00+00:00', '2026-12-19T21:59:00+00:00']], 'earliest': '2026-12-19T07:59:00+00:00'}"
+18,B,198,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T08:00:00+00:00', '2026-12-20T12:20:00+00:00']], 'earliest': '2026-12-19T07:59:00+00:00'}"
+18,B,250,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,B,291,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,B,404,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,B,423,unconfirmed_route,True,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+18,B,546,budget,True,conflict,57910
+18,B,568,budget,True,conflict,57910
+18,B,575,duplicate_activity,True,conflict,hel_place_029
+18,B,582,luggage_order,True,conflict,['luggage_drop']
+19,W,87,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+19,W,105,arrival_window,False,unknown,2026-12-20T09:38:52.646000+00:00
+19,W,109,arrival_window,False,unknown,2026-12-20T09:38:52.646000+00:00
+19,W,111,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+19,W,113,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+19,W,115,time_lower_bound,False,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:30:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+19,W,137,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+19,W,144,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+19,S,112,activity_window_too_short,True,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_food_006', 'opening_hours': [['2026-12-20T16:00:00+02:00', '2026-"
+19,S,153,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+19,S,218,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T12:09:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+19,S,263,insufficient_visit,True,conflict,90
+19,S,332,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T12:39:00+00:00']], 'earliest': '2026-12-19T06:59:00+00:00'}"
+19,S,354,insufficient_visit,True,conflict,0
+19,M,505,insufficient_visit,True,conflict,75
+19,B,172,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:30:00+00:00']], 'earliest': '2026-12-19T07:40:00+00:00'}"
+19,B,183,luggage_order,True,conflict,['luggage_drop']
+19,B,215,luggage_order,False,conflict,['luggage_drop']
+19,B,277,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:30:00+00:00']], 'earliest': '2026-12-19T07:40:00+00:00'}"
+19,B,305,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T11:00:00+00:00', '2026-12-20T15:15:00+00:00']], 'earliest': '2026-12-19T07:40:00+00:00'}"
+20,W,74,quoted_budget_exceeded,False,conflict,42940
+20,W,95,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_004', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+20,W,97,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_005', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026"
+20,W,99,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_004', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+20,W,113,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+20,W,128,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+20,W,145,arrival_window,False,unknown,2026-12-20T10:05:32.628000+00:00
+20,W,149,arrival_window,False,unknown,2026-12-20T10:05:32.628000+00:00
+20,W,151,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_006', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+20,W,158,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_001', 'opening_hours': [['2026-12-20T10:00:00+02:00', '2026"
+20,W,160,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_004', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+20,W,162,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_004', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+20,W,168,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+20,W,177,unconfirmed_route,False,unknown,"{'code': 'unconfirmed_route', 'observed': 'schedule_unverified', 'required': 'Confirmed route and positive duration', 's"
+20,W,179,activity_window_too_short,False,conflict,"{'fits': False, 'date': '2026-12-20', 'offer_id': 'hel_place_003', 'opening_hours': [['2026-12-20T11:00:00+02:00', '2026"
+20,S,32,daily_visit_missing,True,conflict,None
+20,S,60,arrival_window,True,unknown,2026-12-19T14:11:32.372000+00:00
+20,S,120,walking_limit,True,unknown,109.44111666666667
+20,S,127,walking_limit,True,unknown,109.44111666666667
+20,S,221,walking_limit,False,unknown,109.44111666666667
+20,S,222,walking_limit,False,unknown,109.44111666666667
+20,S,242,walking_limit,False,unknown,109.44111666666667
+20,S,243,walking_limit,False,unknown,109.44111666666667
+20,S,266,walking_limit,False,unknown,109.44111666666667
+20,S,267,walking_limit,False,unknown,109.44111666666667
+20,S,283,walking_limit,False,unknown,109.44111666666667
+20,S,284,walking_limit,False,unknown,109.44111666666667
+20,S,300,walking_limit,False,unknown,109.44111666666667
+20,S,301,walking_limit,False,unknown,109.44111666666667
+20,S,330,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T14:15:00+00:00']], 'earliest': '2026-12-19T08:39:00+00:00'}"
+20,S,340,walking_limit,True,unknown,109.44111666666667
+20,S,341,walking_limit,True,unknown,109.44111666666667
+20,S,350,walking_limit,False,unknown,109.44111666666667
+20,S,351,walking_limit,False,unknown,109.44111666666667
+20,S,372,walking_limit,True,unknown,109.44111666666667
+20,S,373,walking_limit,True,unknown,109.44111666666667
+20,S,386,walking_limit,False,unknown,109.44111666666667
+20,S,387,walking_limit,False,unknown,109.44111666666667
+20,S,411,walking_limit,True,unknown,109.44111666666667
+20,S,412,walking_limit,True,unknown,109.44111666666667
+20,S,421,walking_limit,False,unknown,109.44111666666667
+20,S,422,walking_limit,False,unknown,109.44111666666667
+20,S,446,walking_limit,False,unknown,109.44111666666667
+20,S,447,walking_limit,False,unknown,109.44111666666667
+20,S,481,walking_limit,False,unknown,109.44111666666667
+20,S,482,walking_limit,False,unknown,109.44111666666667
+20,M,271,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T10:00:00+00:00', '2026-12-20T13:55:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+20,M,282,time_lower_bound,True,conflict,"{'windows': [['2026-12-20T09:00:00+00:00', '2026-12-20T13:10:00+00:00']], 'earliest': '2026-12-19T09:45:00+00:00'}"
+20,M,309,walking_limit,True,unknown,100.92071666666666
+20,M,319,walking_limit,True,unknown,100.92071666666666
+20,M,350,walking_limit,True,unknown,100.92071666666666
+20,M,351,walking_limit,True,unknown,100.92071666666666
+20,M,377,walking_limit,True,unknown,100.92071666666666
+20,M,378,walking_limit,True,unknown,100.92071666666666
+20,M,392,walking_limit,True,unknown,100.92071666666666
+20,M,393,walking_limit,True,unknown,100.92071666666666
+20,B,667,duplicate_activity,True,conflict,hel_place_006

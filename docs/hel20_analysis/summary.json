@@ -1,0 +1,266 @@
+{
+  "is_benchmark": true,
+  "architectures": {
+    "workflow": {
+      "successes": 10,
+      "n": 20,
+      "rate": 0.5,
+      "target": false,
+      "cost_usd": 0.10947828,
+      "secondary": {
+        "SnapshotFeasible@10": {
+          "n": 20,
+          "mean": 0.6
+        },
+        "SnapshotSuccess@1": {
+          "n": 20,
+          "mean": 0.5
+        },
+        "SnapshotSuccess@5": {
+          "n": 20,
+          "mean": 0.5
+        },
+        "SnapshotUtility@10": {
+          "n": 20,
+          "mean": 0.4808846555876472
+        },
+        "SnapshotQuality@10": {
+          "n": 12,
+          "mean": 0.5967313661081717
+        },
+        "SnapshotDiversity@10": {
+          "n": 7,
+          "mean": 0.49235518449804166
+        },
+        "SnapshotDistinct@10": {
+          "n": 20,
+          "mean": 1.15
+        },
+        "questions": {
+          "n": 20,
+          "mean": 0.85
+        },
+        "input_tokens": {
+          "n": 20,
+          "mean": 56123.75
+        },
+        "output_tokens": {
+          "n": 20,
+          "mean": 8721.95
+        },
+        "llm_attempts": {
+          "n": 20,
+          "mean": 10.25
+        },
+        "tool_attempts": {
+          "n": 20,
+          "mean": 11.2
+        },
+        "valhalla_http_attempts": {
+          "n": 20,
+          "mean": 136.5
+        },
+        "seconds": {
+          "n": 20,
+          "mean": 37.25354794000013
+        }
+      }
+    },
+    "single_agent": {
+      "successes": 9,
+      "n": 20,
+      "rate": 0.45,
+      "target": false,
+      "cost_usd": 0.21523278,
+      "secondary": {
+        "SnapshotFeasible@10": {
+          "n": 20,
+          "mean": 0.85
+        },
+        "SnapshotSuccess@1": {
+          "n": 20,
+          "mean": 0.45
+        },
+        "SnapshotSuccess@5": {
+          "n": 20,
+          "mean": 0.45
+        },
+        "SnapshotUtility@10": {
+          "n": 20,
+          "mean": 0.6193671123759281
+        },
+        "SnapshotQuality@10": {
+          "n": 17,
+          "mean": 0.6180856886087768
+        },
+        "SnapshotDiversity@10": {
+          "n": 8,
+          "mean": 0.29596605192193426
+        },
+        "SnapshotDistinct@10": {
+          "n": 20,
+          "mean": 1.45
+        },
+        "questions": {
+          "n": 20,
+          "mean": 1.2
+        },
+        "input_tokens": {
+          "n": 20,
+          "mean": 337317
+        },
+        "output_tokens": {
+          "n": 20,
+          "mean": 8495.75
+        },
+        "llm_attempts": {
+          "n": 20,
+          "mean": 31.85
+        },
+        "tool_attempts": {
+          "n": 20,
+          "mean": 65
+        },
+        "valhalla_http_attempts": {
+          "n": 20,
+          "mean": 79.5
+        },
+        "seconds": {
+          "n": 20,
+          "mean": 42.83034271500219
+        }
+      }
+    },
+    "mas": {
+      "successes": 11,
+      "n": 20,
+      "rate": 0.55,
+      "target": false,
+      "cost_usd": 0.23915132,
+      "secondary": {
+        "SnapshotFeasible@10": {
+          "n": 20,
+          "mean": 0.65
+        },
+        "SnapshotSuccess@1": {
+          "n": 20,
+          "mean": 0.55
+        },
+        "SnapshotSuccess@5": {
+          "n": 20,
+          "mean": 0.55
+        },
+        "SnapshotUtility@10": {
+          "n": 20,
+          "mean": 0.542797114789972
+        },
+        "SnapshotQuality@10": {
+          "n": 13,
+          "mean": 0.6736321774521774
+        },
+        "SnapshotDiversity@10": {
+          "n": 7,
+          "mean": 0.27480867346938775
+        },
+        "SnapshotDistinct@10": {
+          "n": 20,
+          "mean": 1.15
+        },
+        "questions": {
+          "n": 20,
+          "mean": 1.3
+        },
+        "input_tokens": {
+          "n": 20,
+          "mean": 285497.25
+        },
+        "output_tokens": {
+          "n": 20,
+          "mean": 12835.85
+        },
+        "llm_attempts": {
+          "n": 20,
+          "mean": 39.2
+        },
+        "tool_attempts": {
+          "n": 20,
+          "mean": 63.05
+        },
+        "valhalla_http_attempts": {
+          "n": 20,
+          "mean": 52.8
+        },
+        "seconds": {
+          "n": 20,
+          "mean": 60.040201084997534
+        }
+      }
+    },
+    "blackboard": {
+      "successes": 14,
+      "n": 20,
+      "rate": 0.7,
+      "target": false,
+      "cost_usd": 0.26035874,
+      "secondary": {
+        "SnapshotFeasible@10": {
+          "n": 20,
+          "mean": 0.85
+        },
+        "SnapshotSuccess@1": {
+          "n": 20,
+          "mean": 0.7
+        },
+        "SnapshotSuccess@5": {
+          "n": 20,
+          "mean": 0.7
+        },
+        "SnapshotUtility@10": {
+          "n": 20,
+          "mean": 0.6543568657126717
+        },
+        "SnapshotQuality@10": {
+          "n": 17,
+          "mean": 0.6232788833125843
+        },
+        "SnapshotDiversity@10": {
+          "n": 9,
+          "mean": 0.2694420630204944
+        },
+        "SnapshotDistinct@10": {
+          "n": 20,
+          "mean": 1.55
+        },
+        "questions": {
+          "n": 20,
+          "mean": 1.65
+        },
+        "input_tokens": {
+          "n": 20,
+          "mean": 325550.3
+        },
+        "output_tokens": {
+          "n": 20,
+          "mean": 13403.75
+        },
+        "llm_attempts": {
+          "n": 20,
+          "mean": 34
+        },
+        "tool_attempts": {
+          "n": 20,
+          "mean": 57.2
+        },
+        "valhalla_http_attempts": {
+          "n": 20,
+          "mean": 69.75
+        },
+        "seconds": {
+          "n": 20,
+          "mean": 60.224872539998614
+        }
+      }
+    }
+  },
+  "total_usd": 0.82422112
+}
